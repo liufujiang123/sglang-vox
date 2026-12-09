@@ -1,0 +1,876 @@
+
+===== PAGE 1 =====
+                             2026 IEEE International Parallel and Distributed Processing Symposium (IPDPS)
+
+
+                         VoLLM: Smoothness-aware Serving of
+      LLM-powered Voice Q&A via Adaptive Preemption
+
+
+
+
+                                    Xiang Wang                                                                Yuanchun Li
+                                Tsinghua University                               Institute for AI Industry Research (AIR), Tsinghua University
+                                   Beijing, China                                                             Beijing, China
+                        x-wang20@mails.tsinghua.edu.cn                                              liyuanchun@air.tsinghua.edu.cn
+
+                                            Ju Ren                                                                                Lichen Pang
+      Department of Computer Science and Technology, Tsinghua University                                                Juhaokan Technology Co.,Ltd
+        State Key Laboratory of Internet Architecture, Tsinghua University                                                      Qingdao, China
+                                        Beijing, China                                                                      cliff.pan@hisense.com
+                                   renju@tsinghua.edu.cn
+
+              Shansong Yang                                                                 Yunxin Liu
+      Juhaokan Technology Co.,Ltd                             Institute for AI Industry Research (AIR), Tsinghua University
+              Qingdao, China                                                              Beijing, China
+       yangshansong@hisense.com                                                  liuyunxin@air.tsinghua.edu.cn
+
+
+
+
+       Abstract—Large  Language  Models  (LLMs)  are  increasingly                 ing, natural language generation, and cross-domain adaptabil-
+    deployed for voice Q&A, mainstream serving frameworks over-                    ity, making them the dominant solution for smoother, more in-
+    look inter-token latency, which is crucial for natural, real-time              telligent voice interactions. Traditionally, LLM-powered voice
+    speech fluency. Current frameworks, optimized for end-to-end                   Q&A used a cascaded architecture [2], [5] (Speech-to-Text
+    metrics,  further  struggle  due  to  the  monolithic  co-batching             →   LLM    →   Text-to-Speech), which caused significant delays
+    of  speech  and  LLM  modules,  preventing  module-wise  tuning
+    under heterogeneous computational profiles and causing severe                  because speech synthesis could only begin after the entire text
+    smoothness degradation under high concurrency. We introduce                    output was generated. To address this latency and improve
+    VoLLM,  a  smoothness-aware  serving  framework  designed  for                 user experience, the end-to-end approach has emerged, where
+    SpeechLLMs.  VoLLM’s  core  contributions  are:  (i)  an  offline              large-scale SpeechLLMs [6]–[14] utilize streaming generation
+    latency-bounded sampling profiler that reduces sampling space                  to enable real-time speech synthesis concurrently with text
+    for efficient latency modeling; (ii) an online time-budget-aware
+    adaptive preemption scheduler that adaptively inserts new re-                  production.
+    quests while preserving inter-token constraint for ongoing re-                    However, deploying these SpeechLLMs for Q&A applica-
+    quests; and (iii) a stateful batch executor that enables module-               tions on a server-side framework necessitates meeting strict
+    wise batch inference based on request status. VoLLM achieves up                performancemetrics,particularlyconcerninglatency,toensure
+    to a 92.7% reduction in average response latency across diverse                a high-quality, responsive user experience. It is challenging
+    NVIDIA GPUs while guaranteeing fluent token emission.
+       IndexTerms—voice question answering, SpeechLLM, adaptive                    for current LLM serving systems to fully unleash the power
+    preemption.                                                                    of  end-to-end  SpeechLLMs.  Current  LLM  serving  frame-
+                                                                                   works  [15]–[18]  are  designed  for  efficient  LLM  inference
+                             I.  INTRODUCTION                                      but  generally  lack  effective  support  for  SpeechLLMs.  As
+       LLMs are increasingly prominent, driving significant ad-                    demonstrated in Table II, the out-of-the-box deployment of
+    vancementsinnaturallanguageprocessingandvoiceQ&Aap-                            SpeechLLMs in state-of-the-art LLM serving framework [16]
+    plications such as voice-based customer support [1], personal                  revealed  significant  inter-token  latency  (time  between  two
+    voice assistant [2], immersive learning assistant [3], mental                  consecutive  emitted  speech  tokens)  under  high  workloads,
+    health support [4], voice broadcast assistant. Unlike conven-                  which substantially degraded user experience.
+    tional  rule-based  or  lightweight  models  that  produce  frag-                 The  fundamental  issue  lies  in  the  fact  that  the  opti-
+    mented dialogues, LLMs offer superior contextual understand-                   mization goal of existing serving systems are focused on
+                                                                                   end-to-end latency or throughput in LLM inference while
+      This work was done when Xiang Wang was an intern at the Institute for        neglecting  the  inter-token  latency,  a  parameter  directly
+    AI Industry Research (AIR), Tsinghua University.                               affecting  output  smoothness  and  a  key  determinant  of
+
+
+
+1530-2075/26/$31.00 ©2026 IEEE                                                321
+DOI 10.1109/IPDPS65963.2026.00037
+        Authorized licensed use limited to: TIANJIN UNIVERSITY. Downloaded on December 08,2026 at 08:34:01 UTC from IEEE Xplore.  Restrictions apply.
+
+===== PAGE 2 =====
+userexperiencequality.Furthermore,thesesystemsexhibit                           essential to model the latency characteristics of each module
+a  notable  deficiency  in  effective  scheduling  mechanism                    in a comprehensive manner. Hence, we have to face another
+specifically tailored for speech component integration. In                      crucialchallenge:how to perform efficient latency modeling
+many  systems,  the  speech  and  LLM  modules  are  treated                    for various SpeechLLM modules. Since latency estimation
+as  a  single  unit,  forcing  a  shared  batch  size.  This  co-               for these components involves multiple variables (e.g., batch
+batching  constraint  prevents  each  module  from  tuning  its                 size, input sequence length), conducting exhaustive sampling
+own processing parameters to match heterogeneous compu-                         is computationally infeasible. To address this limitation, we
+tational profiles and system requirements. While the impact                     implemented an efficient offline profiling mechanism that uses
+is negligible under light load—latency and token-generation                     strategically bounded sampling. This method is specifically
+fluency remain largely unaffected—high-concurrency settings                     guidedbyvoiceQ&Aapplicationrequirementsandinter-token
+with large batches amplify module overhead and introduce                        latency  constraint,  allowing  for  a  rapid  yet  comprehensive
+severebottlenecks.Accordingly,component-awaremicrobatch                         measurement of latency across all system components.
+schedulingforSpeechLLMsisessentialtoimproveend-to-end                              To effectively implement the scheduling decisions provided
+latency and perceived fluency in Q&A applications.                              by the scheduler, we have to design a flexible and adaptive
+  In this paper, we propose VoLLM, a smoothness-aware                           model executor at runtime. In contrast to conventional LLM
+SpeechLLM serving framework designed to minimize aver-                          executors that uniformly process batched requests, our system
+age user response latency while providing guaranteed inter-                     handles batches with substantial heterogeneity in processing
+token latency constraint. Ours system encompasses three key                     phases and computational states. To manage this complexity,
+components: an offline latency-bounded-sampling profiler, an                    we require a stateful batch executor with sophisticated capa-
+online time-budget-aware adaptive preemption scheduler and                      bilities. This executor must intelligently categorize requests by
+a  stateful  batch  executor.  By  decomposing  the  model  into                state, optimize batch formation for the appropriate computa-
+discrete functional modules, we enable the profiler to conduct                  tional modules, and adaptively respond to fluctuating runtime
+comprehensive analysis of each component with exceptional                       conditions, consequently enforce the scheduling policy.
+efficiency. The scheduler leverage the profiling data alongside                    We summarize our contributions as follows:
+real-timeworkloadinformationtogenerateoptimizedschedul-                            •   We performed a detailed module-wise profiling of exist-
+ing strategies, which are seamlessly implemented through a                            ing LLM serving frameworks for SpeechLLMs, identify-
+runtime executor.                                                                     ing fundamental deployment limitations and critical opti-
+  To  build  the  VoLLM,  we  have  to  overcome  numerous                            mization opportunities. These findings directly informed
+challenges. The first pivotal challenge concerns cross-request                        our design approach.
+scheduling  orchestration.  The  critical  question  is  that  how                 •   We  develop  a  latency-bounded-sampling  profiler  that
+can the system organize and dispatch different requests                               enables  rapid  and  efficient  latency  modeling  for  each
+whilesimultaneouslyensuringstringentinter-tokenlatency                                module in SpeechLLM.
+constraint  and  efficiently  utilizing  residual  time  budget                    •   We  propose  a  time-budget-aware  adaptive  preemption
+to  accelerate  responses  to  newly  arriving  requests. Our                         scheduler that facilitates dynamic insertion of incoming
+analysis revealed that SpeechLLMs demonstrate low token                               requests, significantly reducing average response latency.
+generation latency under small batch conditions, as evidenced                      •   We design a stateful batch executor that is employed to
+in Table I, offering considerable scheduling flexibility. This                        perform modular batch inference, dynamically grouping
+characteristics is particularly beneficial for voice Q&A ap-                          requests by their status to effectively enforce scheduling
+plications,  where  token  generation  merely  needs  to  match                       decisions.
+human  speech  rates,  typically  2-4  words  per  second  [19].                   •   Our evaluation across various NVIDIA GPUs demon-
+The stochastic pattern of user requests arrivals enables judi-                        strates that VoLLM attains an average response latency
+cious scheduling strategies that maintain inter-token latency                         reduction  of  up  to  92.7%  under  rigorous  inter-token
+for ongoing interactions while concurrently reducing average                          latency constraint.
+response times across the system.                                                             II.  BACKGROUND AND MOTIVATION
+  Drawingupontheseobservations,specificallythesequential                        A. Understanding Voice Q&A Applications
+execution of SpeechLLM modules and the independence of
+individualrequests,weintroduceatime-budget-awareadaptive                           In  voice  Q&A  applications,  two  critical  metrics  define
+preemption scheduler. This scheduler intelligently inserts new                  user experience quality: inter-token latency (the smoothness
+requests  during  the  token  generation  process,  dynamically                 between  speech  segments)  and  first  speech  token  latency
+adjusting based on real-time system workload. To maximize                       (the  initial  response  delay).  Through  practical  observation,
+time budget utilization and further reduce average response                     we find users generally tolerate sightly longer wait times for
+latency, we also propose layer-wise scheduling for the speech                   the first response [20]. What truly impacts their perception
+encoder alongside chunked-prefill with an adaptive chunk size                   is how seamlessly the system delivers speech once it starts
+for LLM backbone.                                                               generating. If pauses exceed perceptible thresholds (e.g. 333
+  To deliver accurate scheduling decisions without compro-                      ms/token  [19])  during  continuous  audio  output,  it  creates
+mising the seamless progression of ongoing interactions, it is                  disruptive “robotic gaps” that undermine conversation flow.
+
+
+
+
+
+
+                                                                            322
+
+   Authorized licensed use limited to: TIANJIN UNIVERSITY. Downloaded on December 08,2026 at 08:34:01 UTC from IEEE Xplore.  Restrictions apply.
+
+===== PAGE 3 =====
+                                                                                      TABLE I: LLaMA-Omni Performance Analysis (ms)
+
+                                                                                                                                           Average
+                                                                                        Batch Size     Speech Encoder     LLM Prefill     Generation
+                                                                                                                                          Time/token
+                                                                                             1               26.1             21.3           26.2
+                                                                                             2               41.8             21.4           29.6
+                                                                                             3               59.0             25.9           32.6
+                                                                                             4               76.9             36.5           34.0
+                                                                                             5              101.9             50.5           36.0
+                                                                                             6              119.1             56.2           38.5
+                                                                                             7              137.2             58.9           42.2
+                                                                                             8              157.1             69.2           44.6
+      Fig. 1: Common SpeechLLM processing pipeline.
+  This  rationale  underscores  the  critical  need  to  prioritize
+guaranteed  smooth  speech  delivery  as  an  essential  system
+requirement, while accommodating reasonable flexibility in
+initial response latency. This prioritization is maintained even
+if it requires a marginal increase in startup latency before the
+initial audio output.
+
+
+B. Common SpeechLLM Architecture                                                 Fig. 2: Adaptive scheduling for concurrent requests with QoS
+  Following the release of GPT-4o [9], numerous open-source                      compliance.
+SpeechLLMs  enabling  streaming  generation  have  emerged,                      C. Scheduling Flexibility
+such as LLaMA-Omni [7], Mini-Omni [6], GLM-4-Voice [8].                             We  perform  a  comprehensive  analysis  of  SpeechLLM,
+These models share similar structures and parameter scales,                      specifically utilizing the LLaMA-Omni [7] model with hug-
+typically integrating speech encoding and decoding modules                       gingface  [22]  as  the  backend  equipped  with  an  NVIDIA-
+into a base LLM. The three components are jointly optimized                      A800-80GBGPUwhichiscommonLLMinferencedevice(all
+through multi-stage fine-tuning to form a unified SpeechLLM.                     experimental data including figures and tables in this section
+For the final audio output, the generated speech tokens are                      use this model as their foundation). For this investigation,
+transformed into audible speech signals using a remarkably                       we replicated the same audio input multiple times and fed it
+lightweight and off-the-shelf vocoder [19].                                      into the model with varying batch sizes. The output sequence
+  As depicted in Fig. 1, the processing pipeline operates as                     length for the audio input is 80. The detailed outcomes of
+follows. The raw inputs are pre-processed and fed into the                       these experiments are presented in Table I.
+speech encoder which transforms raw audio inputs into LLM-                          Notably,  SpeechLLMs  exhibit  enhanced  processing  effi-
+compatible embeddings. Leveraging these representations, the                     ciency  during  token  generation  (including  both  LLM  and
+LLM sequentially generates textual tokens accompanied by                         speech decoder computation) under reduced batch sizes. This
+contextual  hidden  states.  The  speech  decoder  then  maps                    characteristic offers a major scheduling advantage for high-
+these  hidden  states  into  discrete  audio  tokens,  which  are                concurrency multi-user serving. Since token generation speed
+subsequently synthesized into speech waveforms via a light-                      in voice Q&A applications only needs to suffice within the
+weight and efficient vocoder. Notably, speech encoders are                       inter-token  latency  constraint,  the  residual  latency  budget
+commonly  adapted  via  fine-tuning  on  Whisper’s  [21]  pre-                   can be leveraged to incorporate other users into the system,
+trained encoder architecture, while decoders utilize standard                    thus mitigating average response latency and optimizing the
+transformer  blocks  configured  for  non-autoregressive  token                  Quality-of-Experience (QoE).
+prediction, enabling prioritizing low-latency response critical                     Fig.2presentsasimplifiedcasestudydemonstratingrequest
+for interactive applications.                                                    schedulingchallengesincurrentLLMservingsystems.During
+  Although  some  SpeechLLMs  [8],  [11]  incorporate  the                       token  generation  for  request R1,  the  system  receives  the
+speech decoder within the LLM during pre-training, enabling                      request R2.  A  sequential  execution  model  waiting  for     R1
+simultaneous generation of both text and speech tokens and                       completion would incur excessive response latency for R2,
+subsequently processed through a linear module, they never-                      while direct preemption ofR2 violates the inter-token latency
+theless maintain a streaming alternating generation paradigm                     constraint  for R1.  The  optimal  solution  involves  adaptive
+for text and speech tokens. The computational workflow in                        preemption scheduling that strategically partitions available
+these approaches remains fundamentally consistent with the                       latency budgets. Through controlled interruption of R1’s pro-
+pipeline illustrated in Fig. 1.                                                  cessing phases without compromising its inter-token latency
+                                                                                 guarantees,  the  system  achieves  concurrent  execution  that
+
+
+
+
+
+                                                                            323
+
+   Authorized licensed use limited to: TIANJIN UNIVERSITY. Downloaded on December 08,2026 at 08:34:01 UTC from IEEE Xplore.  Restrictions apply.
+
+===== PAGE 4 =====
+TABLE   II:   Serving   Performance   Comparison   between
+SGLang and VoLLM on Nvidia A800-80GB GPU (ms)
+
+                 Avg Response     Token Timeout(%)      Avg Timeout
+     SGLang          380.7               87.5               241.1
+     VoLLM          5524.5                0.0                0.0
+
+
+
+
+
+
+
+
+
+                                                                                                    Fig. 4: Overview of VoLLM.
+
+       (a) Speech decoder             (b) Speech encoder and LLM                 end inference. Critically, current deployment rigidly couples
+                                                                                 allthreecomponentswithinamonolithicschedulingunit.This
+Fig.  3:  The  computational  overhead  analysis  of  different                  coupling  forces  the  speech  modules’  workload  distribution
+components in LLaMA-Omni under various workloads.                                to be entirely dependent on the LLM’s dynamic demands.
+significant reduces R2’s response latency. This strategic task                   However, empirical data evidenced in Fig. 3 contradicts this
+interleaving  enables  timely  serving  of  new  requests  while                 rigid dependency, clearly showing that each module exhibits
+preserving strict QoE compliance for ongoing requests.                           distinct computational cost profiles across varying workloads.
+                                                                                 Therefore, maximizing scheduling efficiency requires the de-
+D. Limitations of LLM Serving Frameworks                                         coupled scheduling of these three components, allowing for
+  To systematically evaluate the limitations of current LLM                      the adaptive allocation of workloads based on the stringent
+serving  frameworks  in  processing  SpeechLLMs,  we  per-                       inter-token latency constraint.
+formed comprehensive end-to-end benchmark assessments us-                           Thirdly, while increasing the request batch size during LLM
+ing SGLang [16], a state-of-the-art LLM serving system. Our                      decoding often boosts GPU utilization and system throughput,
+experimental setup leveraged established speech corpora [23]                     this strategy unintentionally overloads the speech decoder. As
+as input sources, with request arrival patterns modeled ac-                      the decoding batch size and the number of generated tokens
+cording to Poisson distribution parameters that generated an                     per  request  both  progressively  rise,  the  speech  decoder’s
+arrival rate of approximately 8 requests per second, which                       overhead exhibits a nonlinear growth (Fig. 3a). This rapidly
+represents a high-intensity workload scenario. Throughout the                    increasing overhead can become the dominant bottleneck in
+evaluation process, we implemented strict inter-token latency                    the forward generation process, eventually violating the inter-
+constraint of 333 ms, aligning with human speech rate about                      token latency constraint. Therefore, the effective solution is
+3 tokens/s [24], while maintaining service reliability for 411                   to estimate the computational costs of individual modules and
+consecutive requests. The experimental results are shown in                      judiciously control their workload allocations to prevent this
+Table II.                                                                        systemic inefficiency.
+  As  demonstrated,  while  scheduling  strategy  in  SGLang                        The above analysis motivates our design of a time-budget-
+yields shorter average response latency, approximately 87.5%                     aware  adaptive  preemption  scheduling  strategy,  which  bal-
+of tokens exhibit severe latency issues, with their inter-token                  ances minimizing average response time with strict adher-
+latency exceeding the threshold by an average of 241.1 ms,                       ence to inter-token latency constraint. As shown in Table II,
+substantially exceeding acceptable inter-token latency thresh-                   our method guarantees compliance with inter-token latency
+oldsandsignificantlycompromisinguserexperience.Thislim-                          requirements while maintaining end-to-end response delays
+itation primarily stems from following fundamental aspects.                      within required specifications.
+
+  Firstly,existingservingframeworkstypicallyadoptaprefill-                                                    III.  DESIGN
+prioritize  scheduling  policy  (direct  preemption   in  Fig.  2).                 Fig. 4 illustrates the architecture of VoLLM, which com-
+Although  this  approach  reduces  average  response  latency,                   prises three core components: a time-budget-aware adaptive
+its  frequent  preemption  fatally  compromises  the  temporal                   preemption  scheduler,  a             latency-bounded-sampling  profiler
+coherence of speech token generation. This disruption results                    and a stateful batch executor. The execution workflow begins
+in perceptible gaps and uneven pacing, directly violating the                    by converting multiple user speech inputs into tensors via
+strict inter-token latency requirement (e.g. 333 ms) necessary                   CPU-based real-time preprocessing. Subsequently, the sched-
+for natural conversational flow in voice Q&A systems.                            uler prioritizes these requests and calculates the optimal mod-
+  Secondly,   prevailing   frameworks   employ   LLM-centric                     ule computation allocations within the current time budget,
+scheduling  that  neglects  the  heterogeneous  computational                    strictly adhering to the inter-token latency constraint using
+overhead of the speech encoder and decoder during end-to-
+
+
+
+
+
+                                                                            324
+
+   Authorized licensed use limited to: TIANJIN UNIVERSITY. Downloaded on December 08,2026 at 08:34:01 UTC from IEEE Xplore.  Restrictions apply.
+
+===== PAGE 5 =====
+                                                                                by two critical factors: batch size and total sequence length.
+                                                                                We drastically improved the efficiency of latency profiling
+                                                                                by abandoning the original extensive two-dimensional grid in
+                                                                                favor of a methodology that significantly reduces redundant
+                                                                                sampling  points.  Applying  this  systematic  approach  across
+                                                                                the speech components and LLM component proved highly
+                                                                                effective, cutting the total sampling time from several tens of
+                                                                                hours down to merely a few hours.
+Fig. 5: The two-dimensional region represents the sampling
+space for the speech decoder latency modeling.                                  B. Time-Budget-Aware Adaptive Preemption Scheduler
+offline profiling data. These decisions are then passed to the                     Non-preemptive scheduling, as shown in Fig. 6  1⃝, ensures
+statefulbatchexecutor,whichcoordinatestaskdistributionand                       smooth  token  generation  for  all  requests  but  often  causes
+boosts throughput by batching requests for identical modules.                   significant head-of-line blocking (HOLB) effects, which in-
+Concurrently,theexecutorcachesintermediateresultsfortasks                       creases the average user response time. Therefore, a preemp-
+awaiting first-token generation and outputs final speech tokens                 tive scheduling mechanism is necessary to mitigate this issue
+for all completed end-to-end computations.                                      and reduce average response time.
+A. Latency-Bounded-Sampling Profiler                                               Strawman: Sarathi-Serve with fixed chunk size. Prior-
+  Efficient runtime scheduling demands precise latency mod-                     itizing the reduction of inter-token latency is paramount to
+eling  of  all  component  models.  As  Fig.  1  illustrates,  the              achieving our optimization goal. Chunked-prefill, a technique
+SpeechLLM execution pipeline is structured as a series of                       proposedbySarathi-Serve[25],enablesthebatchexecutionof
+sequential stages. Accurately modeling this system’s latency                    prefill and decoding computations across multiple LLM input
+requires  considering  several  critical  factors,  notably  input              sequences, thereby reducing inter-token latency and enhancing
+sequence length l and batch size b, etc.                                        system throughput. This approach implements a preemptive
+  Direct  sampling  across  this  high-dimensional  parameter                   scheduling mechanism that facilitates the batch execution of
+space  is  prohibitively  inefficient.  An  exhaustive  approach                ongoing  requests’  decoding  and  incoming  requests’  prefill
+would require an excessive number of measurements, leading                      operations. This strategy minimizes waiting time for incom-
+to substantial computational expense with diminishing returns                   ing  requests  while  simultaneously  boosting  overall  system
+on model accuracy. For example, computational latency of                        throughput.
+speechdecoderdependsonl andb.With O (bl ) samplingcom-                             However, this approach suffers from two main limitations.
+plexity, sampling time grows non-linearly as these variables                    First, it remains LLM-specific, neglecting the computational
+increase. The curse of high dimensionality renders exhaustive                   overhead of the speech encoder and decoder modules. Second,
+domain exploration infeasible for this system.                                  the  chunk  size  critically  influences  overall  system  perfor-
+  Our analysis of real-world voice Q&A operations has re-                       mance, as it directly corresponds to the LLM’s prefill token
+vealed two fundamental sampling criteria that govern system                     budget. As illustrated in Fig. 6  2⃝, choosing a large chunk
+performance.  Firstly,  user  voice  inputs  are  typically  brief,             size to serve multiple requests fails to guarantee the inter-
+resultinginembeddingswithalimitedandpredictablerangeof                          tokenlatencyconstraint.Conversely,aswewilldemonstratein
+input sequence lengths. Secondly, our strict inter-token latency                Section V, using a smaller chunk size introduces unacceptable
+constraint  is  inevitably  violated  when  the  batch  size  and               overhead, thereby increasing the average response latency per
+mean input sequence length exceed specific thresholds. This                     request.
+necessitates rejecting any requests that would breach these                        Our  solution:  time-budget-aware  adaptive  preemptive
+performance parameters, effectively confining the scheduling                    scheduling. Our key insight exploits the disparity between the
+space particularly for batch size within well-defined opera-                    required inter-token latency constraint and the actual token
+tional limits.                                                                  generation time during the decoding phase. We leverage this
+  We employ a zig-zag sampling approach in N-dimensional                        gap to interleave the scheduling of newly arrived requests.
+space by systematically varying one dimension while fixing                      This approach guarantees an uninterrupted generation flow for
+the remaining N-1 components. The current variable is incre-                    ongoing requests while effectively minimizing the response
+mentallyadjusteduntiltheobjectivefunction(latency)exceeds                       latency for new arrivals.
+a threshold or its boundary is reached. The algorithm then                         Leveraging the LLM’s autoregressive property, we define
+cycles to the next variable, reversing the sampling direction.                  the inter-token latency constraint as the time budget for each
+This process facilitates comprehensive exploration while pro-                   speech token generation interval. Consequently, the primary
+gressively narrowing the solution space through directional                     challenge is designing a mechanism to adaptively insert new
+reversals and boundary constraints.                                             requests while strictly adhering to this time budget.
+  The latency sampling space for the speech decoder, shown                         Within the time budget, the system comprises three primary
+inFig.5,revealsthatperformanceispredominantlyinfluenced                         computational components: speech encoder T enc  , LLM T llm
+
+
+
+
+
+
+                                                                            325
+
+   Authorized licensed use limited to: TIANJIN UNIVERSITY. Downloaded on December 08,2026 at 08:34:01 UTC from IEEE Xplore.  Restrictions apply.
+
+===== PAGE 6 =====
+Fig. 6: Illustrations of different scheduling methods.  1⃝   Non-preemptive scheduling: subsequent requests are severely blocked
+by ongoing requests, resulting in excessively long response latency.  2⃝    naive Sarathi-Serve: chunk size directly influences
+end-to-end performance, constituting a critical parameter affecting overall system efficiency.❸  Ours: a fined-grained adaptive
+preemption mechanism that supports layerwise speech encoding and LLM chunked-prefill, efficiently utilizing the time budget.
+It achieves the shortest average response latency while adhering to the inter-token latency constraint.
+
+
+                                                                                   below  that  30  ms  threshold  is  rendered  unusable  for  new
+                                                                                   requests.  These  pending  requests  are  forced  to  wait  until
+                                                                                   the next scheduling cycle, effectively leaving the insufficient
+                                                                                   yet available time resources idle. This inefficiency ultimately
+                                                                                   translates directly into increased response latency.
+                                                                                      To  maximize  the  utilization  of  limited  time  budget,  we
+      Fig. 7: Layer-wise execution tradeoff visualization.                         generalize the batch size to include fractional values in con-
+and speech decoder T dec  . These components are governed by                       dition (4) and propose a fine-grained adaptive preemption-
+the following constraints.                                                         based strategy shown in Fig. 6❸, further reducing the average
+                                                                                   response latency. For implementation convenience, we adopt
+                       T enc  +  T llm  +  T dec  ≤  T c                        (1)distinct fine-grained scheduling strategies for the base LLM
+                T enc  ≥  0.0,T       llm  >  0.0,T       dec  >  0.0                   (2)and speech encoder components. Specifically, the base LLM’s
+                                                                                   input  sequence  is  segmented  into  chunks  to  enable  fine-
+                  S ienc  ≥  S illm  ≥  S idec ,∀i  ∈ [0,N    )                  (3)grained scheduling, while a layer-wise fine-grained scheduling
+                  B  enc  ≥  0.0,B       dec  ≥  B  llm  >  0.0                      (4)approach is used for the speech encoder.
+                                                                                      For fine-grained scheduling of the speech encoder, we faced
+where T c  denote the time budget, and B   represent the batch                     a trade-off: prioritize a smaller batch size to process more
+size per module, N   is the number of newly queued requests                        layers, or use a maximum batch size to compute fewer layers
+that have not yet received an initial response. S  is a binary                     (as  shown  in  Fig.  7).  We  adopted  the  latter  approach  to
+variableindicatingthestatusoftheserequests,where0denotes                           maximize GPU utilization and system throughput. However,
+incomplete computation and 1 signifies completion. Notably,                        this strategy is limited; system throughput plateaus once the
+condition (2) ensures that computation involving both LLM                          batch size hits its saturation point. Our performance analysis
+and speech decoder component occurs in every scheduling cy-                        revealed that this saturation point precisely corresponds to the
+cle, thereby prioritizing token generation for ongoing requests.                   optimal batch size for individual speech encoder layers, and
+Condition (3) mandates the sequential execution order among                        further increases offer no benefit.
+the different modules within the model.                                               To  optimize  for  rapid  first  speech  token  response,  we
+   The maximum schedulable batch sizeB   for each module is                        excludefine-grainedschedulingpartitionsfortheentirespeech
+determined adaptively within the time budget. This determi-                        decoder and instead treat it as a single scheduling unit. This
+nation relies on fusing the current request status, the defined                    design choice explicitly prioritizes low response latency over
+system constraints (1) (2) (3) (4), and the latency models                         potential throughput gains. To further enhance GPU utiliza-
+provided by the offline profiler.                                                  tion and mask the computational latency during the LLM’s
+   However, integer batching can lead to the underutilization                      decoding phase, we also enable mixed-batch processing. This
+of the time budget and missed scheduling opportunities. For                        allows  the  decode  operations  of  ongoing  requests  to  run
+instance, if a complete speech encoder computation with a                          parallel alongside the prefill computations of new requests,
+batch size of 1 requires 30 ms, any available time budget                          maximizing hardware efficiency.
+
+
+
+
+
+
+                                                                               326
+
+   Authorized licensed use limited to: TIANJIN UNIVERSITY. Downloaded on December 08,2026 at 08:34:01 UTC from IEEE Xplore.  Restrictions apply.
+
+===== PAGE 7 =====
+Algorithm 1 The Time-Budget-Aware Adaptive
+Preemption Scheduler
+ 1: Input:  Ongoing  requests R  on    ,  suspended  requests  in
+     last scheduling periodR  enc  ,R  p and unscheduled requests
+     R  wait   . All requests are sorted by waiting time                             Fig. 8: Adaptive batching inference in stateful batch executor.
+ 2: Output: New added requestsR  out   to be executed
+ 3: Initialization:R  out  ←∅                                                        function CalculateLayerLimit, is then invoked. This
+ 4: Estimate compute time ofR  on  , update time budgetTrem                          function leverages the current scheduling cycle’s time budget
+     //  1⃝   prioritize the requests in speech encoder stage                        and offline profiling data to evaluates whether the requests
+ 5: ifR  enc   /∈∅  then                                                             in R  enc    can complete their speech encoding computations
+ 6:      E  id =  CalculateLayerLimit            (T  rem  ,R  enc  )                 within the remaining time Trem   . If the function determines
+ 7:    R  out  = R  out  ∪R   enc                                                    that all requests inR  enc   can complete their speech encoding
+ 8:       if E  id  larger than speech encoder layer number then                     computations,theyaretransferredtoR  p,R  enc   issubsequently
+ 9:        R  p = R  p ∪R   enc                                                      cleared, and the time budget Trem     is accordingly updated.
+10:        R  enc   = ∅ and updateTrem                                               Otherwise, the requests are moved toR  out  , and the scheduler
+11:       else                                                                       terminates(Line5-14).Next,theprefillqueueR  p isexamined.
+12:             returnR  out                                                         The functionCanCompletePrefill is called to assess the
+13:       end if                                                                     feasibility of completing each request in R  p  for full prefill
+14: end if                                                                           computation  during  the  current  scheduling  cycle.  Requests
+     //  2⃝   prioritize the requests for LLM prefill initiation                     that are deemed feasible are transferred to R  out  , and R  p  is
+15: c = 0                                                                            updated accordingly. If no requests are deemed feasible,R  out
+16: ifR  p  /∈∅  then                                                                is returned directly (Line 15-25).
+17:       whileR  p  /∈∅  do                                                            For the unscheduled requests in the waiting queueR  wait   ,
+18:           r = R  p.front  ()                                                     the algorithm implements a multi-step selection strategy to
+19:             if CanCompletePrefill           (r,c,  Trem  ,R  on ) then           fully utilize the remaining time budget. First, it sequentially
+20:               c =  c +1,  R  out .push(r         ), R  p.pop(r       )           processes  requests  until  no  additional  ones  can  be  fully
+21:             else                                                                 completed within the current constraints (Lines 27–28). Next,
+22:                  returnR  out                                                    the algorithm checks if new requests can be incorporated to
+23:             end if                                                               perform both speech encoding and partial LLM prefill (Lines
+24:       end while                                                                  29–31).Finally,toensuremaximumefficiency,asuitablebatch
+25: end if                                                                           of requests is selected from R  wait    to execute partial speech
+     //  3⃝   process the waiting queue including newly arrivals                     encoder computation, thereby fully exploiting the time budget
+26: for ri ∈R   wait    do                                                           (Lines 32–34).
+27:       if CanCompletePrefill           (r  i,c +  i,Trem  ,R  on ) then
+28:        R  out .push(r             i), R  wait  .pop(r          i)                C. Stateful Batch Executor
+29:       else ifCanPartialPrefill         (r  i,c+ i,Trem  ,R  on ) then               In conventional LLMs, batch inference handles inputs with
+30:        R  out .push(r             i), R  wait  .pop(r          i)                homogeneous states, requiring only standard LLM compute
+31:             UpdateR  enc  ,R  p                                                  operations. SpeechLLM, however, operates in a more complex
+32:       else                                                                       scenario characterized by heterogeneous input states. Specifi-
+33:             Update Trem  ,R  wait  ,R  enc     and  perform  partial             cally,requestswithinaSpeechLLMbatchmaysimultaneously
+     speech encoding CalculateLayerLimit            (T  rem  ,R  enc  )              existindifferentprocessingphases.Somearependingthegen-
+34:       end if                                                                     eration of the first token, while others have already advanced
+35: end for                                                                          to the token generation stage. This waiting state is further
+36: returnR  out                                                                     differentiated: inputs may be newly added, or they may have
+   Algorithm 1 presents the pseudo-code implementation of                            already completed speech encoding and partial LLM prefill.
+a time-budget-aware adaptive preemption scheduler. The core                          This inherent state heterogeneity significantly complicates the
+ideaistotreatoneforwarditerationofthemodelasaschedul-                                batch inference process, necessitating sophisticated and effi-
+ing cycle. Within each cycle, priority is given to resuming                          cient management strategies to ensure optimal performance.
+suspended requests that had performed partial computations                              To  efficiently  execute  SpeechLLM  batch  inference,  we
+in the last iteration (i.e., partial speech encoding R  enc    and                   design a stateful batch executor. This executor automatically
+chunked-prefillR  p). This mechanism is essential to prevent                         allocates batch inputs to their respective modules based on
+request starvation (Lines 5-25).                                                     their processing states. It then sequentially executes inference
+   To be specific, the scheduler first prioritizes requests in                       for each module, respecting inter-module dependencies. Cru-
+R  enc  , which just finished partial speech encoding in the previ-                  cially,itcachesintermediateoutputsforsubsequentscheduling
+ousschedulingperiod.Toensuretimelycompletion,adecision                               or fetches previous cached results as needed.
+
+
+
+
+
+
+                                                                                327
+
+    Authorized licensed use limited to: TIANJIN UNIVERSITY. Downloaded on December 08,2026 at 08:34:01 UTC from IEEE Xplore.  Restrictions apply.
+
+===== PAGE 8 =====
+  As illustrated in Fig. 8, the stateful batch executor begins                 Table III. These GPU variants represent prevalent computing
+analyzing input status upon receiving scheduling decisions.                    hardware across edge server architectures.
+In  the  current  cycle,  inputs  are  dynamically  mapped  to                    Metrics. We set the inter-token latency constraint to 333
+their required processing modules: Input R2 is scheduled to                    ms, i.e. 3 token/s, to maintain consistency with typical human
+complete its speech encoder computations. Input R1, having                     speech  rates  [19].  We  conducted  comparative  analyses  to
+finished speech encoding previously, advances to LLM prefill                   determine the minimum achievable mean response time and
+computations. Meanwhile, inputsR3 andR4 have advanced to                       the maximum attainable speech token goodput.
+the token generation phase, requiring batched LLM decoding                        Models. For our experiments, we utilize LLaMA-Omni [7]
+andspeechdecodercomputationstoproducetheirnexttokens.                          model. This architecture is built upon the open-source Llama-
+  Therefore, the operational sequence proceeds as follows.                     3.1-8B-Instruct [27] foundation model. It integrates speech
+Theinputbatchisfirstsplitintotwo.Batch1(R2)runsspeech                          encoder and decoder modules to facilitate end-to-end process-
+encoder computation. The executor then caches R2’s output                      ing, with the encoder module placed at the input stage and
+and terminates the request. Batch 2 (R1, R3, R4) proceed                       the decoder module at the output stage of the core LLM.
+to the for hybrid inference (R1   for prefill, R3 and R4 for                   Furthermore, a customized adaptor module is included during
+decoding). After this,R1’s hidden states are cached and    R1 is               joint training, which allows the system to deliver ultra-low
+terminated. Finally, the remaining R3 and R4 are directed to                   latency user response.
+speech decoder to generate new tokens.                                            Workloads. We employ the widely acknowledged speech
+  Notably, as illustrated in Fig. 3a, the computational over-                  dialogue  dataset  [23]  to  simulate  real-world  user  queries.
+head associated with the speech decoder demonstrates a non-                    Thismultimodalspeech–textdialoguecorpuscontainsapprox-
+linear increase as a function of both batch size and the number                imately573,000examples,eachfullyequippedwithuserinput
+of  output  tokens  per  input.  To  address  this  challenge  and             text, response text, corresponding audio files, and discretized
+mitigatetheassociatedoverhead,weproposeanadaptivebatch                         codec  sequences.  To  model  the  stochastic  arrival  patterns
+splitting strategy. Specifically, when the batch size surpasses a              of user requests, a Poisson distribution is implemented. We
+predefinedthresholdduringthespeechdecoderstage,theinput                        adjust  the  distribution  parameter λ   (the  mean  number  of
+batch is dynamically partitioned into two smaller batches for                  arrived requests per second) to emulate varying load inten-
+sequential processing.                                                         sities, allowing for performance assessment under different
+                                                                               workloadpressures.Thesimulationperiodissetat50seconds,
+                       IV.  IMPLEMENTATION                                     within which the system processes multiple randomly arriving
+  We     developed     VoLLM,     a     SpeechLLM     serving                  requests.
+framework    built    upon    SGLang    (v0.3.4.post2)    [16],                   Baselines. We compare VoLLM with following baselines.
+a   cutting-edge   LLM   serving   system   that   incorporates                   •   No Preemption. New requests reside in a waiting queue
+advanced  inference  optimizations  including  flashInfer  [26]                      until current processing concludes. They then enter the
+and   speculative   decoding,   etc.   VoLLM   is   specifically                     scheduling queue, where in each cycle the system seeks
+designed  for  single-GPU  deployment  in  edge  computing                           to maximize the batch size while adhering to system con-
+environments.   We   implemented   a   custom   preemptive                           straints,includingmemoryandotherresourcelimitations.
+scheduler  by  modifying get_new_batch_prefill  and                               •   Direct  Preemption  (by  default  in  SGLang).  Newly
+get_next_batch_to_run  interface  in  SGLang,  while                                 requests  immediately  enter  the  scheduling  queue  and
+preserving the original iteration-level scheduling architecture.                     preempt ongoing token generation processes. The system
+Additionally,  we  ported  a  huggingface-based  SpeechLLM                           grants priority to these new requests by completing their
+into SGLang and engineered a specialized model executor.                             firsttokengenerationphasebeforerestoringtheexecution
+Due to the inherent lack of support for speech encoders and                          of the suspended tasks.
+decoders  within  the  SGLang  framework,  and  considering                       •   Sarathi-Serve (SS). The strategy facilitates the imme-
+that  these  modules  require  computational  access  to  KV                         diate co-scheduling of new requests’ LLM prefill opera-
+cache  and  hidden  states,  we  have  implemented  dedicated                        tions with ongoing requests’ decoding computations. The
+access interfaces to accommodate these requirements. These                           chunk size, which defines the LLM prefill token budget,
+implementations  collectively  comprise  over  2K+  lines  of                        directly determines the volume of newly scheduled re-
+python code. Subsequent to implementation, we conducted                              quests. To assess the system, we evaluate Sarathi-Serve’s
+comprehensive   offline   profiling   and   established   detailed                   performance using multiple chunk sizes, denoted bySSN
+latency models for all critical system components.                                   (e.g., SS512 for a chunk size of 512).
+
+                          V.  EVALUATION                                       B. Overall performance
+A. Experimental Setup                                                             Average  response  time.  We  evaluate  VoLLM’s  effec-
+                                                                               tiveness at reducing average response latency across A800,
+  Testbed.Weconductourexperimentsonthreedistinctcom-                           RTX4090,andL20platforms(Fig. 9).Oursystemachievesup
+putational platforms (A, B, and C). Their detailed hardware                    to a 92.7% reduction in average response latency while strictly
+specifications and key performance metrics are summarized in                   adhering to the inter-token latency constraint. The subplots
+
+
+
+
+
+
+                                                                           328
+
+   Authorized licensed use limited to: TIANJIN UNIVERSITY. Downloaded on December 08,2026 at 08:34:01 UTC from IEEE Xplore.  Restrictions apply.
+
+===== PAGE 9 =====
+                                          TABLE III: Details of Experimental System Configurations
+
+                  Platform               CPU                        GPU             VRAM(GB)        Memory Bandwidth       TFLOPS(FP16)
+                      A        Intel Xeon Platinum 8358        NVIDIA A800               80              1.94TB/s               77.97
+                      B         Intel Xeon E5-2683(vX)       NVIDIA RTX 4090             48              1.01TB/s               82.58
+                      C       Intel Xeon Platinum 8457C         NVIDIA L20               48              0.864TB/s              59.35
+
+
+                                                                                tion. Insufficiently small chunks cause suboptimal scheduling,
+                                                                                leading  to  sequential  processing  and  superfluous  overhead.
+                                                                                Conversely, excessively large chunks approximate direct pre-
+                                                                                emption policies. Additionally, the heterogeneous computa-
+                                                                                tional profiles across SpeechLLM’s pipeline stages (Fig. 3)
+                                                                                impede efficient co-scheduling.
+                                                                                   Our solution integrates the inter-token latency constraint
+                                                                                by decoupling the scheduling of SpeechLLM’s computational
+                                                                                stages. This mechanism achieves a substantially greater re-
+                                                                                duction in average user response time compared to Sarathi-
+                                                                                Serve. On platform A, our method achieves a 53.9% reduction
+                                                                                in average user response latency, sustaining a 19.4% latency
+                                                                                reduction  even  under  high-load  workloads  (λ    =  8).  The
+Fig. 9: Comparison of average response latency (ms) under                       absence of significant performance gains under low-workload
+different workload pressures across various NVIDIA GPUs.                        conditions (λ   = 4,   5) is expected, as the NVIDIA A800’s
+                                                                                superior computational power allows simple scheduling mech-
+                                                                                anisms  to  adequately  meet  user  requirements.  Platform  B
+                                                                                also demonstrates strong results, achieving a significant 45.0%
+                                                                                reduction, with a substantial 27.2% improvement maintained
+                                                                                under high load. However, performance gains on Platform
+                                                                                C  are  limited  to  a  modest  14.6%.  This  is  primarily  due
+                                                                                to the NVIDIA L20’s constrained computational resources,
+                                                                                which prevent the efficient management of multiple request
+                                                                                preemptions within a single scheduling cycle.
+                                                                                   Compared to the No Preemption baseline, our method
+                                                                                achieves significant benefits across all platforms, peaking at
+                                                                                89.7%, 92.7%, and 50.8% reduction in average response time
+                                                                                for Platforms A, B, and C, respectively. While these benefits
+                                                                                decreaseastheworkload(λ)increases,ourmethodmaintainsa
+Fig.  10:  Comparison  of  goodput  (token/s)  under  different                 persistent advantage due to theNo Preemption approach’s
+workload pressures across various NVIDIA GPUs.                                  inherent limitation of always waiting for the currently sched-
+                                                                                uled requests to generate all tokens before dispatching new
+clearly contrast our compliant results (left of the black dashed                requests. Crucially, even at maximum workload, our system
+line) with baselines that violate this constraint (right).                      still maintains latency benefits of up to 46.0%.
+  Experimental results for Sarathi-Serve reveal a key trade-                       Tail  response  time.  Fig.  11  demonstrates  our  method’s
+off: increasing the chunk size reduces average user response                    effectiveness in reducing tail response time (defined as the
+time but progressively increases inter-token latency until con-                 longest response time among all served requests). For fair
+straints  are  exceeded.  This  occurs  because  larger  chunks                 comparison, we only evaluate baselines that adhere to the
+enable more request preemption, which disrupts ongoing ex-                      inter-tokenlatencyconstraint;specifically,underlowworkload
+ecution and causes discontinuous token generation. A second                     conditions, we select the optimal Sarathi-Serve variant with
+contributing factor is the speech decoder’s processing latency.                 the lowest tail response time. Crucially, our method delivers
+As shown in Fig. 3a, this latency exhibits nonlinear growth                     substantial reductions across diverse GPU architectures under
+with increasing batch sizes and token quantities. Driven by                     high-workload scenarios, achieving remarkable improvements
+the necessary batched input processing for speech token gen-                    of 32.0% on platform A and 22.4% on platform B.
+eration, this nonlinearity is the direct cause of the excessive                    Speech token goodput. We evaluate speech token goodput
+inter-token latency.                                                            (the number of tokens generated per second that satisfy the
+  Sarathi-Serve’s performance variability is attributable to a                  inter-token latency constraint) for constraint-violating base-
+lack of inter-token latency awareness in chunk size determina-                  lines  like Direct Preemption  and Sarathi-Serve
+
+
+
+
+
+                                                                            329
+
+   Authorized licensed use limited to: TIANJIN UNIVERSITY. Downloaded on December 08,2026 at 08:34:01 UTC from IEEE Xplore.  Restrictions apply.
+
+===== PAGE 10 =====
+Fig. 11: Comparison of tail response time (ms) among base-                      Fig.13:PerformanceofFGschedule:meanuserresponsetime
+lines without violating the inter-token latency constraint.                     measuredacrossdifferentNVIDIAGPUsandworkloadlevels.
+                                                                                latencyviolationandtheproportionoftimed-outtokensshown
+                                                                                in (Fig. 12). Under high request intensity, the Sarathi-Serve
+                                                                                (SS) methods struggle even in their optimal configurations,
+                                                                                showing  violations  of  15  to  100  ms  and  timed-out  token
+                                                                                proportions up to 58.6% (A800) and 85.4% (L20). Crucially,
+                                                                                as chunk size increases, SS performance degrades severely:
+                                                                                average violations surge to 200–750ms, and timed-out tokens
+                                                                                exceed 90%. Since violating this constraint leads to a marked
+                                                                                degradation of the user experience, these results underscore
+                                                                                the fundamental limitations of the SS approach.
+
+                                                                                C. Ablation Study
+                                                                                   Fine-grained  (FG)  schedule.  Fig.  13  demonstrates  the
+Fig. 12: Inter-token latency constraint violation analysis. The                 significant efficacy of the FG schedule (layer-wise scheduling
+figure displays two metrics: the average latency violation (ms)                 for the speech encoder and chunked-prefill for the LLM). It
+shownbythebars(leftY-axis),andtheproportionofviolating                          yields up to a 15.3% reduction in mean user response time
+tokens (stars, right Y-axis)                                                    on  platform  A  and  12.9%  on  platform  C.  Notably,  while
+                                    .                                           the relative gain on platform B appears modest, the absolute
+                                                                                reduction of 200–500 ms represents a substantial enhance-
+series. This evaluation assesses their impact on token genera-                  ment in user experience for this resource-constrained device.
+tion smoothness. Crucially, while these methods successfully                    The FG schedule consistently reduces mean user response
+reduce average response times, the results in Fig. 10 reveal                    time across all GPU architectures, even under low-workload
+that this gain comes at the cost of a substantial deterioration                 conditions. These results underscore the critical importance
+in speech token goodput performance.                                            of  optimizing  time  budget  allocation  for  achieving  robust
+  As shown in Fig. 10, the Sarathi-Serve method exhibits                        performance improvements.
+significant goodput degradation with increasing workload, a                                             VI.  RELATED WORK
+trendamplifiedbychunksizeexpansionuntilitconvergeswith
+the Direct Preemption method. This loss is substantial,                            Inference Serving. Current research has produced numer-
+peaking  at  factors  of  8. 54×       on  platform  A,  10.23×            on   ous serving systems [15]–[17], [28]–[30] aimed at facilitating
+platform B and 20×       on platform C under peak workloads.                    low-latency, high-throughput LLM inference services. These
+This deterioration occurs because the immediate incorpora-                      worksintegratevarioustechniquesincludingquantization[29],
+tion of new requests introduces a substantial computational                     [31]–[33],  pruning  [28],  [34],  [35],  and  memory  manage-
+burden  on  downstream  batch  processing,  which  intensifies                  ment  [15],  [16],  [36],  [37]  to  design  efficient  scheduling
+under resource-limited conditions (e.g., L20), causing critical                 strategies  that  address  the  specific  characteristics  of  LLM
+delays in token generation. Given that inter-token latency is                   inference tasks. SGLang [16] introduces the efficient front-
+the essential metric for voice Q&A quality, this goodput loss                   end and runtime optimizations to express and execute com-
+is unacceptable; our methodology is specifically designed to                    plex multi-call LLM programs with improved throughput and
+guarantee the optimization of this critical metric.                             structured output control. vLLM [15] employs PagedAttention
+  Quantification  of  constraint  violation. To  evaluate  the                  and continuous batching [18] to manage KV cache memory,
+impact on user experience, we analyze average inter-token                       maximizing  throughput  and  minimizing  memory  waste  in
+
+
+
+
+
+
+                                                                            330
+
+   Authorized licensed use limited to: TIANJIN UNIVERSITY. Downloaded on December 08,2026 at 08:34:01 UTC from IEEE Xplore.  Restrictions apply.
+
+===== PAGE 11 =====
+LLM serving. TensorRT-LLM [17] offers a Python API to                                                                    REFERENCES
+compile and run LLMs on NVIDIA GPUs with LLM-specific                                    [1]  K.PandyaandM.Holia,“Automatingcustomerserviceusinglangchain:
+optimizations to maximize throughput and memory efficiency.                                   Building  custom  open-source  gpt  chatbot  for  organizations,”   arXiv
+However, these works are predominantly LLM-centric and fail                                   preprint arXiv:2310.05421, 2023.
+to consider the additional computational overhead introduced                             [2]  P. K. Rubenstein, C. Asawaroengchai, D. D. Nguyen, A. Bapna, Z. Bor-
+by speech components when serving SpeechLLMs. Moreover,                                       sos,F.d.C.Quitry,P.Chen,D.E.Badawy,W.Han,E.Kharitonovetal.,
+the scheduling policies in these works do not guarantee inter-                                “Audiopalm: A large language model that can speak and listen,”  arXiv
+                                                                                              preprint arXiv:2306.12925, 2023.
+tokenlatency,whichisacriticalmetricinSpeechLLMserving                                    [3]  Q. Dong, Z. Huang, Q. Tian, C. Xu, T. Ko, Y. Zhao, S. Feng, T. Li,
+systems. VoLLM exactly addresses this critical gap in existing                                K. Wang, X. Cheng et al., “Polyvoice: Language models for speech to
+serving systems.                                                                              speech translation,”  arXiv preprint arXiv:2306.02982, 2023.
+                                                                                         [4]  A.  Mahmood,  J.  Wang,  B.  Yao,  D.  Wang,  and  C.-M.  Huang,
+   Preemptive Scheduling. Numerous edge server scheduling                                     “Llm-powered  conversational  voice  assistants:  Interaction  patterns,
+frameworks employ preemptive scheduling strategies. Edge                                      opportunities,   challenges,   and   design   guidelines,”   arXiv   preprint
+network  systems  [38],  [39]  frequently  leverage  preemptive                               arXiv:2309.13879, 2023.
+                                                                                         [5]  D. Zhang, S. Li, X. Zhang, J. Zhan, P. Wang, Y. Zhou, and X. Qiu,
+scheduling to optimize average job completion time, while                                     “Speechgpt: Empowering large language models with intrinsic cross-
+many traditional deep learning systems utilize it to enhance                                  modal conversational abilities,” arXiv preprint arXiv:2305.11000, 2023.
+systemthroughputormeanquerycompletiontime.REEF[40]                                       [6]  Z. Xie and C. Wu, “Mini-omni2: Towards open-source gpt-4o with vi-
+                                                                                              sion, speech and duplex capabilities,” arXiv preprint arXiv:2410.11190,
+guarantees  latency-critical  job  performance  on  single  GPU                               2024.
+while  preemptively  scheduling  best-effort  jobs.  Similarly,                          [7]  Q. Fang, S. Guo, Y. Zhou, Z. Ma, S. Zhang, and Y. Feng, “Llama-omni:
+PipeSwitch [41] enables millisecond-scale, pipelined context                                  Seamless speech interaction with large language models,” arXiv preprint
+                                                                                              arXiv:2409.06666, 2024.
+switching  on  a  single  GPU  so  that  idle  inference  cycles                         [8]  A. Zeng, Z. Du, M. Liu, K. Wang, S. Jiang, L. Zhao, Y. Dong, and
+can  be  filled  by  training  or  other  inference  tasks,  thereby                          J. Tang, “Glm-4-voice: Towards intelligent and human-like end-to-end
+improving utilization without violating SLOs. TGS [42] en-                                    spoken chatbot,”  arXiv preprint arXiv:2412.02612, 2024.
+ables transparent temporal multiplexing of GPU resources in                              [9]  OpenAI, “Gpt-4v system card,” 2024, accessed: 2024-03-02. [Online].
+                                                                                              Available: https://openai.com/index/gpt-4v-system-card/
+containerizedenvironmentsbyinterceptingGPUmemoryallo-                                    [10]  X. Wang, Y. Li, C. Fu, Y. Shen, L. Xie, K. Li, X. Sun, and L. Ma,
+cations and leveraging CUDA unified memory for virtualized                                      “Freeze-omni:Asmartandlowlatencyspeech-to-speechdialoguemodel
+oversubscription. However, these scheduling strategies have                                     with frozen llm,”  arXiv preprint arXiv:2411.00774, 2024.
+                                                                                         [11]  T. Li, J. Liu, T. Zhang, Y. Fang, D. Pan, M. Wang, Z. Liang, Z. Li,
+been developed for conventional DNNs and may not be fully                                       M. Lin, G. Dong et al., “Baichuan-audio: A unified framework for end-
+applicable to large language models, given the significant dif-                                 to-end speech interaction,”  arXiv preprint arXiv:2502.17239, 2025.
+ferencesintheirarchitectureandcomputationalcharacteristics.                              [12]  Y.Yao,T.Yu,A.Zhang,C.Wang,J.Cui,H.Zhu,T.Cai,H.Li,W.Zhao,
+                                                                                                Z. He et al., “Minicpm-v: A gpt-4v level mllm on your phone,”      arXiv
+Orca [18] pioneered the iteration-level scheduling approach.                                    preprint arXiv:2408.01800, 2024.
+SGLang adopts a direct preemption scheduling approach by                                 [13]  S.  Zhao,  T.  Guo,  B.  Xiang,  T.  Wan,  Q.  Niu,  W.  Zou,  and  X.  Li,
+default while FastServe [43] proposes an skip-join multi-level                                  “Advancing speech language models by scaling supervised fine-tuning
+                                                                                                withover60,000hoursofsyntheticspeechdialoguedata,” arXivpreprint
+feedback queue scheduler, both aiming to optimize system                                        arXiv:2412.01078, 2024.
+throughput. Besides, they overlook a critical metric—inter-                              [14]  J. Xu, Z. Guo, J. He, H. Hu, T. He, S. Bai, K. Chen, J. Wang, Y. Fan,
+token  latency—which  is  precisely  the  focus  of  VoLLM’s                                    K. Dang, B. Zhang, X. Wang, Y. Chu, and J. Lin, “Qwen2.5-omni
+                                                                                                technical report,”  arXiv preprint arXiv:2503.20215, 2025.
+design considerations.                                                                   [15]  W. Kwon, Z. Li, S. Zhuang, Y. Sheng, L. Zheng, C. H. Yu, J. Gonzalez,
+                                                                                                H.  Zhang,  and  I.  Stoica,  “Efficient  memory  management  for  large
+                                                                                                languagemodelservingwithpagedattention,”in Proceedingsofthe29th
+                            VII.  CONCLUSION                                                    Symposium on Operating Systems Principles, 2023, pp. 611–626.
+                                                                                         [16]  L. Zheng, L. Yin, Z. Xie, C. L. Sun, J. Huang, C. H. Yu, S. Cao,
+   We present VoLLM, a smoothness-aware SpeechLLM serv-                                         C. Kozyrakis, I. Stoica, J. E. Gonzalez et al., “Sglang: Efficient ex-
+                                                                                                ecution of structured language model programs,”  Advances in Neural
+ingsystemwhichenhancesvoiceQ&Aapplications.Adhering                                             Information Processing Systems, vol. 37, pp. 62557–62583, 2025.
+to  the  inter-token  latency  requirements  of  voice  Q&A  ap-                         [17]  NVIDIA, “Tensorrt-llm: High-performance llm inference library,” 2024.
+plications, VoLLM implements a time-budget-aware adaptive                                [18]  G.-I. Yu, J. S. Jeong, G.-W. Kim, S. Kim, and B.-G. Chun, “Orca: A
+                                                                                                distributed serving system for{Transformer-Based}              generative models,”
+preemption scheduler that adaptively schedule new requests                                      in 16th USENIX Symposium on Operating Systems Design and Imple-
+while ensuring fluent token generation for ongoing requests,                                    mentation (OSDI 22), 2022, pp. 521–538.
+thereby reducing average response latency. Experimental re-                              [19]  A. Polyak, Y. Adi, J. Copet, E. Kharitonov, K. Lakhotia, W.-N. Hsu,
+                                                                                                A.  Mohamed,  and  E.  Dupoux,  “Speech  Resynthesis  from  Discrete
+sults demonstrate that compared to existing methods, VoLLM                                      Disentangled  Self-Supervised  Representations,”  in  Proc.  Interspeech
+reduces average user response latency by up to 92.7% without                                    2021, 2021.
+violating inter-token latency constraint.                                                [20]  A. Chowdhery, S. Narang, J. Devlin, M. Bosma, G. Mishra, A. Roberts,
+                                                                                                P. Barham, H. W. Chung, C. Sutton, S. Gehrmann et al., “Palm: Scal-
+                                                                                                ing language modeling with pathways,”  Journal of Machine Learning
+                                                                                                Research, vol. 24, no. 240, pp. 1–113, 2023.
+                           ACKNOWLEDGMENT                                                [21]  OpenAI, “Whisper,” https://github.com/openai/whisper, 2022, [Online;
+                                                                                                accessed 2023-12-31].
+   This research was supported in part by the National Natural                           [22]  H. Face, “Hugging face github repository,” 2024. [Online]. Available:
+Science Foundation of China under Grant No. 62432004, and                                       https://github.com/huggingface
+                                                                                         [23]  Allen172,   “Glm-4   dialogue   dataset,”   2025.   [Online].   Available:
+by a grant from the Guoqiang Institute, Tsinghua University.                                    https://huggingface.co/datasets/Allen172/GLM-4       dialogue   dataset
+
+
+
+
+
+
+                                                                                     331
+
+    Authorized licensed use limited to: TIANJIN UNIVERSITY. Downloaded on December 08,2026 at 08:34:01 UTC from IEEE Xplore.  Restrictions apply.
+
+===== PAGE 12 =====
+[24]  M. Rao, “How many words per minute in a speech?” 2025. [Online].
+      Available: https://www.prezent.ai/zenpedia/words-per-minute-speech
+[25]  A. Agrawal, N. Kedia, A. Panwar, J. Mohan, N. Kwatra, B. Gulavani,
+      A. Tumanov, and R. Ramjee, “Taming  {Throughput-Latency}    tradeoff
+      in{LLM}           inferencewith{Sarathi-Serve},”in       18thUSENIXSymposium
+      on Operating Systems Design and Implementation (OSDI 24), 2024, pp.
+      117–134.
+[26]  Z.  Ye,  L.  Chen,  R.  Lai,  W.  Lin,  Y.  Zhang,  S.  Wang,  T.  Chen,
+      B. Kasikci, V. Grover, A. Krishnamurthy, and L. Ceze, “Flashinfer:
+      Efficient   and   customizable   attention   engine   for   llm   inference
+      serving,”  arXiv preprint arXiv:2501.01005, 2025. [Online]. Available:
+      https://arxiv.org/abs/2501.01005
+[27]  M.   AI,   “Llama   3.1   8b   instruct,”   2025.   [Online].   Available:
+      https://huggingface.co/meta-llama/Llama-3.1-8B-Instruct
+[28]  L. Contributors, “Lmdeploy: A toolkit for compressing, deploying, and
+      serving llm,” https://github.com/InternLM/lmdeploy, 2023.
+[29]  Y.  Zhong,  S.  Liu,  J.  Chen,  J.  Hu,  Y.  Zhu,  X.  Liu,  X.  Jin,  and
+      H.  Zhang,  “{DistServe}:  Disaggregating  prefill  and  decoding  for
+      goodput-optimized  large  language  model  serving,”  in  18th  USENIX
+      Symposium on Operating Systems Design and Implementation (OSDI
+      24), 2024, pp. 193–210.
+[30]  Y. Sheng, S. Cao, D. Li, B. Zhu, Z. Li, D. Zhuo, J. E. Gonzalez, and
+      I. Stoica, “Fairness in serving large language models,” in  18th USENIX
+      Symposium on Operating Systems Design and Implementation (OSDI
+      24), 2024, pp. 965–988.
+[31]  J.  Zhao,  B.  Wan,  Y.  Peng,  H.  Lin,  and  C.  Wu,  “Llm-pq:  Serving
+      llm on heterogeneous clusters with phase-aware partition and adaptive
+      quantization,”  arXiv preprint arXiv:2403.01136, 2024.
+[32]  P.  Patel,  E.  Choukse,  C.  Zhang,  A.  Shah,  ´I.  Goiri,  S.  Maleki,  and
+      R. Bianchini, “Splitwise: Efficient generative llm inference using phase
+      splitting,” in 2024 ACM/IEEE 51st Annual International Symposium on
+      Computer Architecture (ISCA).   IEEE, 2024, pp. 118–132.
+[33]  ggml      org,      “llama.cpp:      LLM      inference      in      C/C++,”
+      https://github.com/ggml-org/llama.cpp, 2025.
+[34]  S. Gao, C.-H. Lin, T. Hua, Z. Tang, Y. Shen, H. Jin, and Y.-C. Hsu,
+      “Disp-llm: Dimension-independent structural pruning for large language
+      models,”  Advances in Neural Information Processing Systems, vol. 37,
+      pp. 72219–72244, 2024.
+[35]  Y. Song, Z. Mi, H. Xie, and H. Chen, “Powerinfer: Fast large language
+      model serving with a consumer-grade gpu,” in Proceedings of the ACM
+      SIGOPS 30th Symposium on Operating Systems Principles, 2024, pp.
+      590–606.
+[36]  R. Prabhu, A. Nayak, J. Mohan, R. Ramjee, and A. Panwar, “vattention:
+      Dynamicmemorymanagementforservingllmswithoutpagedattention,”
+      in Proceedings of the 30th ACM International Conference on Archi-
+      tectural Support for Programming Languages and Operating Systems,
+      Volume 1, 2025, pp. 1133–1150.
+[37]  C. Zhang, K. Du, S. Liu, W. Kwon, X. Mo, Y. Wang, X. Liu, K. You,
+      Z.Li,M.Longetal.,“Jenga:Effectivememorymanagementforserving
+      llm with heterogeneity,”  arXiv preprint arXiv:2503.18292, 2025.
+[38]  S. Yue, Y. Deng, G. Wang, J. Ren, and Y. Zhang, “Federated offline re-
+      inforcement learning with proximal policy evaluation,” Chinese Journal
+      of Electronics, vol. 33, no. 6, pp. 1360–1372, 2024.
+[39]  T. Long, P. Chen, Y. Xia, Y. Ma, X. Sun, J. Zhao, and Y. Lyu, “A deep
+      deterministic policy gradient-based method for enforcing service fault-
+      tolerance in mec,”  Chinese Journal of Electronics, vol. 33, no. 4, pp.
+      899–909, 2024.
+[40]  M. Han, H. Zhang, R. Chen, and H. Chen, “Microsecond-scale pre-
+      emption for concurrent {GPU-accelerated}{DNN}                   inferences,” in  16th
+      USENIX Symposium on Operating Systems Design and Implementation
+      (OSDI 22), 2022, pp. 539–558.
+[41]  Z. Bai, Z. Zhang, Y. Zhu, and X. Jin, “{PipeSwitch}: Fast pipelined
+      context  switching  for  deep  learning  applications,”  in  14th  USENIX
+      Symposium on Operating Systems Design and Implementation (OSDI
+      20), 2020, pp. 499–514.
+[42]  B. Wu, Z. Zhang, Z. Bai, X. Liu, and X. Jin, “Transparent  {GPU}
+      sharing  in  container  clouds  for  deep  learning  workloads,”  in   20th
+      USENIX Symposium on Networked Systems Design and Implementation
+      (NSDI 23), 2023, pp. 69–85.
+[43]  B.Wu,Y.Zhong,Z.Zhang,S.Liu,F.Liu,Y.Sun,G.Huang,X.Liu,and
+      X. Jin, “Fast distributed inference serving for large language models,”
+      arXiv preprint arXiv:2305.05920, 2023.
+
+
+
+
+
+
+
+
+                                                                                              332
+
+    Authorized licensed use limited to: TIANJIN UNIVERSITY. Downloaded on December 08,2026 at 08:34:01 UTC from IEEE Xplore.  Restrictions apply.
+
+===== PAGE 13 =====
+  Appendix: Artifact Description/Artifact Evaluation
+                Artifact Description (AD)
+    I.  OVERVIEW OF CONTRIBUTIONS AND ARTIFACTS
+A. Paper’s Main Contributions
+  We  propose  a  smoothness-aware  SpeechLLM  serving
+framework named VoLLM, which is aimed to minimize the
+average response latency while adhering to strict inter-token
+latency constraint. VoLLM makes main contributions as fol-
+lows:
+  C 1       We deployed SpeechLLM using existing LLM serv-
+          ing frameworks and conducted a comprehensive per-
+          formanceanalysis.Ourinvestigationrevealedsignifi-
+          cantdeficienciesincurrentservingframeworkswhen
+          efficiently deploying SpeechLLM. Furthermore, we
+          identified  potential  optimization  opportunities  that
+          could address these limitations.
+  C 2       We  developed  VoLLM,  a  specialized  SpeechLLM
+          serving engine, comprising three key components:
+          a latency-bounded-sampling profiler that efficiently
+          models  the  computational  characteristics  of  each
+          model module, a flexible time-budget-aware adaptive
+          preemption scheduler capable of dynamically insert-
+          ing incoming requests and a stateful model executor
+          supporting module-wise batch inference. Together,
+          these components ensure that VoLLM minimizes av-
+          erage user response latency while maintaining inter-
+          token latency constraint.
+  C 3       We validated our approach across various NVIDIA
+          GPU  platforms.  Experimental  results  demonstrate
+          that VoLLM can reduce average user response times
+          by  up  to  92.7%  while  strictly  maintaining  token
+          generation fluency.
+
+B. Computational Artifacts
+  We archive our main computational artifacts under a public
+repository on github and users can access the source code
+through the following link:
+  https://github.com/wxthu/VoLLM
+  The users can reproduce the key figures from our paper step
+by step by following the guide provided in this repository.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                                                                        333
+
+   Authorized licensed use limited to: TIANJIN UNIVERSITY. Downloaded on December 08,2026 at 08:34:01 UTC from IEEE Xplore.  Restrictions apply.

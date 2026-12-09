@@ -1,0 +1,74 @@
+{
+  "status": "Current candidate; dynamic admission awaits fresh GPU holdout",
+  "adaptive_admission": "latency budget with future generation reserve and physical resource limits",
+  "max_active": null,
+  "max_resident_requests": 32,
+  "new_admission_requires_gpu_holdout": true,
+  "inter_token_constraint_ms": 333.0,
+  "latency_margin_ms": 50.0,
+  "encoder_batch_candidates": [
+    1,
+    2,
+    4,
+    8,
+    16
+  ],
+  "decoder_batch_candidates": [
+    1,
+    2,
+    4,
+    8,
+    16,
+    32
+  ],
+  "sequence_candidates": [
+    16,
+    32,
+    64,
+    80,
+    128,
+    192,
+    256
+  ],
+  "prefill_chunk_candidates": [
+    1,
+    16,
+    32,
+    64,
+    128,
+    256,
+    512,
+    1024,
+    2048
+  ],
+  "sglang_kv_pool_max_tokens": 81920,
+  "profile_warmup": 5,
+  "profile_repeats": 20,
+  "max_new_tokens": 256,
+  "dataset_substitute": {
+    "name": "ICTNLP/InstructS2S-200K",
+    "revision": "27c93b30be652905399d46abb232003dc78942d1",
+    "split": "train",
+    "license": "CC-BY-NC-4.0",
+    "subset_size": 64,
+    "selection": "First 64 distinct dialogue first-user turns in pinned tar order, without output-based selection",
+    "reason": "Author-public speech instruction corpus; paper dataset remains gated"
+  },
+  "initial_dataset_shards": [],
+  "production_runs_allowed_before_validation": false,
+  "encoder_batch_limit": 4,
+  "decoder_split_threshold": 4,
+  "arrival_window_seconds": 50.0,
+  "workload_rates": [
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "seeds": [
+    42,
+    43,
+    44
+  ]
+}

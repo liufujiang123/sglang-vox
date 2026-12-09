@@ -1,0 +1,9 @@
+assets/
+artifacts/
+upstream/
+.runtime/
+.secrets/
+.env*
+__pycache__/
+*.pyc
+*.partial

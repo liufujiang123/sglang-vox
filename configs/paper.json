@@ -1,0 +1,101 @@
+{
+  "paper": {
+    "title": "VoLLM: Smoothness-aware Serving of LLM-powered Voice Q&A via Adaptive Preemption",
+    "doi": "10.1109/IPDPS65963.2026.00037",
+    "pages": "321-333",
+    "author_artifact": "https://github.com/wxthu/VoLLM",
+    "author_artifact_status": "404 observed 2026-12-08"
+  },
+  "hardware": {
+    "gpu": "NVIDIA A800",
+    "vram_gb": 80,
+    "gpus_per_run": 1,
+    "paper_cpu": "Intel Xeon Platinum 8358"
+  },
+  "runtime": {
+    "sglang": "0.3.4.post2",
+    "language": "Python",
+    "dtype": "float16",
+    "dtype_evidence": "official model config; paper does not explicitly specify dtype",
+    "model": "ICTNLP/Llama-3.1-8B-Omni",
+    "model_revision": "4844429b4f81bc9cd93dcf5b1f0c66b8925fbab8",
+    "quantization": null,
+    "speculative_decoding": false,
+    "speculation_evidence": "not specified as enabled in paper"
+  },
+  "workload": {
+    "dataset": "Allen172/GLM-4_dialogue_dataset",
+    "dataset_revision": "828f964a6f3e50a6c2c0c40a5641ee6baf036d90",
+    "arrival_distribution": "poisson",
+    "arrival_rates_per_second": [
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "arrival_window_seconds": 50,
+    "drain_all_requests": true,
+    "inter_token_constraint_ms": 333,
+    "seeds": [
+      42,
+      43,
+      44,
+      45,
+      46
+    ],
+    "seed_evidence": "reproduction choice; paper seeds unpublished"
+  },
+  "baselines": {
+    "no_preemption": true,
+    "direct_preemption": true,
+    "sarathi_chunk_sizes": [
+      256,
+      512,
+      768,
+      1024,
+      1280,
+      2048
+    ]
+  },
+  "paper_ablation": {
+    "component": "fine_grained_schedule",
+    "enabled": [
+      "encoder_layerwise",
+      "llm_adaptive_chunked_prefill"
+    ],
+    "disabled": [
+      "encoder_whole_request",
+      "llm_whole_prefill"
+    ],
+    "shared": [
+      "profile",
+      "stateful_executor",
+      "latency_constraint",
+      "model",
+      "trace",
+      "decoder_batch_splitting"
+    ],
+    "a800_reduction_percent_by_lambda": {
+      "4": 11.0,
+      "5": 7.7,
+      "6": 10.1,
+      "7": 15.3,
+      "8": 3.3
+    },
+    "evidence": "Figure 13, page 330; labels read directly from PDF"
+  },
+  "unpublished": [
+    "exact workload subset and sample order",
+    "original random seeds",
+    "maximum new tokens and EOS settings",
+    "speech token emission accounting",
+    "profiler grid and fitted model",
+    "encoder saturation batch size",
+    "speech decoder split threshold",
+    "latency safety margin",
+    "CUDA, driver, torch, flashinfer versions",
+    "measurement warmup and repeats",
+    "absolute numerical data behind Figure 13"
+  ]
+}
