@@ -1,0 +1,8 @@
+{
+  "profile": "artifacts/profile-admission",
+  "max_active": null,
+  "encoder_batch_limit": 4,
+  "decoder_split_threshold": 4,
+  "margin_ms": 50.0,
+  "holdout_size": 64
+}

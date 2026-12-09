@@ -1,6 +1,6 @@
 # VoLLM 复现工作指南与交接记录
 
-交接日期：2026-12-09，Asia/Shanghai。先读本文，再读论文与代码。项目仍在修正和小规模验证阶段，**没有达到论文收益，也没有完成整体方案对论文基线的性能复现**。
+交接日期：2026-12-09，Asia/Shanghai。先读本文，再读论文与代码。项目仍在修正和小规模验证阶段，**没有达到论文收益，也没有完成整体方案对论文基线的性能复现**。以下 GPU5 结果审计是当前状态；它覆盖本指南后面较早的 pending 记录，审计文件位于 `artifacts/diagnostics/auto-seed{42,43,44}-gpu5-pair-audit.json`。
 
 ## 用户目标与要求
 
@@ -8,19 +8,19 @@
 
 模型内部是 Speech Encoder → projector → LLM Backbone → Speech Decoder。论文的三个系统组件则是 offline profiler、adaptive preemption scheduler、stateful batch executor。两组三组件不要混淆。
 
-## 第一优先级：已改的准入门控需要 GPU 验证
+## 当前调度器与 GPU 验证
 
 用户指出原 `max_active=4` 让满载请求几乎只能 decode。源码并无顶层 `available_slots<=0` 返回，但 `add_prefill()` 与其调用方存在等效门控：cap 已满且完整 prefill 单看时延可行时，跳过 prefill 并提前返回。这使平均首语音响应达到约 88 秒，而 FG 没触发。
 
-已完成的修改：
+已完成并经过真实 A800 验证的修改：
 
 1. `vollm/scheduler.py` 默认 `max_active=None`，CLI 用 `--max-active auto` 表示动态准入；按预测耗时和逐请求输出截止时间判断，不再用固定 4 个生成请求阻止准入。整数 cap 保留用于复查历史运行。
 2. `vollm/cost.py` 检查当前后端的真实资源边界：最多 32 个驻留请求、81,920 KV tokens。部分 prefill 也占请求槽；预留完整 prompt 加 `max_new_tokens` 的 KV 空间。
-3. 去掉固定 cap 后，单看当前短 CTC history 会过量接纳，未来 history 增长时可能超时。新增 `generation_reserve_ms()`，在 profile 查表边界和请求生成上限处检查未来纯 decode 周期成本。**这是工程保护，并非论文已公开的原始算法细节**；两策略共用，后续应单独评估其保守程度与 CPU 开销。
+3. 去掉固定 cap 后，单看当前短 CTC history 会过量接纳，未来 history 增长时可能超时。新增 `generation_reserve_ms()`：完整 prefill 准入时检查未来纯 decode 成本，要求沿请求声明的生成上限、在 profile 查表边界估出的最坏周期不超过 `constraint - margin`（当前为 283 ms）。**这是工程保护，并非论文已公开的原始算法细节**；它可能形成动态并发门槛，实际拒绝次数尚未记录，需单独审计。
 4. 只因未来准入保护而被挡住时，不制造 `prompt_length-1 + 1` 的伪切块；编码仍能组批推进。只有真实时延预算不足才进行分块。
 5. benchmark、holdout、pipeline 和示例入口已适配 `auto`。旧 profile 的验证签名因源代码变化而失效，这是预期行为。
 
-Docker CPU 测试 **30 项通过**，日志 `artifacts/diagnostics/handoff-tests.log`。三个固定 λ=8 轨迹已使用实测 A800 profile 做 CPU 回放：
+Docker CPU 回归 **34 项通过**，日志 `artifacts/diagnostics/handoff-tests.log`。这证明逻辑合同通过，不证明性能。CPU 回放仍保留在 `artifacts/diagnostics/admission-replay-seed{42,43,44}.json`，只作模拟证据。
 
 | seed | 请求数 | auto FG 最大生成批量 | 部分编码操作 | 分块 prefill 操作 | 模型回放最大 ITL |
 |---:|---:|---:|---:|---:|---:|
@@ -30,19 +30,21 @@ Docker CPU 测试 **30 项通过**，日志 `artifacts/diagnostics/handoff-tests
 
 这些是 **CPU 模型回放**，假设生成长度和非空 CTC 步骤沿用已记录的输出，不计实际 GPU 抖动、预处理和计划执行时间，不能作为真实性能或 ITL 验收。回放中 FG 相对 coarse 的平均响应改善仍接近零；仅证明“满 4 个后所有 prefill 停住”的机制已解除。记录位于 `artifacts/diagnostics/admission-replay-seed{42,43,44}.json`。
 
-新 GPU 配对计划已准备在 `artifacts/pilots/paper-window-lambda8-auto-e2e-m50-seed43/validation-plan.json`。新 profile 目录为 `artifacts/profile-admission`，复制了旧实测曲面，**没有复制通过凭证**。seed43 trace 和 samples 与旧 cap4 实验逐字节相同，先 holdout、通过后才允许配对 benchmark。
+真实 holdout 已在独占 A800 上通过：64 个请求、474 周期、最大真实语音间隔 206.56 ms、周期预测 MAE 4.77 ms、最大低估 35.58 ms。它循环使用10条官方示例音频，覆盖有限。凭证位于 `artifacts/profile-admission/validated.json`，profile 代码和设备签名不可手改。
 
 ## 真实 GPU 实验目前的结果
 
-当前主要数据为 `ICTNLP/InstructS2S-200K` 的固定 64 条语音。最近完整实验是 `artifacts/pilots/paper-window-lambda8-cap4-e2e-m50`：50 秒 Poisson λ=8，seed42/43/44，各跑 FG 与 coarse，全部排空。
+当前主要数据为 `ICTNLP/InstructS2S-200K` 固定 64 条语音。最新实验为 50 秒 Poisson λ=8，seed42/43/44 各跑 FG 与 coarse，全部排空；结果在 `artifacts/pilots/paper-window-lambda8-auto-e2e-m50-seeds42-44/results.json` 和 seed43 独立目录。
 
-| seed | FG 平均首语音响应 | coarse 平均首语音响应 | FG 降幅 | FG / coarse 最大 ITL |
-|---:|---:|---:|---:|---:|
-| 42 | 73,795.63 ms | 72,942.38 ms | −1.17% | 199.45 / 199.45 ms |
-| 43 | 88,959.97 ms | 88,446.14 ms | −0.58% | 207.78 / 176.46 ms |
-| 44 | 89,208.76 ms | 90,511.43 ms | +1.44% | 227.53 / 740.31 ms |
+| seed | 请求数 | FG 平均首语音响应 | coarse 平均首语音响应 | FG 降幅 | FG / coarse 最大 ITL |
+|---:|---:|---:|---:|---:|---:|
+| 42 | 369 | 55,079.64 ms | 54,555.02 ms | −0.96% | 355.39 / 306.79 ms |
+| 43 | 425 | 67,034.73 ms | 65,881.88 ms | −1.75% | 285.65 / 255.82 ms |
+| 44 | 432 | 68,292.58 ms | 68,174.57 ms | −0.17% | 277.53 / 333.57 ms |
 
-配对降幅均值 −0.104%，三种子 t 区间约 [−3.503%, +3.295%]。seed44 coarse 有 ITL 违规，不能视为满足约束。旧 cap4 的两种策略都没有部分编码或分块 prefill。因此这些结果不能证明论文 FG 机制无效，也不能宣称整套论文复现成功。
+三组 FG 降幅均值 −0.962%，样本标准差 0.788 个百分点，n=3 的近似 95% t 区间 [−2.92%, +1.00%]；点估计均为负，样本量不足以确定总体效应。FG 在 seed42 有一次 355.39 ms 的 ITL 违例；coarse 在 seed44 有一次 333.57 ms 的违例。FG 已触发：部分 Encoder spans 为 32/16/24，partial Prefill chunks 为 0/2/0，最大生成批量为 9–10。每组均有超过4个 ongoing 时推进 Encoder/Prefill 的周期，固定 cap4 门控已解除。
+
+每组配对内 trace、profile、代码签名、设置和 GPU UUID 相同，策略顺序交替；仍是顺序运行，且各配对有 8–9 个请求的生成长度略有变化。不能据此断言 FG 无效或宣称整套论文复现成功。
 
 其他尝试保存在 `artifacts/pilots`：λ4 cap4 约 +0.61%、λ4 cap8 约 −0.53% 且有 ITL 违规；λ8 初次 prefill 修正约 +0.35%，但出现大量 361+1 的人工切块与旧 profile 问题。这些均为诊断记录，保留失败与异常，不合并当作最终结论。
 
@@ -62,6 +64,7 @@ Docker CPU 测试 **30 项通过**，日志 `artifacts/diagnostics/handoff-tests
 - 当前替代数据：`ICTNLP/InstructS2S-200K`，revision `27c93b30be652905399d46abb232003dc78942d1`，CC BY-NC 4.0。固定取 tar 顺序前64个不同对话首轮用户音频，未根据收益筛选。只下载了必要压缩前缀约364 MiB，未下载全库。
 - 包内包含实际运行用的64条规范化 WAV、对应标注/哈希，以及官方示例依赖；不包含原始大分片和压缩下载缓存。源 WAV 的哈希仍记录在 manifest 中。
 - `handoff/manifest.json` 列出归档与各分片 SHA-256。运行 `tools/restore_handoff.py` 校验并还原 `artifacts/` 和 `upstream/`。分片是普通二进制文件，不是 Git LFS；下载整个仓库即可恢复。
+- 现有分片包是 GPU5 配对续验前的静态证据快照；当前源码、指南和最新配对审计以仓库根目录及 `artifacts/diagnostics/auto-seed*-gpu5-pair-audit.json` 为准。后续重建打包时再统一刷新分片。
 - 论文 PDF 和提取文本在仓库根目录。项目代码许可证与数据、模型、论文和上游许可证不同，参见 `THIRD_PARTY_NOTICES.md`。
 
 ## Docker 环境与恢复步骤
@@ -75,30 +78,21 @@ docker exec -w /work lfj-vollm-dev python tools/restore_handoff.py
 docker exec -w /work lfj-vollm-dev env PYTHONPATH=/work python -m unittest discover -s tests -v
 ```
 
-新机器构建方式见 Dockerfile/README：`docker build --network host`，将有效本地代理作为 HTTP_PROXY/HTTPS_PROXY build args。模型目录挂到 `/work/assets/Llama-3.1-8B-Omni`，共享目录可挂 `/share`。CPU dev 可不暴露 GPU；GPU runtime 只能暴露目标 GPU0，`vollm/guard.py` 当前固定了本机 GPU0 UUID，换服务器需明确记录并更新该绑定。
+新机器构建方式见 Dockerfile/README：`docker build --network host`，将有效本地代理作为 HTTP_PROXY/HTTPS_PROXY build args。模型目录挂到 `/work/assets/Llama-3.1-8B-Omni`，共享目录可挂 `/share`。CPU dev 可不暴露 GPU；GPU runtime 必须只暴露 lease 中明确绑定的单个 GPU UUID，不能假设为 GPU0。运行时 lease 不进 Git，也不要复制、延长或复用已过期 lease。
 
-`ops/gpu_queue.py` 是 runtime 队列模板，`tools/queue_job.py` 是提交入口。只打包模板，不打包旧 lease、PID、凭据和占用状态。启动 runtime 前先检查 GPU0 资源归属。本机旧 window 已结束且曾观察到 GPU0 上其他进程，不能停止或抢占它们；也不能直接重启旧 runtime 假装 lease 仍有效。
+`ops/gpu_queue.py` 是 runtime 队列模板，`tools/queue_job.py` 是提交入口。只打包模板，不打包 lease、PID、凭据和占用状态。启动 runtime 前核对目标 UUID 没有其他计算进程；不停止、不抢占他人任务。每个 job 成功或失败后队列应立即恢复显存预留。
 
 ## 下一步执行顺序
 
-1. 阅读 `vollm/scheduler.py`、`vollm/cost.py` 和本指南，复查动态准入及未来生成 reserve。CPU 测试通过只说明逻辑回归；需要独立 GPU 验证 CPU 开销、预测误差与非空 CTC 输出间隔。
-2. 在确认独占 GPU0 并建立有效、最长10小时的新运行窗口后，先提交下面的 holdout。既有 GPU backend 数值验证报告可追溯，但新环境或 backend 变更需要重新执行 `tools/validate_backend.py`。
-3. holdout 通过后，用同一份新 profile 跑 seed43 两策略。不要传 `--smoke` 绕过验证。旧 `validated.json` 和过期 code hash 不能手动改成通过。
-
-```bash
-docker exec -w /work lfj-vollm-dev env PYTHONPATH=/work python tools/queue_job.py --wait --timeout 3600 -- python tools/validate_profile.py --profile artifacts/profile-admission --max-active auto --encoder-batch-limit 4 --decoder-split-threshold 4 --margin-ms 50 --holdout-size 64
-
-docker exec -w /work lfj-vollm-dev env PYTHONPATH=/work python tools/queue_job.py --wait --timeout 3600 -- python experiments/small_scale.py run --out artifacts/pilots/paper-window-lambda8-auto-e2e-m50-seed43 --profile artifacts/profile-admission
-```
-
-4. 检查 `cycles.jsonl` 中阶段耗时、scheduler CPU 时间、部分编码/prefill 次数、最大 batch、预测误差；检查所有真实非空 speech 事件之间的 ITL。一次 LLM step 可能没有非空 CTC 输出；单周期小于333 ms不等于真实 ITL 合格。
-5. 若 FG 触发且两组 ITL 合格却仍无优势，分析编码组批与单请求预编码的开销、prefill token 长度分布、CTC 占比、未来 reserve 保守性；不要只把 cap 调到能出现目标百分比。
-6. 再扩展独立音频、时长/生成长度分层，使用固定最终配置覆盖 λ4–8、多 seed，并实现/验证完整方案与论文基线对照。现有64音频重复请求不代表真实多用户内容分布。
+1. 审计并计数 `generation_reserve_ms()` 的候选检查、拒绝次数与 reserve 分布。它按最大生成上限要求未来纯 Decode ≤283 ms，是未在论文中公开的工程门槛；比较当前门槛和 paper-like 当前周期准入策略时保留失败运行，不按目标收益调参。
+2. 在实际 Speech Decoder hidden-history 长度下测 `T_decoder(10)`、`2T_decoder(5)` 与 `2T_decoder(3)+2T_decoder(2)`。三种方案复用同一批10条真实 hidden histories，随机交错测量，分别报告 CUDA event 时间和包含 D2H/CTC collapse 的端到端时间。当前 profile 只实测 batch1–4，不能据此外推 batch10。
+3. 如改动 scheduler、cost、profile 或工具代码，重新运行 `tools/validate_profile.py` 获得新签名；然后用固定 trace、同一配置、交替策略顺序重跑 holdout 和配对实验。当前三 seed 结果是诊断证据，不能当作论文效果。
+4. 再扩展独立音频、时长/生成长度分层，使用固定最终配置覆盖 λ4–8、多 seed，并实现/验证完整方案与论文基线对照。现有64音频重复请求不代表真实多用户内容分布。
 
 ## 结果口径与易错点
 
 平均响应时延是到达至首次**真实非空语音 unit 输出**的时间，不是完整回答结束时间。50秒是到达窗口，窗口后必须 drain。goodput 中 emission events 与 codec units 分开记录，不能把同一批 unit 内零间隔当成流畅输出。任何实际超过333 ms的间隔都保留，不因预测合格而删除。
 
-此前 profile holdout 是64请求循环10条官方音频，共860周期；最大预测偏差约2.35 ms、最大间隔138.9 ms。它仅是小规模闭环检查，不能支撑充分场景覆盖。真实 seed42 中曾有周期低估70.8 ms；seed44 coarse 曾有740 ms级停顿，说明 GPU 抖动和持久负载仍需验证。
+此前的低负载 profile holdout 和 cap4 运行仅作历史记录。当前最新 holdout 是64请求/474周期；真实三 seed 的 ITL 违例及预测误差详见上述审计 JSON。不能因周期预测误差低于余量就将真实语音 ITL 违例判为合格。
 
 保留独立数值正确性：逐层/完整 encoder、chunked/完整 prefill、mixed/独立 batch、CUDA graph padded hidden/logits、官方 CTC、HF backbone 等报告。模型输出内容变化与性能变化需要分开解释。

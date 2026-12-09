@@ -45,6 +45,7 @@ def run(a,backend=None):
     backend.synchronize();backend.release(warm)
     audit={'cycles':0,'partial_encoder_spans':0,'partial_prefill_chunks':0,'max_generation_batch':0,'scheduler_cpu_ms':0.0,'profile_upper_ms':0.0,'actual_cycle_ms':0.0,'deadline_recovery_cycles':0}
     metadata={'trace_sha256':hashlib.sha256(Path(a.trace).read_bytes()).hexdigest(),'args':vars(a),'status':'running','engineering_smoke':a.smoke,'warmup_generation_steps':8,'all_requests_drained':False,'profile_manifest':profile_manifest(a.profile),'code_manifest':code_manifest(),'schedule_audit':audit}
+    metadata['runtime_lease']=json.loads(Path('/work/.runtime/lease.json').read_text())
     (out/'run.json').write_text(json.dumps(metadata,indent=2));events=[]
     start=time.perf_counter_ns()
     clock=lambda:(time.perf_counter_ns()-start)/1e6

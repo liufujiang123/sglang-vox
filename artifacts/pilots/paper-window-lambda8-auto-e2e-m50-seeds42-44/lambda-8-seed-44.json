@@ -1,0 +1,2169 @@
+{
+  "rate": 8,
+  "seed": 44,
+  "duration_seconds": 50.0,
+  "sample_manifest_sha256": "41e33dc9932fa27fbfcf733217ebb0612df865bdf268bd12a78940b079670ad1",
+  "scope": "Small workload pilot; not the paper 50-second experiment",
+  "events": [
+    {
+      "rid": "0",
+      "arrival_ms": 65.64428193547063,
+      "sample_id": "instruct_en_117320"
+    },
+    {
+      "rid": "1",
+      "arrival_ms": 163.24740459088062,
+      "sample_id": "instruct_en_135222"
+    },
+    {
+      "rid": "2",
+      "arrival_ms": 410.8432753207929,
+      "sample_id": "instruct_en_176731"
+    },
+    {
+      "rid": "3",
+      "arrival_ms": 435.14238734093203,
+      "sample_id": "instruct_en_117797"
+    },
+    {
+      "rid": "4",
+      "arrival_ms": 467.02965031835333,
+      "sample_id": "instruct_en_5257"
+    },
+    {
+      "rid": "5",
+      "arrival_ms": 470.72077201242564,
+      "sample_id": "instruct_en_181952"
+    },
+    {
+      "rid": "6",
+      "arrival_ms": 486.2250701136528,
+      "sample_id": "instruct_en_174535"
+    },
+    {
+      "rid": "7",
+      "arrival_ms": 487.330648178368,
+      "sample_id": "instruct_en_174535"
+    },
+    {
+      "rid": "8",
+      "arrival_ms": 508.63327963321314,
+      "sample_id": "instruct_en_8715"
+    },
+    {
+      "rid": "9",
+      "arrival_ms": 598.752870028729,
+      "sample_id": "instruct_en_64795"
+    },
+    {
+      "rid": "10",
+      "arrival_ms": 1168.2160009696129,
+      "sample_id": "instruct_en_5257"
+    },
+    {
+      "rid": "11",
+      "arrival_ms": 1316.0373764135013,
+      "sample_id": "instruct_en_64426"
+    },
+    {
+      "rid": "12",
+      "arrival_ms": 1375.475029810961,
+      "sample_id": "instruct_en_142382"
+    },
+    {
+      "rid": "13",
+      "arrival_ms": 1440.3842928212384,
+      "sample_id": "instruct_en_104830"
+    },
+    {
+      "rid": "14",
+      "arrival_ms": 1587.3113600903387,
+      "sample_id": "instruct_en_5257"
+    },
+    {
+      "rid": "15",
+      "arrival_ms": 1636.649239644681,
+      "sample_id": "instruct_en_195930"
+    },
+    {
+      "rid": "16",
+      "arrival_ms": 1646.1991026683363,
+      "sample_id": "instruct_en_44894"
+    },
+    {
+      "rid": "17",
+      "arrival_ms": 1876.4672471778651,
+      "sample_id": "instruct_en_174535"
+    },
+    {
+      "rid": "18",
+      "arrival_ms": 1996.5040912027684,
+      "sample_id": "instruct_en_195930"
+    },
+    {
+      "rid": "19",
+      "arrival_ms": 2011.3534165325989,
+      "sample_id": "instruct_en_85951"
+    },
+    {
+      "rid": "20",
+      "arrival_ms": 2020.4337168158513,
+      "sample_id": "instruct_en_5257"
+    },
+    {
+      "rid": "21",
+      "arrival_ms": 2032.859825427284,
+      "sample_id": "instruct_en_94885"
+    },
+    {
+      "rid": "22",
+      "arrival_ms": 2431.8989376072755,
+      "sample_id": "instruct_en_117320"
+    },
+    {
+      "rid": "23",
+      "arrival_ms": 2446.145410271318,
+      "sample_id": "instruct_en_41175"
+    },
+    {
+      "rid": "24",
+      "arrival_ms": 2568.8547678168734,
+      "sample_id": "instruct_en_64426"
+    },
+    {
+      "rid": "25",
+      "arrival_ms": 3005.3852054343965,
+      "sample_id": "instruct_en_142420"
+    },
+    {
+      "rid": "26",
+      "arrival_ms": 3009.83903391001,
+      "sample_id": "instruct_en_158596"
+    },
+    {
+      "rid": "27",
+      "arrival_ms": 3070.784415450552,
+      "sample_id": "instruct_en_57954"
+    },
+    {
+      "rid": "28",
+      "arrival_ms": 3151.8733139176234,
+      "sample_id": "instruct_en_142803"
+    },
+    {
+      "rid": "29",
+      "arrival_ms": 3462.8212831440433,
+      "sample_id": "instruct_en_62516"
+    },
+    {
+      "rid": "30",
+      "arrival_ms": 3488.9444962191983,
+      "sample_id": "instruct_en_41175"
+    },
+    {
+      "rid": "31",
+      "arrival_ms": 3526.3036991056533,
+      "sample_id": "instruct_en_142420"
+    },
+    {
+      "rid": "32",
+      "arrival_ms": 3561.9251911755896,
+      "sample_id": "instruct_en_79898"
+    },
+    {
+      "rid": "33",
+      "arrival_ms": 3568.2322569149133,
+      "sample_id": "instruct_en_104830"
+    },
+    {
+      "rid": "34",
+      "arrival_ms": 3708.230960145714,
+      "sample_id": "instruct_en_95220"
+    },
+    {
+      "rid": "35",
+      "arrival_ms": 3920.313560878645,
+      "sample_id": "instruct_en_104830"
+    },
+    {
+      "rid": "36",
+      "arrival_ms": 3991.9821221792226,
+      "sample_id": "instruct_en_72170"
+    },
+    {
+      "rid": "37",
+      "arrival_ms": 3996.8030961950876,
+      "sample_id": "instruct_en_95220"
+    },
+    {
+      "rid": "38",
+      "arrival_ms": 4153.09008931485,
+      "sample_id": "instruct_en_54643"
+    },
+    {
+      "rid": "39",
+      "arrival_ms": 4320.062118316639,
+      "sample_id": "instruct_en_172636"
+    },
+    {
+      "rid": "40",
+      "arrival_ms": 4452.52671384541,
+      "sample_id": "instruct_en_142382"
+    },
+    {
+      "rid": "41",
+      "arrival_ms": 4502.335326028772,
+      "sample_id": "instruct_en_142382"
+    },
+    {
+      "rid": "42",
+      "arrival_ms": 4724.184617243164,
+      "sample_id": "instruct_en_129383"
+    },
+    {
+      "rid": "43",
+      "arrival_ms": 4848.654876091392,
+      "sample_id": "instruct_en_53068"
+    },
+    {
+      "rid": "44",
+      "arrival_ms": 4960.096596182792,
+      "sample_id": "instruct_en_133653"
+    },
+    {
+      "rid": "45",
+      "arrival_ms": 5057.306632692015,
+      "sample_id": "instruct_en_31933"
+    },
+    {
+      "rid": "46",
+      "arrival_ms": 5090.507815693284,
+      "sample_id": "instruct_en_121397"
+    },
+    {
+      "rid": "47",
+      "arrival_ms": 5166.510377765702,
+      "sample_id": "instruct_en_22730"
+    },
+    {
+      "rid": "48",
+      "arrival_ms": 5364.031479005066,
+      "sample_id": "instruct_en_109471"
+    },
+    {
+      "rid": "49",
+      "arrival_ms": 5507.936365888123,
+      "sample_id": "instruct_en_196988"
+    },
+    {
+      "rid": "50",
+      "arrival_ms": 5560.999652598377,
+      "sample_id": "instruct_en_48298"
+    },
+    {
+      "rid": "51",
+      "arrival_ms": 5775.081656872504,
+      "sample_id": "instruct_en_133653"
+    },
+    {
+      "rid": "52",
+      "arrival_ms": 6003.6990734166175,
+      "sample_id": "instruct_en_129264"
+    },
+    {
+      "rid": "53",
+      "arrival_ms": 6009.274484607786,
+      "sample_id": "instruct_en_64795"
+    },
+    {
+      "rid": "54",
+      "arrival_ms": 6030.662956136778,
+      "sample_id": "instruct_en_121397"
+    },
+    {
+      "rid": "55",
+      "arrival_ms": 6062.225893416434,
+      "sample_id": "instruct_en_109471"
+    },
+    {
+      "rid": "56",
+      "arrival_ms": 6064.062879970637,
+      "sample_id": "instruct_en_150822"
+    },
+    {
+      "rid": "57",
+      "arrival_ms": 6239.089341706197,
+      "sample_id": "instruct_en_48298"
+    },
+    {
+      "rid": "58",
+      "arrival_ms": 6369.176041770134,
+      "sample_id": "instruct_en_79898"
+    },
+    {
+      "rid": "59",
+      "arrival_ms": 6467.115206000244,
+      "sample_id": "instruct_en_142420"
+    },
+    {
+      "rid": "60",
+      "arrival_ms": 7121.309769513657,
+      "sample_id": "instruct_en_129264"
+    },
+    {
+      "rid": "61",
+      "arrival_ms": 7176.448499761687,
+      "sample_id": "instruct_en_5871"
+    },
+    {
+      "rid": "62",
+      "arrival_ms": 7204.192618256533,
+      "sample_id": "instruct_en_114183"
+    },
+    {
+      "rid": "63",
+      "arrival_ms": 7218.97289598899,
+      "sample_id": "instruct_en_94885"
+    },
+    {
+      "rid": "64",
+      "arrival_ms": 7270.9370422667735,
+      "sample_id": "instruct_en_151425"
+    },
+    {
+      "rid": "65",
+      "arrival_ms": 7498.5005242047355,
+      "sample_id": "instruct_en_41175"
+    },
+    {
+      "rid": "66",
+      "arrival_ms": 7615.156936031083,
+      "sample_id": "instruct_en_94885"
+    },
+    {
+      "rid": "67",
+      "arrival_ms": 7622.794660570226,
+      "sample_id": "instruct_en_196988"
+    },
+    {
+      "rid": "68",
+      "arrival_ms": 7693.770812262924,
+      "sample_id": "instruct_en_48298"
+    },
+    {
+      "rid": "69",
+      "arrival_ms": 7699.917184022272,
+      "sample_id": "instruct_en_94885"
+    },
+    {
+      "rid": "70",
+      "arrival_ms": 7821.885069188809,
+      "sample_id": "instruct_en_150822"
+    },
+    {
+      "rid": "71",
+      "arrival_ms": 7838.218374273186,
+      "sample_id": "instruct_en_158596"
+    },
+    {
+      "rid": "72",
+      "arrival_ms": 7862.939437606523,
+      "sample_id": "instruct_en_48298"
+    },
+    {
+      "rid": "73",
+      "arrival_ms": 7991.4989337798315,
+      "sample_id": "instruct_en_8569"
+    },
+    {
+      "rid": "74",
+      "arrival_ms": 8217.146239348625,
+      "sample_id": "instruct_en_174535"
+    },
+    {
+      "rid": "75",
+      "arrival_ms": 8337.974917013407,
+      "sample_id": "instruct_en_16526"
+    },
+    {
+      "rid": "76",
+      "arrival_ms": 8381.43906048239,
+      "sample_id": "instruct_en_40340"
+    },
+    {
+      "rid": "77",
+      "arrival_ms": 8511.005076171521,
+      "sample_id": "instruct_en_16821"
+    },
+    {
+      "rid": "78",
+      "arrival_ms": 8550.695284615556,
+      "sample_id": "instruct_en_95220"
+    },
+    {
+      "rid": "79",
+      "arrival_ms": 8551.540541912886,
+      "sample_id": "instruct_en_72170"
+    },
+    {
+      "rid": "80",
+      "arrival_ms": 8591.551115862547,
+      "sample_id": "instruct_en_195930"
+    },
+    {
+      "rid": "81",
+      "arrival_ms": 8737.23964344876,
+      "sample_id": "instruct_en_16821"
+    },
+    {
+      "rid": "82",
+      "arrival_ms": 8860.33603977617,
+      "sample_id": "instruct_en_8569"
+    },
+    {
+      "rid": "83",
+      "arrival_ms": 8887.082503942833,
+      "sample_id": "instruct_en_8715"
+    },
+    {
+      "rid": "84",
+      "arrival_ms": 9116.643953211382,
+      "sample_id": "instruct_en_16526"
+    },
+    {
+      "rid": "85",
+      "arrival_ms": 9338.635528133229,
+      "sample_id": "instruct_en_26093"
+    },
+    {
+      "rid": "86",
+      "arrival_ms": 9379.589882413173,
+      "sample_id": "instruct_en_16526"
+    },
+    {
+      "rid": "87",
+      "arrival_ms": 9784.892803725026,
+      "sample_id": "instruct_en_158596"
+    },
+    {
+      "rid": "88",
+      "arrival_ms": 9822.964831363859,
+      "sample_id": "instruct_en_152936"
+    },
+    {
+      "rid": "89",
+      "arrival_ms": 9831.349391135973,
+      "sample_id": "instruct_en_31933"
+    },
+    {
+      "rid": "90",
+      "arrival_ms": 9921.089465778427,
+      "sample_id": "instruct_en_158596"
+    },
+    {
+      "rid": "91",
+      "arrival_ms": 10171.344351511936,
+      "sample_id": "instruct_en_64795"
+    },
+    {
+      "rid": "92",
+      "arrival_ms": 10285.785577199773,
+      "sample_id": "instruct_en_79758"
+    },
+    {
+      "rid": "93",
+      "arrival_ms": 10384.587230510044,
+      "sample_id": "instruct_en_142420"
+    },
+    {
+      "rid": "94",
+      "arrival_ms": 10468.180909447457,
+      "sample_id": "instruct_en_72170"
+    },
+    {
+      "rid": "95",
+      "arrival_ms": 10509.964504435502,
+      "sample_id": "instruct_en_121397"
+    },
+    {
+      "rid": "96",
+      "arrival_ms": 10554.527323482547,
+      "sample_id": "instruct_en_26093"
+    },
+    {
+      "rid": "97",
+      "arrival_ms": 10619.025189853319,
+      "sample_id": "instruct_en_41062"
+    },
+    {
+      "rid": "98",
+      "arrival_ms": 10718.037070790315,
+      "sample_id": "instruct_en_117320"
+    },
+    {
+      "rid": "99",
+      "arrival_ms": 11075.808284193641,
+      "sample_id": "instruct_en_195930"
+    },
+    {
+      "rid": "100",
+      "arrival_ms": 11085.252928379734,
+      "sample_id": "instruct_en_112597"
+    },
+    {
+      "rid": "101",
+      "arrival_ms": 11121.571616953577,
+      "sample_id": "instruct_en_151425"
+    },
+    {
+      "rid": "102",
+      "arrival_ms": 11480.731605834462,
+      "sample_id": "instruct_en_172636"
+    },
+    {
+      "rid": "103",
+      "arrival_ms": 11614.59505054011,
+      "sample_id": "instruct_en_142803"
+    },
+    {
+      "rid": "104",
+      "arrival_ms": 11624.253801404939,
+      "sample_id": "instruct_en_72170"
+    },
+    {
+      "rid": "105",
+      "arrival_ms": 11697.094432650158,
+      "sample_id": "instruct_en_124299"
+    },
+    {
+      "rid": "106",
+      "arrival_ms": 11828.678804626728,
+      "sample_id": "instruct_en_57954"
+    },
+    {
+      "rid": "107",
+      "arrival_ms": 12132.42867866514,
+      "sample_id": "instruct_en_150822"
+    },
+    {
+      "rid": "108",
+      "arrival_ms": 12143.427053051899,
+      "sample_id": "instruct_en_62516"
+    },
+    {
+      "rid": "109",
+      "arrival_ms": 12434.149927957764,
+      "sample_id": "instruct_en_117320"
+    },
+    {
+      "rid": "110",
+      "arrival_ms": 12618.238031263534,
+      "sample_id": "instruct_en_142803"
+    },
+    {
+      "rid": "111",
+      "arrival_ms": 12659.05729795667,
+      "sample_id": "instruct_en_158596"
+    },
+    {
+      "rid": "112",
+      "arrival_ms": 12754.346382214691,
+      "sample_id": "instruct_en_159991"
+    },
+    {
+      "rid": "113",
+      "arrival_ms": 12972.522218079792,
+      "sample_id": "instruct_en_142420"
+    },
+    {
+      "rid": "114",
+      "arrival_ms": 13007.343066978276,
+      "sample_id": "instruct_en_22730"
+    },
+    {
+      "rid": "115",
+      "arrival_ms": 13158.400030730892,
+      "sample_id": "instruct_en_150822"
+    },
+    {
+      "rid": "116",
+      "arrival_ms": 13261.038610639705,
+      "sample_id": "instruct_en_5257"
+    },
+    {
+      "rid": "117",
+      "arrival_ms": 13270.515189518566,
+      "sample_id": "instruct_en_48298"
+    },
+    {
+      "rid": "118",
+      "arrival_ms": 13310.149245722261,
+      "sample_id": "instruct_en_62516"
+    },
+    {
+      "rid": "119",
+      "arrival_ms": 13376.621646364425,
+      "sample_id": "instruct_en_105875"
+    },
+    {
+      "rid": "120",
+      "arrival_ms": 13395.410651484726,
+      "sample_id": "instruct_en_64426"
+    },
+    {
+      "rid": "121",
+      "arrival_ms": 13755.34584428008,
+      "sample_id": "instruct_en_104830"
+    },
+    {
+      "rid": "122",
+      "arrival_ms": 13791.319757434727,
+      "sample_id": "instruct_en_117320"
+    },
+    {
+      "rid": "123",
+      "arrival_ms": 13824.274561655748,
+      "sample_id": "instruct_en_16821"
+    },
+    {
+      "rid": "124",
+      "arrival_ms": 13937.931833075341,
+      "sample_id": "instruct_en_16526"
+    },
+    {
+      "rid": "125",
+      "arrival_ms": 14031.665567573045,
+      "sample_id": "instruct_en_174535"
+    },
+    {
+      "rid": "126",
+      "arrival_ms": 14079.708984135146,
+      "sample_id": "instruct_en_49966"
+    },
+    {
+      "rid": "127",
+      "arrival_ms": 14128.919093383833,
+      "sample_id": "instruct_en_112597"
+    },
+    {
+      "rid": "128",
+      "arrival_ms": 14214.699007795598,
+      "sample_id": "instruct_en_64795"
+    },
+    {
+      "rid": "129",
+      "arrival_ms": 14514.659279905112,
+      "sample_id": "instruct_en_44894"
+    },
+    {
+      "rid": "130",
+      "arrival_ms": 14524.942276384274,
+      "sample_id": "instruct_en_104830"
+    },
+    {
+      "rid": "131",
+      "arrival_ms": 14828.808390713775,
+      "sample_id": "instruct_en_196988"
+    },
+    {
+      "rid": "132",
+      "arrival_ms": 15176.387861673953,
+      "sample_id": "instruct_en_31933"
+    },
+    {
+      "rid": "133",
+      "arrival_ms": 15320.11741097563,
+      "sample_id": "instruct_en_172636"
+    },
+    {
+      "rid": "134",
+      "arrival_ms": 15522.984269061117,
+      "sample_id": "instruct_en_104830"
+    },
+    {
+      "rid": "135",
+      "arrival_ms": 15583.161211125624,
+      "sample_id": "instruct_en_54643"
+    },
+    {
+      "rid": "136",
+      "arrival_ms": 15994.039216100278,
+      "sample_id": "instruct_en_64795"
+    },
+    {
+      "rid": "137",
+      "arrival_ms": 16163.58764019165,
+      "sample_id": "instruct_en_79898"
+    },
+    {
+      "rid": "138",
+      "arrival_ms": 16308.67454557315,
+      "sample_id": "instruct_en_8569"
+    },
+    {
+      "rid": "139",
+      "arrival_ms": 16383.174158834852,
+      "sample_id": "instruct_en_129383"
+    },
+    {
+      "rid": "140",
+      "arrival_ms": 16414.340783642787,
+      "sample_id": "instruct_en_79758"
+    },
+    {
+      "rid": "141",
+      "arrival_ms": 16561.344843053703,
+      "sample_id": "instruct_en_64795"
+    },
+    {
+      "rid": "142",
+      "arrival_ms": 16727.71920266097,
+      "sample_id": "instruct_en_54643"
+    },
+    {
+      "rid": "143",
+      "arrival_ms": 16728.35851817151,
+      "sample_id": "instruct_en_54643"
+    },
+    {
+      "rid": "144",
+      "arrival_ms": 16774.96578313248,
+      "sample_id": "instruct_en_133653"
+    },
+    {
+      "rid": "145",
+      "arrival_ms": 16870.86641971603,
+      "sample_id": "instruct_en_54643"
+    },
+    {
+      "rid": "146",
+      "arrival_ms": 16900.627828379213,
+      "sample_id": "instruct_en_79758"
+    },
+    {
+      "rid": "147",
+      "arrival_ms": 16917.94331879046,
+      "sample_id": "instruct_en_109471"
+    },
+    {
+      "rid": "148",
+      "arrival_ms": 16943.968242339288,
+      "sample_id": "instruct_en_26093"
+    },
+    {
+      "rid": "149",
+      "arrival_ms": 16945.939566722143,
+      "sample_id": "instruct_en_85951"
+    },
+    {
+      "rid": "150",
+      "arrival_ms": 16962.007907831397,
+      "sample_id": "instruct_en_174535"
+    },
+    {
+      "rid": "151",
+      "arrival_ms": 17024.077270527832,
+      "sample_id": "instruct_en_196436"
+    },
+    {
+      "rid": "152",
+      "arrival_ms": 17111.07949044872,
+      "sample_id": "instruct_en_44894"
+    },
+    {
+      "rid": "153",
+      "arrival_ms": 17238.18349098367,
+      "sample_id": "instruct_en_49966"
+    },
+    {
+      "rid": "154",
+      "arrival_ms": 17284.22793380143,
+      "sample_id": "instruct_en_117797"
+    },
+    {
+      "rid": "155",
+      "arrival_ms": 17301.378996193904,
+      "sample_id": "instruct_en_105875"
+    },
+    {
+      "rid": "156",
+      "arrival_ms": 17617.37193997041,
+      "sample_id": "instruct_en_135222"
+    },
+    {
+      "rid": "157",
+      "arrival_ms": 17742.28994548196,
+      "sample_id": "instruct_en_127906"
+    },
+    {
+      "rid": "158",
+      "arrival_ms": 17884.277174171126,
+      "sample_id": "instruct_en_142803"
+    },
+    {
+      "rid": "159",
+      "arrival_ms": 18030.29294424834,
+      "sample_id": "instruct_en_159991"
+    },
+    {
+      "rid": "160",
+      "arrival_ms": 18078.837731408676,
+      "sample_id": "instruct_en_117797"
+    },
+    {
+      "rid": "161",
+      "arrival_ms": 18191.424995551388,
+      "sample_id": "instruct_en_142420"
+    },
+    {
+      "rid": "162",
+      "arrival_ms": 18239.409955426894,
+      "sample_id": "instruct_en_5257"
+    },
+    {
+      "rid": "163",
+      "arrival_ms": 18371.672177182943,
+      "sample_id": "instruct_en_104830"
+    },
+    {
+      "rid": "164",
+      "arrival_ms": 18584.541526850204,
+      "sample_id": "instruct_en_181952"
+    },
+    {
+      "rid": "165",
+      "arrival_ms": 18586.596726950385,
+      "sample_id": "instruct_en_142420"
+    },
+    {
+      "rid": "166",
+      "arrival_ms": 18785.105816245952,
+      "sample_id": "instruct_en_117320"
+    },
+    {
+      "rid": "167",
+      "arrival_ms": 18800.6811164674,
+      "sample_id": "instruct_en_8569"
+    },
+    {
+      "rid": "168",
+      "arrival_ms": 18802.710116864553,
+      "sample_id": "instruct_en_54709"
+    },
+    {
+      "rid": "169",
+      "arrival_ms": 18812.49182934583,
+      "sample_id": "instruct_en_195930"
+    },
+    {
+      "rid": "170",
+      "arrival_ms": 18915.795820282623,
+      "sample_id": "instruct_en_72170"
+    },
+    {
+      "rid": "171",
+      "arrival_ms": 19159.573948415273,
+      "sample_id": "instruct_en_16526"
+    },
+    {
+      "rid": "172",
+      "arrival_ms": 19483.97887920868,
+      "sample_id": "instruct_en_129264"
+    },
+    {
+      "rid": "173",
+      "arrival_ms": 19505.429291620192,
+      "sample_id": "instruct_en_41062"
+    },
+    {
+      "rid": "174",
+      "arrival_ms": 19575.473444353636,
+      "sample_id": "instruct_en_135222"
+    },
+    {
+      "rid": "175",
+      "arrival_ms": 19931.16817527977,
+      "sample_id": "instruct_en_174535"
+    },
+    {
+      "rid": "176",
+      "arrival_ms": 20204.27946623264,
+      "sample_id": "instruct_en_16821"
+    },
+    {
+      "rid": "177",
+      "arrival_ms": 20423.068179092003,
+      "sample_id": "instruct_en_142803"
+    },
+    {
+      "rid": "178",
+      "arrival_ms": 20458.741430771028,
+      "sample_id": "instruct_en_48298"
+    },
+    {
+      "rid": "179",
+      "arrival_ms": 20498.880388807993,
+      "sample_id": "instruct_en_124299"
+    },
+    {
+      "rid": "180",
+      "arrival_ms": 20519.05386938629,
+      "sample_id": "instruct_en_16526"
+    },
+    {
+      "rid": "181",
+      "arrival_ms": 20557.26212640315,
+      "sample_id": "instruct_en_196988"
+    },
+    {
+      "rid": "182",
+      "arrival_ms": 20622.075758199346,
+      "sample_id": "instruct_en_8715"
+    },
+    {
+      "rid": "183",
+      "arrival_ms": 20821.318955640665,
+      "sample_id": "instruct_en_16821"
+    },
+    {
+      "rid": "184",
+      "arrival_ms": 20956.15805524743,
+      "sample_id": "instruct_en_112597"
+    },
+    {
+      "rid": "185",
+      "arrival_ms": 20979.74874365722,
+      "sample_id": "instruct_en_95220"
+    },
+    {
+      "rid": "186",
+      "arrival_ms": 21004.360040181167,
+      "sample_id": "instruct_en_117797"
+    },
+    {
+      "rid": "187",
+      "arrival_ms": 21079.21940708384,
+      "sample_id": "instruct_en_5871"
+    },
+    {
+      "rid": "188",
+      "arrival_ms": 21355.65583739679,
+      "sample_id": "instruct_en_31933"
+    },
+    {
+      "rid": "189",
+      "arrival_ms": 21435.573278022064,
+      "sample_id": "instruct_en_96179"
+    },
+    {
+      "rid": "190",
+      "arrival_ms": 21630.058438987282,
+      "sample_id": "instruct_en_64426"
+    },
+    {
+      "rid": "191",
+      "arrival_ms": 21775.949302605077,
+      "sample_id": "instruct_en_159991"
+    },
+    {
+      "rid": "192",
+      "arrival_ms": 22038.883255251567,
+      "sample_id": "instruct_en_41175"
+    },
+    {
+      "rid": "193",
+      "arrival_ms": 22124.611875080234,
+      "sample_id": "instruct_en_135222"
+    },
+    {
+      "rid": "194",
+      "arrival_ms": 22183.948096526114,
+      "sample_id": "instruct_en_54643"
+    },
+    {
+      "rid": "195",
+      "arrival_ms": 22260.419147484907,
+      "sample_id": "instruct_en_54116"
+    },
+    {
+      "rid": "196",
+      "arrival_ms": 22462.88096110206,
+      "sample_id": "instruct_en_117320"
+    },
+    {
+      "rid": "197",
+      "arrival_ms": 22503.70321883138,
+      "sample_id": "instruct_en_175513"
+    },
+    {
+      "rid": "198",
+      "arrival_ms": 22530.552937701083,
+      "sample_id": "instruct_en_26093"
+    },
+    {
+      "rid": "199",
+      "arrival_ms": 22757.1724441448,
+      "sample_id": "instruct_en_62516"
+    },
+    {
+      "rid": "200",
+      "arrival_ms": 22838.99316132093,
+      "sample_id": "instruct_en_109471"
+    },
+    {
+      "rid": "201",
+      "arrival_ms": 22967.21099457303,
+      "sample_id": "instruct_en_181952"
+    },
+    {
+      "rid": "202",
+      "arrival_ms": 22991.129625677713,
+      "sample_id": "instruct_en_109471"
+    },
+    {
+      "rid": "203",
+      "arrival_ms": 22996.415798873935,
+      "sample_id": "instruct_en_5871"
+    },
+    {
+      "rid": "204",
+      "arrival_ms": 23028.282120922202,
+      "sample_id": "instruct_en_16821"
+    },
+    {
+      "rid": "205",
+      "arrival_ms": 23098.41322992803,
+      "sample_id": "instruct_en_54643"
+    },
+    {
+      "rid": "206",
+      "arrival_ms": 23102.608157225834,
+      "sample_id": "instruct_en_79758"
+    },
+    {
+      "rid": "207",
+      "arrival_ms": 23142.459840709686,
+      "sample_id": "instruct_en_64795"
+    },
+    {
+      "rid": "208",
+      "arrival_ms": 23500.622700333202,
+      "sample_id": "instruct_en_158596"
+    },
+    {
+      "rid": "209",
+      "arrival_ms": 23572.45165140436,
+      "sample_id": "instruct_en_5257"
+    },
+    {
+      "rid": "210",
+      "arrival_ms": 23573.021182405922,
+      "sample_id": "instruct_en_117797"
+    },
+    {
+      "rid": "211",
+      "arrival_ms": 23775.78023344591,
+      "sample_id": "instruct_en_85951"
+    },
+    {
+      "rid": "212",
+      "arrival_ms": 23820.6717809949,
+      "sample_id": "instruct_en_62516"
+    },
+    {
+      "rid": "213",
+      "arrival_ms": 23844.386122525273,
+      "sample_id": "instruct_en_31933"
+    },
+    {
+      "rid": "214",
+      "arrival_ms": 23971.38171203613,
+      "sample_id": "instruct_en_31933"
+    },
+    {
+      "rid": "215",
+      "arrival_ms": 24107.93241876459,
+      "sample_id": "instruct_en_127906"
+    },
+    {
+      "rid": "216",
+      "arrival_ms": 24156.92307925296,
+      "sample_id": "instruct_en_172636"
+    },
+    {
+      "rid": "217",
+      "arrival_ms": 24311.85638473549,
+      "sample_id": "instruct_en_181952"
+    },
+    {
+      "rid": "218",
+      "arrival_ms": 24572.2841021935,
+      "sample_id": "instruct_en_44894"
+    },
+    {
+      "rid": "219",
+      "arrival_ms": 24624.160478193488,
+      "sample_id": "instruct_en_49966"
+    },
+    {
+      "rid": "220",
+      "arrival_ms": 24710.07701522823,
+      "sample_id": "instruct_en_62516"
+    },
+    {
+      "rid": "221",
+      "arrival_ms": 24710.76164163892,
+      "sample_id": "instruct_en_31933"
+    },
+    {
+      "rid": "222",
+      "arrival_ms": 24822.645254300078,
+      "sample_id": "instruct_en_60050"
+    },
+    {
+      "rid": "223",
+      "arrival_ms": 24865.86211435601,
+      "sample_id": "instruct_en_41175"
+    },
+    {
+      "rid": "224",
+      "arrival_ms": 24997.948191931133,
+      "sample_id": "instruct_en_40340"
+    },
+    {
+      "rid": "225",
+      "arrival_ms": 25175.358791065853,
+      "sample_id": "instruct_en_195930"
+    },
+    {
+      "rid": "226",
+      "arrival_ms": 25227.39869846033,
+      "sample_id": "instruct_en_105875"
+    },
+    {
+      "rid": "227",
+      "arrival_ms": 25364.947895925397,
+      "sample_id": "instruct_en_127906"
+    },
+    {
+      "rid": "228",
+      "arrival_ms": 25722.294266554924,
+      "sample_id": "instruct_en_95220"
+    },
+    {
+      "rid": "229",
+      "arrival_ms": 25745.438760383753,
+      "sample_id": "instruct_en_72170"
+    },
+    {
+      "rid": "230",
+      "arrival_ms": 25945.095971453356,
+      "sample_id": "instruct_en_60050"
+    },
+    {
+      "rid": "231",
+      "arrival_ms": 26026.178141683275,
+      "sample_id": "instruct_en_124299"
+    },
+    {
+      "rid": "232",
+      "arrival_ms": 26385.600871703213,
+      "sample_id": "instruct_en_159991"
+    },
+    {
+      "rid": "233",
+      "arrival_ms": 26395.077073634428,
+      "sample_id": "instruct_en_42904"
+    },
+    {
+      "rid": "234",
+      "arrival_ms": 26455.44600568288,
+      "sample_id": "instruct_en_60050"
+    },
+    {
+      "rid": "235",
+      "arrival_ms": 26477.555580949876,
+      "sample_id": "instruct_en_159991"
+    },
+    {
+      "rid": "236",
+      "arrival_ms": 26515.024666960082,
+      "sample_id": "instruct_en_41175"
+    },
+    {
+      "rid": "237",
+      "arrival_ms": 26791.10624379356,
+      "sample_id": "instruct_en_94885"
+    },
+    {
+      "rid": "238",
+      "arrival_ms": 26885.699636179066,
+      "sample_id": "instruct_en_129383"
+    },
+    {
+      "rid": "239",
+      "arrival_ms": 26941.068014545348,
+      "sample_id": "instruct_en_64795"
+    },
+    {
+      "rid": "240",
+      "arrival_ms": 27352.469773354245,
+      "sample_id": "instruct_en_31933"
+    },
+    {
+      "rid": "241",
+      "arrival_ms": 27359.213535239764,
+      "sample_id": "instruct_en_44894"
+    },
+    {
+      "rid": "242",
+      "arrival_ms": 27361.53557928016,
+      "sample_id": "instruct_en_41062"
+    },
+    {
+      "rid": "243",
+      "arrival_ms": 27544.09396940417,
+      "sample_id": "instruct_en_22730"
+    },
+    {
+      "rid": "244",
+      "arrival_ms": 27646.097768559488,
+      "sample_id": "instruct_en_114183"
+    },
+    {
+      "rid": "245",
+      "arrival_ms": 27869.640180293813,
+      "sample_id": "instruct_en_16821"
+    },
+    {
+      "rid": "246",
+      "arrival_ms": 27955.347047998654,
+      "sample_id": "instruct_en_105875"
+    },
+    {
+      "rid": "247",
+      "arrival_ms": 28315.680019013525,
+      "sample_id": "instruct_en_96179"
+    },
+    {
+      "rid": "248",
+      "arrival_ms": 28366.095487145853,
+      "sample_id": "instruct_en_79898"
+    },
+    {
+      "rid": "249",
+      "arrival_ms": 28398.59290583354,
+      "sample_id": "instruct_en_175513"
+    },
+    {
+      "rid": "250",
+      "arrival_ms": 28667.5594189908,
+      "sample_id": "instruct_en_64795"
+    },
+    {
+      "rid": "251",
+      "arrival_ms": 28762.81683014266,
+      "sample_id": "instruct_en_54709"
+    },
+    {
+      "rid": "252",
+      "arrival_ms": 28766.631365217036,
+      "sample_id": "instruct_en_196436"
+    },
+    {
+      "rid": "253",
+      "arrival_ms": 28767.91740483945,
+      "sample_id": "instruct_en_26093"
+    },
+    {
+      "rid": "254",
+      "arrival_ms": 28769.904062853457,
+      "sample_id": "instruct_en_16526"
+    },
+    {
+      "rid": "255",
+      "arrival_ms": 28933.347110885403,
+      "sample_id": "instruct_en_148002"
+    },
+    {
+      "rid": "256",
+      "arrival_ms": 29060.592811600636,
+      "sample_id": "instruct_en_196988"
+    },
+    {
+      "rid": "257",
+      "arrival_ms": 29075.585490587233,
+      "sample_id": "instruct_en_158596"
+    },
+    {
+      "rid": "258",
+      "arrival_ms": 29274.63109408919,
+      "sample_id": "instruct_en_151425"
+    },
+    {
+      "rid": "259",
+      "arrival_ms": 29461.669955150657,
+      "sample_id": "instruct_en_5257"
+    },
+    {
+      "rid": "260",
+      "arrival_ms": 29586.288818473193,
+      "sample_id": "instruct_en_121397"
+    },
+    {
+      "rid": "261",
+      "arrival_ms": 29694.116553359498,
+      "sample_id": "instruct_en_22730"
+    },
+    {
+      "rid": "262",
+      "arrival_ms": 29765.27872775554,
+      "sample_id": "instruct_en_104830"
+    },
+    {
+      "rid": "263",
+      "arrival_ms": 29912.678567901345,
+      "sample_id": "instruct_en_159991"
+    },
+    {
+      "rid": "264",
+      "arrival_ms": 29974.213063632058,
+      "sample_id": "instruct_en_151425"
+    },
+    {
+      "rid": "265",
+      "arrival_ms": 30301.377186332807,
+      "sample_id": "instruct_en_8715"
+    },
+    {
+      "rid": "266",
+      "arrival_ms": 30413.06189471945,
+      "sample_id": "instruct_en_158596"
+    },
+    {
+      "rid": "267",
+      "arrival_ms": 30552.750086646443,
+      "sample_id": "instruct_en_114183"
+    },
+    {
+      "rid": "268",
+      "arrival_ms": 30877.677570751606,
+      "sample_id": "instruct_en_127906"
+    },
+    {
+      "rid": "269",
+      "arrival_ms": 31389.13303898139,
+      "sample_id": "instruct_en_31933"
+    },
+    {
+      "rid": "270",
+      "arrival_ms": 31484.283886155623,
+      "sample_id": "instruct_en_104830"
+    },
+    {
+      "rid": "271",
+      "arrival_ms": 31499.227131130516,
+      "sample_id": "instruct_en_104830"
+    },
+    {
+      "rid": "272",
+      "arrival_ms": 31592.310548220572,
+      "sample_id": "instruct_en_133653"
+    },
+    {
+      "rid": "273",
+      "arrival_ms": 31906.02373956628,
+      "sample_id": "instruct_en_85951"
+    },
+    {
+      "rid": "274",
+      "arrival_ms": 31935.131311214926,
+      "sample_id": "instruct_en_195930"
+    },
+    {
+      "rid": "275",
+      "arrival_ms": 31971.995680379914,
+      "sample_id": "instruct_en_117797"
+    },
+    {
+      "rid": "276",
+      "arrival_ms": 32012.2163778217,
+      "sample_id": "instruct_en_31933"
+    },
+    {
+      "rid": "277",
+      "arrival_ms": 32045.267257922744,
+      "sample_id": "instruct_en_117320"
+    },
+    {
+      "rid": "278",
+      "arrival_ms": 32254.349583710413,
+      "sample_id": "instruct_en_40340"
+    },
+    {
+      "rid": "279",
+      "arrival_ms": 32350.251395003717,
+      "sample_id": "instruct_en_196436"
+    },
+    {
+      "rid": "280",
+      "arrival_ms": 32361.414777837515,
+      "sample_id": "instruct_en_49966"
+    },
+    {
+      "rid": "281",
+      "arrival_ms": 32450.90376669421,
+      "sample_id": "instruct_en_48298"
+    },
+    {
+      "rid": "282",
+      "arrival_ms": 32599.771381544528,
+      "sample_id": "instruct_en_150822"
+    },
+    {
+      "rid": "283",
+      "arrival_ms": 32603.135120094357,
+      "sample_id": "instruct_en_172636"
+    },
+    {
+      "rid": "284",
+      "arrival_ms": 32630.44147276087,
+      "sample_id": "instruct_en_196436"
+    },
+    {
+      "rid": "285",
+      "arrival_ms": 32632.197057130725,
+      "sample_id": "instruct_en_109471"
+    },
+    {
+      "rid": "286",
+      "arrival_ms": 32781.102866818524,
+      "sample_id": "instruct_en_64426"
+    },
+    {
+      "rid": "287",
+      "arrival_ms": 32844.977701530006,
+      "sample_id": "instruct_en_117797"
+    },
+    {
+      "rid": "288",
+      "arrival_ms": 32846.70687465529,
+      "sample_id": "instruct_en_54116"
+    },
+    {
+      "rid": "289",
+      "arrival_ms": 32882.166808137634,
+      "sample_id": "instruct_en_41175"
+    },
+    {
+      "rid": "290",
+      "arrival_ms": 32908.89344928688,
+      "sample_id": "instruct_en_127906"
+    },
+    {
+      "rid": "291",
+      "arrival_ms": 33014.03329349804,
+      "sample_id": "instruct_en_41175"
+    },
+    {
+      "rid": "292",
+      "arrival_ms": 33083.59203806795,
+      "sample_id": "instruct_en_96179"
+    },
+    {
+      "rid": "293",
+      "arrival_ms": 33151.87689859451,
+      "sample_id": "instruct_en_124299"
+    },
+    {
+      "rid": "294",
+      "arrival_ms": 33201.83626819508,
+      "sample_id": "instruct_en_135222"
+    },
+    {
+      "rid": "295",
+      "arrival_ms": 33206.82567095326,
+      "sample_id": "instruct_en_152936"
+    },
+    {
+      "rid": "296",
+      "arrival_ms": 33256.20938994363,
+      "sample_id": "instruct_en_135222"
+    },
+    {
+      "rid": "297",
+      "arrival_ms": 33381.83365409614,
+      "sample_id": "instruct_en_48298"
+    },
+    {
+      "rid": "298",
+      "arrival_ms": 33478.232686594136,
+      "sample_id": "instruct_en_41062"
+    },
+    {
+      "rid": "299",
+      "arrival_ms": 33589.047453285995,
+      "sample_id": "instruct_en_104830"
+    },
+    {
+      "rid": "300",
+      "arrival_ms": 33610.71583656107,
+      "sample_id": "instruct_en_175513"
+    },
+    {
+      "rid": "301",
+      "arrival_ms": 33616.083276514495,
+      "sample_id": "instruct_en_181952"
+    },
+    {
+      "rid": "302",
+      "arrival_ms": 33795.81230374021,
+      "sample_id": "instruct_en_142803"
+    },
+    {
+      "rid": "303",
+      "arrival_ms": 33952.088911375715,
+      "sample_id": "instruct_en_159991"
+    },
+    {
+      "rid": "304",
+      "arrival_ms": 34086.27953735325,
+      "sample_id": "instruct_en_142382"
+    },
+    {
+      "rid": "305",
+      "arrival_ms": 34496.65704425299,
+      "sample_id": "instruct_en_142420"
+    },
+    {
+      "rid": "306",
+      "arrival_ms": 34542.39990221793,
+      "sample_id": "instruct_en_8569"
+    },
+    {
+      "rid": "307",
+      "arrival_ms": 34706.919079945816,
+      "sample_id": "instruct_en_8715"
+    },
+    {
+      "rid": "308",
+      "arrival_ms": 34749.44447598879,
+      "sample_id": "instruct_en_152936"
+    },
+    {
+      "rid": "309",
+      "arrival_ms": 34863.67418044507,
+      "sample_id": "instruct_en_72170"
+    },
+    {
+      "rid": "310",
+      "arrival_ms": 35160.23762083558,
+      "sample_id": "instruct_en_44894"
+    },
+    {
+      "rid": "311",
+      "arrival_ms": 35236.204892169146,
+      "sample_id": "instruct_en_105875"
+    },
+    {
+      "rid": "312",
+      "arrival_ms": 35355.47833542769,
+      "sample_id": "instruct_en_8715"
+    },
+    {
+      "rid": "313",
+      "arrival_ms": 35902.899645369755,
+      "sample_id": "instruct_en_175513"
+    },
+    {
+      "rid": "314",
+      "arrival_ms": 35987.0473413872,
+      "sample_id": "instruct_en_41062"
+    },
+    {
+      "rid": "315",
+      "arrival_ms": 36021.20190652491,
+      "sample_id": "instruct_en_142382"
+    },
+    {
+      "rid": "316",
+      "arrival_ms": 36407.11590593558,
+      "sample_id": "instruct_en_85951"
+    },
+    {
+      "rid": "317",
+      "arrival_ms": 36547.33699503239,
+      "sample_id": "instruct_en_42904"
+    },
+    {
+      "rid": "318",
+      "arrival_ms": 36596.60972580963,
+      "sample_id": "instruct_en_31933"
+    },
+    {
+      "rid": "319",
+      "arrival_ms": 36636.77951727162,
+      "sample_id": "instruct_en_72170"
+    },
+    {
+      "rid": "320",
+      "arrival_ms": 36639.587454943976,
+      "sample_id": "instruct_en_117320"
+    },
+    {
+      "rid": "321",
+      "arrival_ms": 36650.862392719086,
+      "sample_id": "instruct_en_96179"
+    },
+    {
+      "rid": "322",
+      "arrival_ms": 37134.73043228559,
+      "sample_id": "instruct_en_129264"
+    },
+    {
+      "rid": "323",
+      "arrival_ms": 37237.028894545074,
+      "sample_id": "instruct_en_142420"
+    },
+    {
+      "rid": "324",
+      "arrival_ms": 37425.34974196445,
+      "sample_id": "instruct_en_60050"
+    },
+    {
+      "rid": "325",
+      "arrival_ms": 37459.72239058939,
+      "sample_id": "instruct_en_40340"
+    },
+    {
+      "rid": "326",
+      "arrival_ms": 37689.403446315824,
+      "sample_id": "instruct_en_22730"
+    },
+    {
+      "rid": "327",
+      "arrival_ms": 37842.55430548303,
+      "sample_id": "instruct_en_181952"
+    },
+    {
+      "rid": "328",
+      "arrival_ms": 38102.45292067657,
+      "sample_id": "instruct_en_48298"
+    },
+    {
+      "rid": "329",
+      "arrival_ms": 38185.44530912394,
+      "sample_id": "instruct_en_121397"
+    },
+    {
+      "rid": "330",
+      "arrival_ms": 38497.776408051206,
+      "sample_id": "instruct_en_196436"
+    },
+    {
+      "rid": "331",
+      "arrival_ms": 38602.85954278794,
+      "sample_id": "instruct_en_54709"
+    },
+    {
+      "rid": "332",
+      "arrival_ms": 38622.323800529804,
+      "sample_id": "instruct_en_72170"
+    },
+    {
+      "rid": "333",
+      "arrival_ms": 38921.55083514874,
+      "sample_id": "instruct_en_8715"
+    },
+    {
+      "rid": "334",
+      "arrival_ms": 38966.364063168236,
+      "sample_id": "instruct_en_79758"
+    },
+    {
+      "rid": "335",
+      "arrival_ms": 39287.529361320776,
+      "sample_id": "instruct_en_142382"
+    },
+    {
+      "rid": "336",
+      "arrival_ms": 39387.206147278,
+      "sample_id": "instruct_en_79898"
+    },
+    {
+      "rid": "337",
+      "arrival_ms": 39451.069631184706,
+      "sample_id": "instruct_en_151425"
+    },
+    {
+      "rid": "338",
+      "arrival_ms": 39542.73497796576,
+      "sample_id": "instruct_en_104830"
+    },
+    {
+      "rid": "339",
+      "arrival_ms": 39600.97784416009,
+      "sample_id": "instruct_en_49966"
+    },
+    {
+      "rid": "340",
+      "arrival_ms": 39611.12790936227,
+      "sample_id": "instruct_en_54116"
+    },
+    {
+      "rid": "341",
+      "arrival_ms": 39616.98757963394,
+      "sample_id": "instruct_en_54116"
+    },
+    {
+      "rid": "342",
+      "arrival_ms": 39628.02142898944,
+      "sample_id": "instruct_en_133653"
+    },
+    {
+      "rid": "343",
+      "arrival_ms": 39919.684280561625,
+      "sample_id": "instruct_en_124299"
+    },
+    {
+      "rid": "344",
+      "arrival_ms": 39973.23947056804,
+      "sample_id": "instruct_en_48298"
+    },
+    {
+      "rid": "345",
+      "arrival_ms": 39976.098585199536,
+      "sample_id": "instruct_en_121397"
+    },
+    {
+      "rid": "346",
+      "arrival_ms": 40040.10171753048,
+      "sample_id": "instruct_en_44894"
+    },
+    {
+      "rid": "347",
+      "arrival_ms": 40166.032768173776,
+      "sample_id": "instruct_en_150822"
+    },
+    {
+      "rid": "348",
+      "arrival_ms": 40291.73717291332,
+      "sample_id": "instruct_en_142382"
+    },
+    {
+      "rid": "349",
+      "arrival_ms": 40598.361028724714,
+      "sample_id": "instruct_en_26093"
+    },
+    {
+      "rid": "350",
+      "arrival_ms": 40652.308382135336,
+      "sample_id": "instruct_en_133653"
+    },
+    {
+      "rid": "351",
+      "arrival_ms": 41037.129622024055,
+      "sample_id": "instruct_en_129383"
+    },
+    {
+      "rid": "352",
+      "arrival_ms": 41038.60270175441,
+      "sample_id": "instruct_en_117320"
+    },
+    {
+      "rid": "353",
+      "arrival_ms": 41060.151434238665,
+      "sample_id": "instruct_en_104830"
+    },
+    {
+      "rid": "354",
+      "arrival_ms": 41144.43589438384,
+      "sample_id": "instruct_en_64426"
+    },
+    {
+      "rid": "355",
+      "arrival_ms": 41274.35945595283,
+      "sample_id": "instruct_en_8569"
+    },
+    {
+      "rid": "356",
+      "arrival_ms": 41341.931285670784,
+      "sample_id": "instruct_en_181952"
+    },
+    {
+      "rid": "357",
+      "arrival_ms": 41533.872839071744,
+      "sample_id": "instruct_en_72170"
+    },
+    {
+      "rid": "358",
+      "arrival_ms": 41632.609241454666,
+      "sample_id": "instruct_en_72170"
+    },
+    {
+      "rid": "359",
+      "arrival_ms": 41632.61520887275,
+      "sample_id": "instruct_en_124299"
+    },
+    {
+      "rid": "360",
+      "arrival_ms": 41694.442704082096,
+      "sample_id": "instruct_en_151425"
+    },
+    {
+      "rid": "361",
+      "arrival_ms": 41822.59774781971,
+      "sample_id": "instruct_en_124299"
+    },
+    {
+      "rid": "362",
+      "arrival_ms": 41859.89973635232,
+      "sample_id": "instruct_en_49966"
+    },
+    {
+      "rid": "363",
+      "arrival_ms": 41885.60657784413,
+      "sample_id": "instruct_en_48298"
+    },
+    {
+      "rid": "364",
+      "arrival_ms": 42014.53533827005,
+      "sample_id": "instruct_en_57954"
+    },
+    {
+      "rid": "365",
+      "arrival_ms": 42091.57341589421,
+      "sample_id": "instruct_en_44894"
+    },
+    {
+      "rid": "366",
+      "arrival_ms": 42644.94877445155,
+      "sample_id": "instruct_en_104830"
+    },
+    {
+      "rid": "367",
+      "arrival_ms": 43023.784086758664,
+      "sample_id": "instruct_en_151425"
+    },
+    {
+      "rid": "368",
+      "arrival_ms": 43069.71471628443,
+      "sample_id": "instruct_en_196436"
+    },
+    {
+      "rid": "369",
+      "arrival_ms": 43073.86010230456,
+      "sample_id": "instruct_en_196436"
+    },
+    {
+      "rid": "370",
+      "arrival_ms": 43098.34823704033,
+      "sample_id": "instruct_en_16821"
+    },
+    {
+      "rid": "371",
+      "arrival_ms": 43169.19924124606,
+      "sample_id": "instruct_en_95220"
+    },
+    {
+      "rid": "372",
+      "arrival_ms": 43238.12872900746,
+      "sample_id": "instruct_en_121397"
+    },
+    {
+      "rid": "373",
+      "arrival_ms": 43308.8850199155,
+      "sample_id": "instruct_en_54116"
+    },
+    {
+      "rid": "374",
+      "arrival_ms": 43320.11265735296,
+      "sample_id": "instruct_en_95220"
+    },
+    {
+      "rid": "375",
+      "arrival_ms": 43364.596158071094,
+      "sample_id": "instruct_en_196436"
+    },
+    {
+      "rid": "376",
+      "arrival_ms": 43430.58561839074,
+      "sample_id": "instruct_en_16526"
+    },
+    {
+      "rid": "377",
+      "arrival_ms": 43606.06112599138,
+      "sample_id": "instruct_en_53068"
+    },
+    {
+      "rid": "378",
+      "arrival_ms": 43621.4365037867,
+      "sample_id": "instruct_en_96179"
+    },
+    {
+      "rid": "379",
+      "arrival_ms": 43747.02390920029,
+      "sample_id": "instruct_en_127906"
+    },
+    {
+      "rid": "380",
+      "arrival_ms": 43806.66225399836,
+      "sample_id": "instruct_en_150822"
+    },
+    {
+      "rid": "381",
+      "arrival_ms": 43993.04240985266,
+      "sample_id": "instruct_en_181952"
+    },
+    {
+      "rid": "382",
+      "arrival_ms": 44135.63705089146,
+      "sample_id": "instruct_en_60050"
+    },
+    {
+      "rid": "383",
+      "arrival_ms": 44162.204276845325,
+      "sample_id": "instruct_en_124299"
+    },
+    {
+      "rid": "384",
+      "arrival_ms": 44315.11014843444,
+      "sample_id": "instruct_en_150822"
+    },
+    {
+      "rid": "385",
+      "arrival_ms": 44372.752432011934,
+      "sample_id": "instruct_en_94885"
+    },
+    {
+      "rid": "386",
+      "arrival_ms": 44596.40361809047,
+      "sample_id": "instruct_en_54709"
+    },
+    {
+      "rid": "387",
+      "arrival_ms": 44599.009968464525,
+      "sample_id": "instruct_en_104830"
+    },
+    {
+      "rid": "388",
+      "arrival_ms": 44645.96695816869,
+      "sample_id": "instruct_en_22730"
+    },
+    {
+      "rid": "389",
+      "arrival_ms": 44737.053811333775,
+      "sample_id": "instruct_en_195930"
+    },
+    {
+      "rid": "390",
+      "arrival_ms": 44780.53460786913,
+      "sample_id": "instruct_en_60050"
+    },
+    {
+      "rid": "391",
+      "arrival_ms": 44842.22731801676,
+      "sample_id": "instruct_en_152936"
+    },
+    {
+      "rid": "392",
+      "arrival_ms": 44949.71327741956,
+      "sample_id": "instruct_en_196988"
+    },
+    {
+      "rid": "393",
+      "arrival_ms": 44983.769086508895,
+      "sample_id": "instruct_en_41062"
+    },
+    {
+      "rid": "394",
+      "arrival_ms": 45228.9706541763,
+      "sample_id": "instruct_en_40340"
+    },
+    {
+      "rid": "395",
+      "arrival_ms": 45270.89100837922,
+      "sample_id": "instruct_en_60050"
+    },
+    {
+      "rid": "396",
+      "arrival_ms": 45417.528734909545,
+      "sample_id": "instruct_en_124299"
+    },
+    {
+      "rid": "397",
+      "arrival_ms": 45820.08901720207,
+      "sample_id": "instruct_en_105875"
+    },
+    {
+      "rid": "398",
+      "arrival_ms": 45833.18728545364,
+      "sample_id": "instruct_en_112597"
+    },
+    {
+      "rid": "399",
+      "arrival_ms": 46094.78899482277,
+      "sample_id": "instruct_en_54709"
+    },
+    {
+      "rid": "400",
+      "arrival_ms": 46118.935023781305,
+      "sample_id": "instruct_en_16526"
+    },
+    {
+      "rid": "401",
+      "arrival_ms": 46194.41974188458,
+      "sample_id": "instruct_en_79758"
+    },
+    {
+      "rid": "402",
+      "arrival_ms": 46210.136811783246,
+      "sample_id": "instruct_en_54643"
+    },
+    {
+      "rid": "403",
+      "arrival_ms": 46538.570575992984,
+      "sample_id": "instruct_en_135222"
+    },
+    {
+      "rid": "404",
+      "arrival_ms": 46585.015012418175,
+      "sample_id": "instruct_en_79758"
+    },
+    {
+      "rid": "405",
+      "arrival_ms": 46675.32588364216,
+      "sample_id": "instruct_en_142382"
+    },
+    {
+      "rid": "406",
+      "arrival_ms": 47119.15141580607,
+      "sample_id": "instruct_en_49966"
+    },
+    {
+      "rid": "407",
+      "arrival_ms": 47138.96410659866,
+      "sample_id": "instruct_en_142382"
+    },
+    {
+      "rid": "408",
+      "arrival_ms": 47149.14259430802,
+      "sample_id": "instruct_en_151425"
+    },
+    {
+      "rid": "409",
+      "arrival_ms": 47297.40307942997,
+      "sample_id": "instruct_en_54709"
+    },
+    {
+      "rid": "410",
+      "arrival_ms": 47303.23119349717,
+      "sample_id": "instruct_en_8715"
+    },
+    {
+      "rid": "411",
+      "arrival_ms": 47320.11764716604,
+      "sample_id": "instruct_en_42904"
+    },
+    {
+      "rid": "412",
+      "arrival_ms": 47356.8610605744,
+      "sample_id": "instruct_en_142803"
+    },
+    {
+      "rid": "413",
+      "arrival_ms": 47358.209810721724,
+      "sample_id": "instruct_en_150822"
+    },
+    {
+      "rid": "414",
+      "arrival_ms": 47410.73701183294,
+      "sample_id": "instruct_en_41062"
+    },
+    {
+      "rid": "415",
+      "arrival_ms": 47418.027267248515,
+      "sample_id": "instruct_en_8569"
+    },
+    {
+      "rid": "416",
+      "arrival_ms": 47753.045972663946,
+      "sample_id": "instruct_en_44894"
+    },
+    {
+      "rid": "417",
+      "arrival_ms": 47842.289201186635,
+      "sample_id": "instruct_en_85951"
+    },
+    {
+      "rid": "418",
+      "arrival_ms": 47846.23825409358,
+      "sample_id": "instruct_en_42904"
+    },
+    {
+      "rid": "419",
+      "arrival_ms": 48018.939357082556,
+      "sample_id": "instruct_en_112597"
+    },
+    {
+      "rid": "420",
+      "arrival_ms": 48052.94583303987,
+      "sample_id": "instruct_en_53068"
+    },
+    {
+      "rid": "421",
+      "arrival_ms": 48319.087624886866,
+      "sample_id": "instruct_en_54116"
+    },
+    {
+      "rid": "422",
+      "arrival_ms": 48323.62122522448,
+      "sample_id": "instruct_en_42904"
+    },
+    {
+      "rid": "423",
+      "arrival_ms": 48339.8057367518,
+      "sample_id": "instruct_en_8715"
+    },
+    {
+      "rid": "424",
+      "arrival_ms": 48397.815162253595,
+      "sample_id": "instruct_en_104830"
+    },
+    {
+      "rid": "425",
+      "arrival_ms": 48614.96568406185,
+      "sample_id": "instruct_en_26093"
+    },
+    {
+      "rid": "426",
+      "arrival_ms": 48952.65258514085,
+      "sample_id": "instruct_en_5257"
+    },
+    {
+      "rid": "427",
+      "arrival_ms": 49371.32947525151,
+      "sample_id": "instruct_en_72170"
+    },
+    {
+      "rid": "428",
+      "arrival_ms": 49400.2076352204,
+      "sample_id": "instruct_en_22730"
+    },
+    {
+      "rid": "429",
+      "arrival_ms": 49458.41218671073,
+      "sample_id": "instruct_en_53068"
+    },
+    {
+      "rid": "430",
+      "arrival_ms": 49698.33082525197,
+      "sample_id": "instruct_en_105875"
+    },
+    {
+      "rid": "431",
+      "arrival_ms": 49907.40122639456,
+      "sample_id": "instruct_en_142382"
+    }
+  ]
+}

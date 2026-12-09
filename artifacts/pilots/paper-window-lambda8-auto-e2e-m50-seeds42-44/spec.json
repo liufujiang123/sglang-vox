@@ -1,0 +1,45 @@
+{
+  "scope": "Diagnostic pilot on real A800 and real speech; no claim of Figure 13 reproduction",
+  "samples": "artifacts/pilots/paper-window-lambda8-auto-e2e-m50-seeds42-44/samples.json",
+  "sample_count": 64,
+  "rates": [
+    8
+  ],
+  "seeds": [
+    42,
+    44
+  ],
+  "arrival_seconds": 50.0,
+  "created_unix": 1796830268.917165,
+  "tasks": [
+    {
+      "rate": 8,
+      "seed": 42,
+      "policy": "fg",
+      "trace": "artifacts/pilots/paper-window-lambda8-auto-e2e-m50-seeds42-44/lambda-8-seed-42.json",
+      "out": "artifacts/pilots/paper-window-lambda8-auto-e2e-m50-seeds42-44/runs/lambda-8-seed-42/fg"
+    },
+    {
+      "rate": 8,
+      "seed": 42,
+      "policy": "coarse",
+      "trace": "artifacts/pilots/paper-window-lambda8-auto-e2e-m50-seeds42-44/lambda-8-seed-42.json",
+      "out": "artifacts/pilots/paper-window-lambda8-auto-e2e-m50-seeds42-44/runs/lambda-8-seed-42/coarse"
+    },
+    {
+      "rate": 8,
+      "seed": 44,
+      "policy": "coarse",
+      "trace": "artifacts/pilots/paper-window-lambda8-auto-e2e-m50-seeds42-44/lambda-8-seed-44.json",
+      "out": "artifacts/pilots/paper-window-lambda8-auto-e2e-m50-seeds42-44/runs/lambda-8-seed-44/coarse"
+    },
+    {
+      "rate": 8,
+      "seed": 44,
+      "policy": "fg",
+      "trace": "artifacts/pilots/paper-window-lambda8-auto-e2e-m50-seeds42-44/lambda-8-seed-44.json",
+      "out": "artifacts/pilots/paper-window-lambda8-auto-e2e-m50-seeds42-44/runs/lambda-8-seed-44/fg"
+    }
+  ],
+  "script_sha256": "ed47273a9b20586c98cd7975a02fe70afa9f35d720e4ce193c87ebc659f7d9bd"
+}

@@ -1,0 +1,217 @@
+{
+  "scope": "One real paired diagnostic; does not establish statistically reliable paper reproduction",
+  "pair": "artifacts/pilots/paper-window-lambda8-auto-e2e-m50-seeds42-44/runs/lambda-8-seed-44",
+  "same_trace_profile_code_settings": true,
+  "same_gpu_verified": true,
+  "both_itl_satisfied": false,
+  "requests_with_different_generation_lengths": 9,
+  "generation_length_delta_steps_fg_minus_coarse": {
+    "count": 432,
+    "mean": 0.032407407407407406,
+    "p50": 0,
+    "p95": 0,
+    "p99": 1,
+    "max": 10
+  },
+  "paired_first_speech_latency_delta_ms_fg_minus_coarse": {
+    "mean": 118.00649592592656,
+    "median": 99.39852199999996,
+    "p95": 1051.8246809999982,
+    "fg_faster_requests": 192,
+    "equal_requests": 0,
+    "fg_slower_requests": 240
+  },
+  "paired_completion_latency_delta_ms_fg_minus_coarse": {
+    "mean": 131.86048824537033,
+    "median": 117.9987250000022,
+    "p95": 1025.001516999997
+  },
+  "fg_triggered": true,
+  "fg_response_reduction_percent": -0.17309459445222775,
+  "fg": {
+    "metrics": {
+      "request_count": 432,
+      "mean_response_ms": 68292.5767644973,
+      "tail_response_ms": 136489.92596074805,
+      "mean_emission_gap_ms": 70.67417355848845,
+      "max_emission_gap_ms": 277.52717400000256,
+      "violation_fraction": 0.0,
+      "mean_violation_ms": 0.0,
+      "speech_emission_goodput_per_second": 103.6095682964557,
+      "codec_unit_goodput_per_second": 1075.1429264330106,
+      "codec_units": 206958,
+      "measured_emission_intervals": 19662,
+      "observation_seconds": 189.77011798506453,
+      "first_events_excluded_from_interval_goodput": true,
+      "metric_note": "Speech emission events and codec-unit counts are reported separately. The paper does not publish its precise token accounting."
+    },
+    "audit": {
+      "cycles": 2707,
+      "partial_encoder_spans": 24,
+      "partial_prefill_chunks": 0,
+      "max_generation_batch": 9,
+      "scheduler_cpu_ms": 12402.111220999794,
+      "profile_upper_ms": 199836.5127199986,
+      "actual_cycle_ms": 188886.3170809999,
+      "deadline_recovery_cycles": 0
+    },
+    "gpu_uuid": "GPU-2649b690-1308-360e-e57a-311f6db610e9",
+    "generation_steps": {
+      "count": 432,
+      "mean": 48.023148148148145,
+      "p50": 46,
+      "p95": 91,
+      "p99": 133,
+      "max": 133
+    },
+    "first_speech_response_ms": {
+      "count": 432,
+      "mean": 68292.5767644973,
+      "p50": 67967.6634452354,
+      "p95": 131668.78392657003,
+      "p99": 136108.03749985917,
+      "max": 136489.92596074805
+    },
+    "completion_latency_ms": {
+      "count": 432,
+      "mean": 71509.23324715238,
+      "p50": 72520.02235880651,
+      "p95": 134225.983782007,
+      "p99": 139310.15042660543,
+      "max": 140377.3500802893
+    },
+    "partial_encoder_request_count": 12,
+    "partial_encoder_total_layers": 384,
+    "partial_prefill_request_count": 0,
+    "itl_ms": {
+      "count": 19662,
+      "mean": 70.67417355848845,
+      "p50": 65.385718000005,
+      "p95": 106.81384400000388,
+      "p99": 175.14266599999974,
+      "max": 277.52717400000256
+    },
+    "itl_violation_count": 0,
+    "all_itl_satisfied": true,
+    "prediction_absolute_error_ms": {
+      "count": 2707,
+      "mean": 4.535878252308926,
+      "p50": 3.516665000001467,
+      "p95": 11.218149999996626,
+      "p99": 22.80490499999999,
+      "max": 74.20387700000464
+    },
+    "max_prediction_underestimate_ms": 18.890376000011962,
+    "cycles_beyond_prediction_margin": 0,
+    "at_least_four_ongoing_cycles": 2642,
+    "at_least_four_ongoing_with_prefill": 350,
+    "at_least_four_ongoing_with_encoder": 107,
+    "scheduler_cpu_ms": {
+      "count": 2707,
+      "mean": 4.581496572220094,
+      "p50": 4.269918000005418,
+      "p95": 8.203988000001118,
+      "p99": 11.093955999996979,
+      "max": 25.301181999999926
+    },
+    "stage_wall_totals_ms": {
+      "encoder": 7163.523807000161,
+      "llm": 8245.296244000197,
+      "speech_decoder": 159914.60686299988
+    },
+    "stage_timing_note": "Host wall boundaries can include asynchronous CUDA work from earlier stages; do not interpret these as isolated GPU kernel times"
+  },
+  "coarse": {
+    "metrics": {
+      "request_count": 432,
+      "mean_response_ms": 68174.57026857136,
+      "tail_response_ms": 136888.05500274803,
+      "mean_emission_gap_ms": 70.40200864117438,
+      "max_emission_gap_ms": 333.5729530000026,
+      "violation_fraction": 5.0882816872742075e-05,
+      "mean_violation_ms": 0.5729530000025989,
+      "speech_emission_goodput_per_second": 103.3493561985359,
+      "codec_unit_goodput_per_second": 1072.2469410728315,
+      "codec_units": 206824,
+      "measured_emission_intervals": 19653,
+      "observation_seconds": 190.15116032506452,
+      "first_events_excluded_from_interval_goodput": true,
+      "metric_note": "Speech emission events and codec-unit counts are reported separately. The paper does not publish its precise token accounting."
+    },
+    "audit": {
+      "cycles": 2723,
+      "partial_encoder_spans": 0,
+      "partial_prefill_chunks": 0,
+      "max_generation_batch": 9,
+      "scheduler_cpu_ms": 12443.63955699929,
+      "profile_upper_ms": 201019.97408599808,
+      "actual_cycle_ms": 189368.87461100004,
+      "deadline_recovery_cycles": 1
+    },
+    "gpu_uuid": "GPU-2649b690-1308-360e-e57a-311f6db610e9",
+    "generation_steps": {
+      "count": 432,
+      "mean": 47.99074074074074,
+      "p50": 46,
+      "p95": 91,
+      "p99": 133,
+      "max": 133
+    },
+    "first_speech_response_ms": {
+      "count": 432,
+      "mean": 68174.57026857136,
+      "p50": 67442.9463502354,
+      "p95": 132190.69785257004,
+      "p99": 136555.5514157796,
+      "max": 136888.05500274803
+    },
+    "completion_latency_ms": {
+      "count": 432,
+      "mean": 71377.372758907,
+      "p50": 72509.38565080651,
+      "p95": 134604.01748400702,
+      "p99": 139704.22344960546,
+      "max": 140758.39242028928
+    },
+    "partial_encoder_request_count": 0,
+    "partial_encoder_total_layers": 0,
+    "partial_prefill_request_count": 0,
+    "itl_ms": {
+      "count": 19653,
+      "mean": 70.40200864117438,
+      "p50": 64.8229879999999,
+      "p95": 109.85670299999765,
+      "p99": 178.33358599999337,
+      "max": 333.5729530000026
+    },
+    "itl_violation_count": 1,
+    "all_itl_satisfied": false,
+    "prediction_absolute_error_ms": {
+      "count": 2723,
+      "mean": 4.5811440400292724,
+      "p50": 3.8096089999993055,
+      "p95": 10.86495100000002,
+      "p99": 19.76005900000854,
+      "max": 69.22677800000176
+    },
+    "max_prediction_underestimate_ms": 9.549919000001921,
+    "cycles_beyond_prediction_margin": 0,
+    "at_least_four_ongoing_cycles": 2659,
+    "at_least_four_ongoing_with_prefill": 342,
+    "at_least_four_ongoing_with_encoder": 103,
+    "scheduler_cpu_ms": {
+      "count": 2723,
+      "mean": 4.569827233565659,
+      "p50": 4.257124000010663,
+      "p95": 8.131016999999702,
+      "p99": 10.978486000007251,
+      "max": 20.431622999999945
+    },
+    "stage_wall_totals_ms": {
+      "encoder": 7292.463879999939,
+      "llm": 8128.081967000286,
+      "speech_decoder": 160551.7009659989
+    },
+    "stage_timing_note": "Host wall boundaries can include asynchronous CUDA work from earlier stages; do not interpret these as isolated GPU kernel times"
+  }
+}

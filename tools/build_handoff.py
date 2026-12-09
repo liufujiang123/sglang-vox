@@ -88,7 +88,7 @@ def main():
     audio=files_under(ROOT/'artifacts/data/instructs2s/canonical-audio')
     dependencies=files_under(ROOT/'upstream')
     bundles=[bundle('evidence',evidence,dest),bundle('audio',audio,dest),bundle('upstream',dependencies,dest)]
-    manifest={'format_version':1,'scope':'Independent VoLLM reproduction checkpoint; dynamic admission awaiting GPU validation',
+    manifest={'format_version':1,'scope':'Independent VoLLM reproduction checkpoint; GPU5 auto-admission pairs complete, reserve and decoder batching under follow-up',
               'excluded':['model weights','download caches','full datasets','credentials','old runtime lease/PIDs/state','Git metadata'],
               'restore_command':'python tools/restore_handoff.py','bundles':bundles}
     (dest/'handoff/manifest.json').write_text(json.dumps(manifest,ensure_ascii=False,indent=2))

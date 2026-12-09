@@ -41,3 +41,17 @@ SpokenNativQA 在第一轮平均只产生约 28 个生成步骤，官方样例�
 论文图 13 A800 目标：λ=4、5、6、7、8 的 FG 时延降幅为 11.0%、7.7%、10.1%、15.3%、3.3%。原始作者 artifact 不可用，种子和 profile 细节未公开，仍限制逐点对齐。
 
 结果、日志和后续验证索引见 `artifacts/performance-diagnosis.json`。
+
+## 2026-12-09 GPU5 配对续验
+
+后续测试使用 auto admission、50 秒 Poisson λ=8、同一份64条 InstructS2S 样本、margin 50 ms、encoder batch limit 4、decoder split threshold 4。三个 FG/coarse 配对全部排空，且每组内代码/profile/settings/GPU UUID 相同：
+
+| Seed | Requests | FG 首响应均值 | Coarse 首响应均值 | FG 降幅 | FG/Coarse 最大 ITL |
+|---:|---:|---:|---:|---:|---:|
+| 42 | 369 | 55,079.64 ms | 54,555.02 ms | −0.96% | 355.39/306.79 ms |
+| 43 | 425 | 67,034.73 ms | 65,881.88 ms | −1.75% | 285.65/255.82 ms |
+| 44 | 432 | 68,292.58 ms | 68,174.57 ms | −0.17% | 277.53/333.57 ms |
+
+三组平均降幅−0.962%，近似95% t区间[−2.92%, +1.00%]。FG在seed42有一次实际ITL违例，coarse在seed44有一次；因此当前数据既不证明FG稳定满足QoE，也不证明其普遍无效。FG部分encoder spans为32/16/24，partial-prefill chunks为0/2/0，最大生成批量9–10；这确认固定cap4导致阶段停滞的问题已解除。每组有8–9个请求的生成长度略有不同，解释时保留该输出差异。
+
+当前代码还有两项未由论文参数支持的吞吐约束需要实测：`generation_reserve_ms()`要求声明生成上限下的最坏纯decode预测≤283 ms，但拒绝次数未记录；`decoder_split_threshold=4`将batch10拆成3+2+3+2，现有CTC曲面也只实测batch1–4。下一轮需用同一批真实hidden histories比较batch10、5+5、3+2+3+2，并记录CUDA event和端到端时延。

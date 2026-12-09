@@ -1,0 +1,1437 @@
+{
+  "dataset": "ICTNLP/InstructS2S-200K",
+  "revision": "27c93b30be652905399d46abb232003dc78942d1",
+  "split": "train",
+  "license": "CC-BY-NC-4.0",
+  "selection": "First 64 distinct first-user-turn WAVs in pinned tar stream; no performance-based filtering",
+  "archive": {
+    "part": "en_part_00",
+    "full_part_bytes": 10737418240,
+    "full_part_sha256": "4fac5e0510a71abce554f0056358649d619aa2e65556ee6ec24397cc5917cfc2",
+    "full_part_hash_verified": false,
+    "metadata_member": "en/instruct_en_200k_data_cosy1-25hz.json",
+    "network_bytes_this_run": 0,
+    "cached_prefix_bytes": 381681664,
+    "blocks": [
+      {
+        "name": "00000.bin",
+        "bytes": 4194304,
+        "sha256": "fc908cfe0348af960791367bed1be891f320c60aa9a03aecf448de906b1f1ba3"
+      },
+      {
+        "name": "00001.bin",
+        "bytes": 4194304,
+        "sha256": "0c47ef1c22c3d82087f62e2103d0896ef90f740aa01cc1d6c894802e8d59b6cf"
+      },
+      {
+        "name": "00002.bin",
+        "bytes": 4194304,
+        "sha256": "95368e2a311add2fa1924df039af8fac917579fa8bee19152f8dd743149f65bf"
+      },
+      {
+        "name": "00003.bin",
+        "bytes": 4194304,
+        "sha256": "11543235fba6ba09b6cb918b21ee1ed1faa5287a4461878b24142940848afda1"
+      },
+      {
+        "name": "00004.bin",
+        "bytes": 4194304,
+        "sha256": "1d3492537b751c3a478679d42a0a6bd6dff99b8e2063b239f65d0486bed5a72e"
+      },
+      {
+        "name": "00005.bin",
+        "bytes": 4194304,
+        "sha256": "94a5858b514c5229b781f65f5b07d1d2222fe680b2f3e3bebbaebc88909adb18"
+      },
+      {
+        "name": "00006.bin",
+        "bytes": 4194304,
+        "sha256": "b152c13ece8baccc61b56e2f44bed4624dc69a36aad9fc19bff6e5bf557d3ea1"
+      },
+      {
+        "name": "00007.bin",
+        "bytes": 4194304,
+        "sha256": "4c93d6648aa27c4de91d8a4369e90fb0f03ecc8765f2af7db2c2a21ed9b20bf2"
+      },
+      {
+        "name": "00008.bin",
+        "bytes": 4194304,
+        "sha256": "b928ffe42dcf2b363c0df5dc6e7191a213bc0c0bba43c3acadd37373d6c0c8d7"
+      },
+      {
+        "name": "00009.bin",
+        "bytes": 4194304,
+        "sha256": "64e10ed1b7ec06005c946aa8bbca6e8eb3090328d7e9d0be60ed3b9112b2a83e"
+      },
+      {
+        "name": "00010.bin",
+        "bytes": 4194304,
+        "sha256": "4d0de767681c6ff03652cf947ebd4b5f0c3644c54fe561a3d7835d3feb1df4b7"
+      },
+      {
+        "name": "00011.bin",
+        "bytes": 4194304,
+        "sha256": "c31e49311956afd3f190afafbdc5f1009a8146819bdf8cc269853d29de02011f"
+      },
+      {
+        "name": "00012.bin",
+        "bytes": 4194304,
+        "sha256": "9bb3b65cd440f6d326fa5b1ea48acd9de16e06383f96b9c3f7418c0c61acf4d2"
+      },
+      {
+        "name": "00013.bin",
+        "bytes": 4194304,
+        "sha256": "c659d14ef0b3d7774cda7e43ea41809baf5ceb95115abbe245a3a7cfac999531"
+      },
+      {
+        "name": "00014.bin",
+        "bytes": 4194304,
+        "sha256": "a14bd9895e62a560cad304f43a5059036a46001c9c53a71cacc493ccba8063b7"
+      },
+      {
+        "name": "00015.bin",
+        "bytes": 4194304,
+        "sha256": "2a99bf63143f3e63779ab52ecddbed302ae5a1cb43321b60d7e6059b6b9ef152"
+      },
+      {
+        "name": "00016.bin",
+        "bytes": 4194304,
+        "sha256": "ce5a37f916a3fb69f297fd97cff11e69d680e834cb8fed3bb8d6a6ebf36ada13"
+      },
+      {
+        "name": "00017.bin",
+        "bytes": 4194304,
+        "sha256": "fb021a51995a4df059f7ee1e0942cdc75ab0163aad8c405407c17a10eff20d5b"
+      },
+      {
+        "name": "00018.bin",
+        "bytes": 4194304,
+        "sha256": "cc3f0cef604520e76a37e3e1add383d0107701317aac9e4f97964ea8e8e33ef6"
+      },
+      {
+        "name": "00019.bin",
+        "bytes": 4194304,
+        "sha256": "39188203397f7ca530ccfbc07d2cbfa0011209c3e5e0b47e5936db0a8d0de45f"
+      },
+      {
+        "name": "00020.bin",
+        "bytes": 4194304,
+        "sha256": "67b421327c62c53c375920d37cb1ecb5d0723db7936c40043bee1ff9818bb07d"
+      },
+      {
+        "name": "00021.bin",
+        "bytes": 4194304,
+        "sha256": "ac2414cffb2372720d6662bbd342393e3c4ec64e0d36f656981afb11e90a4276"
+      },
+      {
+        "name": "00022.bin",
+        "bytes": 4194304,
+        "sha256": "c8009452cf9a91f4b688005a7b2a3188edacb620a1e3298166dfeee28828ea6e"
+      },
+      {
+        "name": "00023.bin",
+        "bytes": 4194304,
+        "sha256": "9913df3181922388a6b39644e4302d6dd7a7214e7d82a82c23c42854dabee973"
+      },
+      {
+        "name": "00024.bin",
+        "bytes": 4194304,
+        "sha256": "d4546c28b4992329d437b9d0ce145eaf3d53c4875c677a81fc232abc93dbeb63"
+      },
+      {
+        "name": "00025.bin",
+        "bytes": 4194304,
+        "sha256": "f3f354b8371090d4896cbb5ed571be4d4a3d3d58c926f6c00732ed9cacb5a7ef"
+      },
+      {
+        "name": "00026.bin",
+        "bytes": 4194304,
+        "sha256": "997f5b3f0f49c2d32812663d6428d84c8b7e96f4021f3136e9e4bd4e3903e16b"
+      },
+      {
+        "name": "00027.bin",
+        "bytes": 4194304,
+        "sha256": "24d2a3a8b68371a682b2c7daadf864f9fd89a91f82230714dc0ff2a492fe7729"
+      },
+      {
+        "name": "00028.bin",
+        "bytes": 4194304,
+        "sha256": "d2ee6a0d76c4d47a47959fc7e84af5d9e51c497fd93de676af90d6578f9d1145"
+      },
+      {
+        "name": "00029.bin",
+        "bytes": 4194304,
+        "sha256": "f5cda7005263c9a23131da099023b8ee73bdab1691e330708c7888383e9646a8"
+      },
+      {
+        "name": "00030.bin",
+        "bytes": 4194304,
+        "sha256": "d40b67259450bcdc995f447d608990948be55cd356e9f9c731b8d172194b6bc5"
+      },
+      {
+        "name": "00031.bin",
+        "bytes": 4194304,
+        "sha256": "d593c1558cabab603a25c36d056174a048b70bfab8b086860cc0cb481bc7f3b1"
+      },
+      {
+        "name": "00032.bin",
+        "bytes": 4194304,
+        "sha256": "f92f8065257c8c6ea50098bad84d3b4c5fe22cfbfce0f7246499cbadb29ce7aa"
+      },
+      {
+        "name": "00033.bin",
+        "bytes": 4194304,
+        "sha256": "c322118795d6436bd2987ee435d7a8f860d9bbcd81a13930bbf32b45012a3cc8"
+      },
+      {
+        "name": "00034.bin",
+        "bytes": 4194304,
+        "sha256": "a8eb9b8b3abea13113ebe8427f9dc8f05dd02c024384aba0da366a847095946a"
+      },
+      {
+        "name": "00035.bin",
+        "bytes": 4194304,
+        "sha256": "209ee9fbf3b863310cebe3286075459bd170b8d9ba9316a35bc647ffe0658f7d"
+      },
+      {
+        "name": "00036.bin",
+        "bytes": 4194304,
+        "sha256": "96e0ac047b9e862603d78b512f3ecdfc03d0a108fa7d577eac24bf50704d1161"
+      },
+      {
+        "name": "00037.bin",
+        "bytes": 4194304,
+        "sha256": "383b364681d7084b143cb686f8ce74651cedd4676dd6f523dbfc7e0adbe2cce2"
+      },
+      {
+        "name": "00038.bin",
+        "bytes": 4194304,
+        "sha256": "2c863e380a4262b8c0dd007e808f9a5f7e19e74a2990c50bdf9d1e1ed6d270bd"
+      },
+      {
+        "name": "00039.bin",
+        "bytes": 4194304,
+        "sha256": "fc9628a1357a73a2802ed056d50d7e529191720fa96c6dfcc0fa9a5c743086a6"
+      },
+      {
+        "name": "00040.bin",
+        "bytes": 4194304,
+        "sha256": "696de36e47593f89bc11f11c402d1c7de1fdc93c914add828da5e38201f2bdb3"
+      },
+      {
+        "name": "00041.bin",
+        "bytes": 4194304,
+        "sha256": "d41cfdf6277d2ffc71b385bead89ab71eebe79c62957f04018ac4c79d034ef99"
+      },
+      {
+        "name": "00042.bin",
+        "bytes": 4194304,
+        "sha256": "6822a640f113166b0d6071296e981f95bcbd89dc9a48d33a1a284e3e298cc3ac"
+      },
+      {
+        "name": "00043.bin",
+        "bytes": 4194304,
+        "sha256": "c58d5a5397cab9b0e40c53dbdb24a631a6ef264aae7edecf70ebef750bf57547"
+      },
+      {
+        "name": "00044.bin",
+        "bytes": 4194304,
+        "sha256": "d32d9e8b0ce9ee3ce349623795fdc2148a802f44f7c7f7594150ac6628daba49"
+      },
+      {
+        "name": "00045.bin",
+        "bytes": 4194304,
+        "sha256": "42beb2a68b3ea075bdadfbdd42e27f9281aed2f533644357aef3df80f3f700a4"
+      },
+      {
+        "name": "00046.bin",
+        "bytes": 4194304,
+        "sha256": "c01fd762c269a4827af9b8461c92abdf5c7f2aff6918eb0459616fb63be453b1"
+      },
+      {
+        "name": "00047.bin",
+        "bytes": 4194304,
+        "sha256": "a2578205e2926149560992ed16cba2de16a1472c0d417973481220b896df15f2"
+      },
+      {
+        "name": "00048.bin",
+        "bytes": 4194304,
+        "sha256": "12ab5fffa4450a3e20088d6f30ad2e3d4d051c10a6f7ea92848f1201a496037f"
+      },
+      {
+        "name": "00049.bin",
+        "bytes": 4194304,
+        "sha256": "84d62637aed865b2603329c09ff61e9a06c8995ac76a60c99d61e8d1e0b82965"
+      },
+      {
+        "name": "00050.bin",
+        "bytes": 4194304,
+        "sha256": "786cca921ad44840a6b82d03db1d9a79f054b699d52439842fab6672d20596a9"
+      },
+      {
+        "name": "00051.bin",
+        "bytes": 4194304,
+        "sha256": "89d553bbf6b74d121ade7f12d9f5a8c659b79af4764a8e2870b911d22f69a25f"
+      },
+      {
+        "name": "00052.bin",
+        "bytes": 4194304,
+        "sha256": "e31f5090ddf98688576eb245b8c23e8546b78a5391d78aed60e3c17899c2ca1f"
+      },
+      {
+        "name": "00053.bin",
+        "bytes": 4194304,
+        "sha256": "9259e8c163497e474d1ca88cfe2597d69386eb373ea8d72857c17e3c29cc3ce2"
+      },
+      {
+        "name": "00054.bin",
+        "bytes": 4194304,
+        "sha256": "6f0192c8e8c3b0e3aa7c565113febabc411faad980436c9e0f8d73b85b44b984"
+      },
+      {
+        "name": "00055.bin",
+        "bytes": 4194304,
+        "sha256": "6b16a1072601f1703c1314fec8b9a17394460b7d5e5eccaaf0053299cf5a2281"
+      },
+      {
+        "name": "00056.bin",
+        "bytes": 4194304,
+        "sha256": "c6817a5dd908cabd1c572707feb2cc07c07148b2ea2f0cdc34c007fd7c2f682a"
+      },
+      {
+        "name": "00057.bin",
+        "bytes": 4194304,
+        "sha256": "6bdc3ddc69b6c6a2132b94298e7cd3e69dcc2a8ee67341503e37d81b69f4eb12"
+      },
+      {
+        "name": "00058.bin",
+        "bytes": 4194304,
+        "sha256": "1cebab060b23975764b50e3c8ca99d489d0832d484b172d813423d5fd2729934"
+      },
+      {
+        "name": "00059.bin",
+        "bytes": 4194304,
+        "sha256": "90fb421f94c4a5572f39329bd9f7a84d7a52e52052a44fb5a3115a6906f5d36c"
+      },
+      {
+        "name": "00060.bin",
+        "bytes": 4194304,
+        "sha256": "58d586b81bd104caa0f08f7fb8f47477aa8d1fffec81f03a34309d8232bc240d"
+      },
+      {
+        "name": "00061.bin",
+        "bytes": 4194304,
+        "sha256": "80d16068a0555209c7df0c844bb90e176cc43c9456b3ad85c3dbf8eb8f341e5c"
+      },
+      {
+        "name": "00062.bin",
+        "bytes": 4194304,
+        "sha256": "d11740f856e98ccefe64dd71d4730054b65cd7d3f06e947b30c6610796ea05fa"
+      },
+      {
+        "name": "00063.bin",
+        "bytes": 4194304,
+        "sha256": "456cee4ec123059c6a80d0e87fa3c802de440a30cbc83862f9e43ca9cc8824cc"
+      },
+      {
+        "name": "00064.bin",
+        "bytes": 4194304,
+        "sha256": "2af864b0885a66edab7ea261d8be94353b943e1ae109ec826284dfa7491c5256"
+      },
+      {
+        "name": "00065.bin",
+        "bytes": 4194304,
+        "sha256": "390e5abeedc655f4227eda5201a6bb1c7db944a68fd9e6e455c42672397db0b4"
+      },
+      {
+        "name": "00066.bin",
+        "bytes": 4194304,
+        "sha256": "2d5372f9c27cf4d2a2d11e18d2b88bbcd9d7ec045c73bd516b8dc3ff6fef10fa"
+      },
+      {
+        "name": "00067.bin",
+        "bytes": 4194304,
+        "sha256": "2c69408616680de014734dd0bd10bf7f2bb5d94a386fcbd7178182a542ccd2e1"
+      },
+      {
+        "name": "00068.bin",
+        "bytes": 4194304,
+        "sha256": "bda7616e62c91069d01dbb1d40e8fd08e91de1c040a5286f5dc926fd647a1657"
+      },
+      {
+        "name": "00069.bin",
+        "bytes": 4194304,
+        "sha256": "593a12447df502f6dc707ab968334091b812f86780a93885878ca6f0c42dd23e"
+      },
+      {
+        "name": "00070.bin",
+        "bytes": 4194304,
+        "sha256": "722995bfe4112d2c15555fe10e897a0f7b578a6f974ee3a2a4c0fd7dc5ea5b76"
+      },
+      {
+        "name": "00071.bin",
+        "bytes": 4194304,
+        "sha256": "37bdd818ad5eba6f7e40b721167c5b9c3bbabf33056fd3487da9723af94604d5"
+      },
+      {
+        "name": "00072.bin",
+        "bytes": 4194304,
+        "sha256": "6730f1ecdb278da679cb52aea931289718c86d83fb22d689972b4769dd4b1921"
+      },
+      {
+        "name": "00073.bin",
+        "bytes": 4194304,
+        "sha256": "6b579c19c28a94e3b85979e026a244acb51bd296edd99f029c4038417c01609f"
+      },
+      {
+        "name": "00074.bin",
+        "bytes": 4194304,
+        "sha256": "3b26d0a1994c335b0ef7dacf1a1619b94524babf9362da1c7b48a68a3b9f85ca"
+      },
+      {
+        "name": "00075.bin",
+        "bytes": 4194304,
+        "sha256": "5f66a88050e0fc0904acb19d51ea45662f311b17b6e3431f8cab36c3ff5d043b"
+      },
+      {
+        "name": "00076.bin",
+        "bytes": 4194304,
+        "sha256": "e16dbb0c2f7377c106b50be56eb7fdc9cb09884729dfbe9b10db6157593f253b"
+      },
+      {
+        "name": "00077.bin",
+        "bytes": 4194304,
+        "sha256": "9351af0809fb4b888edf47bc7d026db84c4ae4cb264eb6d1e82a5e6ed48cd110"
+      },
+      {
+        "name": "00078.bin",
+        "bytes": 4194304,
+        "sha256": "7e9b1d3fc6d86b957410c729c71b94a35cac74c1c88a4ae50988ec58a395ec00"
+      },
+      {
+        "name": "00079.bin",
+        "bytes": 4194304,
+        "sha256": "e8103113b3b364fa93afe73f93bddeb11cd2727d79f799e639c278ad2303a844"
+      },
+      {
+        "name": "00080.bin",
+        "bytes": 4194304,
+        "sha256": "94eb7dae4e00b438a2160841d081bab1a408127eaf48341e958bee754caae971"
+      },
+      {
+        "name": "00081.bin",
+        "bytes": 4194304,
+        "sha256": "279ffb00c250386ba37cfb695aff424c30788ea1f1c2836f0963df36c1e138a6"
+      },
+      {
+        "name": "00082.bin",
+        "bytes": 4194304,
+        "sha256": "e96aadce7a04515ab6385f4fb9d995ba1420b340c596b50c71c84bd9d7b9146f"
+      },
+      {
+        "name": "00083.bin",
+        "bytes": 4194304,
+        "sha256": "6bfc8aa93eda8f13789256f89c2abdfa98f5a7ba8037ea498089f50e4a8e0dff"
+      },
+      {
+        "name": "00084.bin",
+        "bytes": 4194304,
+        "sha256": "51de7d0b0b902c06a4c8cd7da4589ec6ba9a02f9913a231fcfd1ac53a8fede2d"
+      },
+      {
+        "name": "00085.bin",
+        "bytes": 4194304,
+        "sha256": "edf23fe581eed6ee9fe3fb93496742a2dfbe9993f90bf8fb7d093bc91d44fa71"
+      },
+      {
+        "name": "00086.bin",
+        "bytes": 4194304,
+        "sha256": "f9a960c794760919117d6787ce8de1856fa178260c6adbbd5903b99c37a67bbe"
+      },
+      {
+        "name": "00087.bin",
+        "bytes": 4194304,
+        "sha256": "7d98da9c8dc1a90be50f4d568c0a8fa4b2e89d9f238caaaf4b779ec0e7fdd41b"
+      },
+      {
+        "name": "00088.bin",
+        "bytes": 4194304,
+        "sha256": "d1ba1e8eabacdfd01b36d2b30ac0ce8a869929f6229d362093f3143a434568b6"
+      },
+      {
+        "name": "00089.bin",
+        "bytes": 4194304,
+        "sha256": "6afa6372cda8c51242c584badf6ba139301c3c748f39dad2a679a0987fca360e"
+      },
+      {
+        "name": "00090.bin",
+        "bytes": 4194304,
+        "sha256": "afd26b5896d7f78e0540fff4deebab69f9f74ae970e7d2f9371b2144f5384817"
+      }
+    ]
+  },
+  "samples": [
+    {
+      "sample_id": "instruct_en_64795",
+      "audio_path": "/work/artifacts/data/instructs2s/canonical-audio/instruct_en_64795.wav",
+      "archive_member": "en/wav/instruct_en_64795/instruct_en_64795-1-user.wav",
+      "source_audio_sha256": "dce5be3da81f4ccfadc647a4aae468231fabe079974177faced13dae49586188",
+      "source_audio_bytes": 691278,
+      "duration_seconds": 14.4,
+      "sample_rate": 16000,
+      "channels": 1,
+      "question": "So, can you, like, walk me through the process of photosynthesis in plants? You know, like, the different stages and, um, the role of chlorophyll and all that?",
+      "answer": "Here's how photosynthesis works in plants. Plants absorb water and carbon dioxide through their roots and leaves. They use energy from sunlight, which is absorbed by chlorophyll, to convert it into glucose and oxygen. This process occurs in two stages: the light-dependent reactions, where light energy is absorbed, and the light-independent reactions, where glucose is produced. Chlorophyll plays a crucial role in absorbing light energy. Oxygen is released as a byproduct, while glucose is used by the plant for energy and growth.",
+      "source_conversation_id": "instruct_en_64795",
+      "source_audio_path": "/work/artifacts/data/instructs2s/audio/instruct_en_64795.wav",
+      "audio_sha256": "c2f330a20e9d0643d7f8fb96cdcc39d717ea2a8643136419004a72109d41149e"
+    },
+    {
+      "sample_id": "instruct_en_174535",
+      "audio_path": "/work/artifacts/data/instructs2s/canonical-audio/instruct_en_174535.wav",
+      "archive_member": "en/wav/instruct_en_174535/instruct_en_174535-1-user.wav",
+      "source_audio_sha256": "eef84363f56688af295db18f91a53386c23dad535ba548ef3acca04c0d7e95f1",
+      "source_audio_bytes": 489678,
+      "duration_seconds": 10.2,
+      "sample_rate": 16000,
+      "channels": 1,
+      "question": "So, what are some of the obstacles that women typically face when they're in leadership positions, and, um, how can we overcome them?",
+      "answer": "Women in leadership positions often face obstacles like bias, stereotyping, and lack of mentorship. To overcome them, we can provide training on unconscious bias, create mentorship programs, and promote inclusive hiring practices.",
+      "source_conversation_id": "instruct_en_174535",
+      "source_audio_path": "/work/artifacts/data/instructs2s/audio/instruct_en_174535.wav",
+      "audio_sha256": "a386875fa6dcf7b99ac4a58c3cbe968993089fef8a63a737fe1363ca91499869"
+    },
+    {
+      "sample_id": "instruct_en_41062",
+      "audio_path": "/work/artifacts/data/instructs2s/canonical-audio/instruct_en_41062.wav",
+      "archive_member": "en/wav/instruct_en_41062/instruct_en_41062-1-user.wav",
+      "source_audio_sha256": "fbd7778a020a73e46f43d51370c77f0bb6ccf64e3b33c638bf194d59d261e494",
+      "source_audio_bytes": 370638,
+      "duration_seconds": 7.72,
+      "sample_rate": 16000,
+      "channels": 1,
+      "question": "Can you, like, construct a basic machine learning algorithm to identify cats in images?",
+      "answer": "Yes, a basic machine learning algorithm to identify cats in images can be constructed using a convolutional neural network, or CNN, with a training dataset of labeled images.",
+      "source_conversation_id": "instruct_en_41062",
+      "source_audio_path": "/work/artifacts/data/instructs2s/audio/instruct_en_41062.wav",
+      "audio_sha256": "4d9915e9f21b3154d0066ec37a83941ef6bb203f8af657f04cf5563545ee172d"
+    },
+    {
+      "sample_id": "instruct_en_96179",
+      "audio_path": "/work/artifacts/data/instructs2s/canonical-audio/instruct_en_96179.wav",
+      "archive_member": "en/wav/instruct_en_96179/instruct_en_96179-1-user.wav",
+      "source_audio_sha256": "a9b50c002e35412cec3bb584a0f35e4b75e9a9568fff0f1ec453578fa392f110",
+      "source_audio_bytes": 420558,
+      "duration_seconds": 8.76,
+      "sample_rate": 16000,
+      "channels": 1,
+      "question": "So, how do schools figure out which after-school activities are, you know, a good fit for students with special needs?",
+      "answer": "Schools typically assess a student's strengths, interests, and abilities to determine a good fit for after-school activities. They also consider input from parents, teachers, and therapists, and may offer adaptive or modified programs to ensure inclusivity.",
+      "source_conversation_id": "instruct_en_96179",
+      "source_audio_path": "/work/artifacts/data/instructs2s/audio/instruct_en_96179.wav",
+      "audio_sha256": "fd25095a9ae0b73ab80e5391f3c92fa39d1dfd08d63a17847de582920563c478"
+    },
+    {
+      "sample_id": "instruct_en_114183",
+      "audio_path": "/work/artifacts/data/instructs2s/canonical-audio/instruct_en_114183.wav",
+      "archive_member": "en/wav/instruct_en_114183/instruct_en_114183-1-user.wav",
+      "source_audio_sha256": "c808d3ebca5cd3c7cdc7a9503114e26ec225916e505c8f539feb29d90d0b0581",
+      "source_audio_bytes": 261198,
+      "duration_seconds": 5.44,
+      "sample_rate": 16000,
+      "channels": 1,
+      "question": "So, how can I boost my income to, you know, cover the essential expenses?",
+      "answer": "To boost your income, consider taking on a side job, freelancing, or selling items you no longer need. You can also ask for a raise at your current job or look for a higher-paying job. Additionally, try to reduce expenses by creating a budget and cutting back on non-essential spending.",
+      "source_conversation_id": "instruct_en_114183",
+      "source_audio_path": "/work/artifacts/data/instructs2s/audio/instruct_en_114183.wav",
+      "audio_sha256": "172232cebb28ef651f56cbca145105465428c4af627a59d258e7009ef923294d"
+    },
+    {
+      "sample_id": "instruct_en_95220",
+      "audio_path": "/work/artifacts/data/instructs2s/canonical-audio/instruct_en_95220.wav",
+      "archive_member": "en/wav/instruct_en_95220/instruct_en_95220-1-user.wav",
+      "source_audio_sha256": "cc72fcb1d63121541a3ca2c3a4a309d6d0fa51a7d9bfc2480861fbe2eda3f3f2",
+      "source_audio_bytes": 581838,
+      "duration_seconds": 12.12,
+      "sample_rate": 16000,
+      "channels": 1,
+      "question": "So, I'm wondering, how can I take those traditional woodworking techniques and, you know, kind of update them to create modern furniture designs with a really minimalist vibe?",
+      "answer": "To update traditional woodworking techniques for modern minimalist furniture, incorporate clean lines, simple shapes, and an emphasis on negative space. Use materials like reclaimed wood, metal, or glass to add industrial chic. Experiment with subtle stains and finishes to create a sleek, understated look.",
+      "source_conversation_id": "instruct_en_95220",
+      "source_audio_path": "/work/artifacts/data/instructs2s/audio/instruct_en_95220.wav",
+      "audio_sha256": "c48a6f71d2d250d1ff72de6b3f73b657bc2d668be8d261ffcb1f63ad3e88296b"
+    },
+    {
+      "sample_id": "instruct_en_104830",
+      "audio_path": "/work/artifacts/data/instructs2s/canonical-audio/instruct_en_104830.wav",
+      "archive_member": "en/wav/instruct_en_104830/instruct_en_104830-1-user.wav",
+      "source_audio_sha256": "5d5c4b0a518c530795f35bf26086c9d921c0484e9a5a24a55b569b01f54a18fa",
+      "source_audio_bytes": 353358,
+      "duration_seconds": 7.36,
+      "sample_rate": 16000,
+      "channels": 1,
+      "question": "So, how do people, you know, cultivate self-forgiveness and self-love at the same time?",
+      "answer": "To cultivate self-forgiveness and self-love, practice self-compassion by acknowledging your mistakes, letting go of guilt and shame, and treating yourself with kindness and understanding, just as you would a close friend. Focus on your strengths and accomplishments, and celebrate your uniqueness.",
+      "source_conversation_id": "instruct_en_104830",
+      "source_audio_path": "/work/artifacts/data/instructs2s/audio/instruct_en_104830.wav",
+      "audio_sha256": "255cd01d68f41f969dee898fce69e4dbef183d24ed0c25ca3514382c4ec15086"
+    },
+    {
+      "sample_id": "instruct_en_172636",
+      "audio_path": "/work/artifacts/data/instructs2s/canonical-audio/instruct_en_172636.wav",
+      "archive_member": "en/wav/instruct_en_172636/instruct_en_172636-1-user.wav",
+      "source_audio_sha256": "f51faaa39a4de2b96b827cb241e84d8b0d91458539ff8fd2bd25c98f5a61e38d",
+      "source_audio_bytes": 737358,
+      "duration_seconds": 15.36,
+      "sample_rate": 16000,
+      "channels": 1,
+      "question": "So, what are the environmental and social consequences of, you know, large-scale monoculture farming practices, and how can these industries, um, transition to more sustainable models, right?",
+      "answer": "Large-scale monoculture farming practices harm the environment through soil degradation, water pollution, and biodiversity loss. Socially, they can displace local communities and perpetuate unfair labor conditions. To transition to more sustainable models, industries can adopt practices like crop rotation, organic farming, and agroforestry, which promote ecosystem services and fair labor standards.",
+      "source_conversation_id": "instruct_en_172636",
+      "source_audio_path": "/work/artifacts/data/instructs2s/audio/instruct_en_172636.wav",
+      "audio_sha256": "7ac983a2f75e1ee199519d27525947b93f20154d33f277d70fcc16cbba287617"
+    },
+    {
+      "sample_id": "instruct_en_158596",
+      "audio_path": "/work/artifacts/data/instructs2s/canonical-audio/instruct_en_158596.wav",
+      "archive_member": "en/wav/instruct_en_158596/instruct_en_158596-1-user.wav",
+      "source_audio_sha256": "c3d480f44efe589205d3ec5bc341b7d2deb0956ca5da52c37c25768a679496e3",
+      "source_audio_bytes": 439758,
+      "duration_seconds": 9.16,
+      "sample_rate": 16000,
+      "channels": 1,
+      "question": "So, how do you think future generations are gonna interact with memes, you know, differently than the way we do today?",
+      "answer": "Future generations will likely interact with memes in a more immersive and interactive way, using technologies like augmented reality and virtual reality to create and share memes.",
+      "source_conversation_id": "instruct_en_158596",
+      "source_audio_path": "/work/artifacts/data/instructs2s/audio/instruct_en_158596.wav",
+      "audio_sha256": "95a5491f66961e056201bc207feb3c867c185547f6a5b3fd5b60f4f90608c5cf"
+    },
+    {
+      "sample_id": "instruct_en_16526",
+      "audio_path": "/work/artifacts/data/instructs2s/canonical-audio/instruct_en_16526.wav",
+      "archive_member": "en/wav/instruct_en_16526/instruct_en_16526-1-user.wav",
+      "source_audio_sha256": "65f7c4955a8e53d6f68cf5329656b2b19978d1a77d71ab827be3b1e3e37fb633",
+      "source_audio_bytes": 347598,
+      "duration_seconds": 7.24,
+      "sample_rate": 16000,
+      "channels": 1,
+      "question": "Hey, can you categorize this sentence for me, um, 'The sun is the brightest star in the sky'?",
+      "answer": "This sentence can be categorized as a scientific fact or a statement of astronomy.",
+      "source_conversation_id": "instruct_en_16526",
+      "source_audio_path": "/work/artifacts/data/instructs2s/audio/instruct_en_16526.wav",
+      "audio_sha256": "1a2d197b8026d23528709ea05baddba4075855a01fe22eb6d21910e94ebfe657"
+    },
+    {
+      "sample_id": "instruct_en_8715",
+      "audio_path": "/work/artifacts/data/instructs2s/canonical-audio/instruct_en_8715.wav",
+      "archive_member": "en/wav/instruct_en_8715/instruct_en_8715-1-user.wav",
+      "source_audio_sha256": "626d3567cc6823d488a0a362b0c8ab942baf8bdbac4fce2b424aeb19fc23e141",
+      "source_audio_bytes": 193998,
+      "duration_seconds": 4.04,
+      "sample_rate": 16000,
+      "channels": 1,
+      "question": "Hey, can you, like, tell me a type of compost material?",
+      "answer": "Food scraps make great compost material.",
+      "source_conversation_id": "instruct_en_8715",
+      "source_audio_path": "/work/artifacts/data/instructs2s/audio/instruct_en_8715.wav",
+      "audio_sha256": "25fde84e54635751302365686087d5897c1b5338e1778941a147f4bd7f251256"
+    },
+    {
+      "sample_id": "instruct_en_142420",
+      "audio_path": "/work/artifacts/data/instructs2s/canonical-audio/instruct_en_142420.wav",
+      "archive_member": "en/wav/instruct_en_142420/instruct_en_142420-1-user.wav",
+      "source_audio_sha256": "51dbf8a51718c535a8b32b5f7bf3b4e99403dab19790caa4afefac636c3cae2f",
+      "source_audio_bytes": 395598,
+      "duration_seconds": 8.24,
+      "sample_rate": 16000,
+      "channels": 1,
+      "question": "So, how can small business owners, you know, really boost their online presence using social media marketing?",
+      "answer": "Small business owners can boost their online presence using social media marketing by creating engaging content, posting consistently, interacting with customers, and running targeted ads to reach their audience.",
+      "source_conversation_id": "instruct_en_142420",
+      "source_audio_path": "/work/artifacts/data/instructs2s/audio/instruct_en_142420.wav",
+      "audio_sha256": "3fec7f2ec6492a50153a10bf13479c28015bea16ea09b3cc3525374347fd016a"
+    },
+    {
+      "sample_id": "instruct_en_60050",
+      "audio_path": "/work/artifacts/data/instructs2s/canonical-audio/instruct_en_60050.wav",
+      "archive_member": "en/wav/instruct_en_60050/instruct_en_60050-1-user.wav",
+      "source_audio_sha256": "e0fe82edc007794d2137a61c07553929a98c97af8a77a4bf2cccf771a866572d",
+      "source_audio_bytes": 472398,
+      "duration_seconds": 9.84,
+      "sample_rate": 16000,
+      "channels": 1,
+      "question": "So, um, how can you use makeup to, you know, really bring out specific facial features, like, your eyes or your lips?",
+      "answer": "To bring out specific facial features like your eyes or lips with makeup, focus on highlighting and defining those areas. Use light shades to brighten and dark shades to contour. For example, apply a light eyeshadow on the brow bone to make your eyes appear larger, or use a lip liner to define your lip shape.",
+      "source_conversation_id": "instruct_en_60050",
+      "source_audio_path": "/work/artifacts/data/instructs2s/audio/instruct_en_60050.wav",
+      "audio_sha256": "68afe07bfe0e2cee2fc9d54c0c0aa3d1c5de5ee672b12f4ee076ce5db83f5e78"
+    },
+    {
+      "sample_id": "instruct_en_176731",
+      "audio_path": "/work/artifacts/data/instructs2s/canonical-audio/instruct_en_176731.wav",
+      "archive_member": "en/wav/instruct_en_176731/instruct_en_176731-1-user.wav",
+      "source_audio_sha256": "dcb5658377d0cf035852c32bfe4dc7d2c517176da321b4e2edbb48ca6bd552c9",
+      "source_audio_bytes": 305358,
+      "duration_seconds": 6.36,
+      "sample_rate": 16000,
+      "channels": 1,
+      "question": "So, how does group dynamics, you know, affect the outcome of decision-making?",
+      "answer": "Group dynamics significantly impacts decision-making outcomes. For instance, dominant personalities can sway opinions, while diverse perspectives can lead to more informed choices. Additionally, group cohesion and trust can foster collaborative decision-making, whereas conflict and mistrust can hinder it.",
+      "source_conversation_id": "instruct_en_176731",
+      "source_audio_path": "/work/artifacts/data/instructs2s/audio/instruct_en_176731.wav",
+      "audio_sha256": "d79e4d29713bd7116bb2f772e4be292a3cb87d02da460d6619528f22fb64a872"
+    },
+    {
+      "sample_id": "instruct_en_5257",
+      "audio_path": "/work/artifacts/data/instructs2s/canonical-audio/instruct_en_5257.wav",
+      "archive_member": "en/wav/instruct_en_5257/instruct_en_5257-1-user.wav",
+      "source_audio_sha256": "493095e9aba2e9cd3ab95f7a4a3644976a07efd151a6c11cc4209cb845c1c62f",
+      "source_audio_bytes": 351438,
+      "duration_seconds": 7.32,
+      "sample_rate": 16000,
+      "channels": 1,
+      "question": "Can you, like, generate a movie quote that includes the words adventure, destiny, and courage?",
+      "answer": "All we have to decide is what to do with the time that is given to us, my precious, because all we have to decide is what to do with the time that is given to us, whether to take the adventure, to follow our destiny, or to play it safe, because courage will be required.",
+      "source_conversation_id": "instruct_en_5257",
+      "source_audio_path": "/work/artifacts/data/instructs2s/audio/instruct_en_5257.wav",
+      "audio_sha256": "863711940260174e9a968c8ea47acbc3ef6dcb6cd975d8b5642ad4db385cf5c1"
+    },
+    {
+      "sample_id": "instruct_en_72170",
+      "audio_path": "/work/artifacts/data/instructs2s/canonical-audio/instruct_en_72170.wav",
+      "archive_member": "en/wav/instruct_en_72170/instruct_en_72170-1-user.wav",
+      "source_audio_sha256": "fd11acb4c301b7ab838eafbc62e42cefcf62dc6b2b0c84dab5ee0d872969fa61",
+      "source_audio_bytes": 399438,
+      "duration_seconds": 8.32,
+      "sample_rate": 16000,
+      "channels": 1,
+      "question": "So, um, how can we, you know, show compassion to people who have, like, different cultural backgrounds or beliefs than ours?",
+      "answer": "To show compassion to people with different cultural backgrounds or beliefs, try to listen actively, ask open-ended questions, and avoid making assumptions. Focus on understanding their perspectives, and acknowledge their feelings and experiences.",
+      "source_conversation_id": "instruct_en_72170",
+      "source_audio_path": "/work/artifacts/data/instructs2s/audio/instruct_en_72170.wav",
+      "audio_sha256": "082e19cc808dae142a1bef95988298fca40e616866f90789ac3b12ebe34e3a53"
+    },
+    {
+      "sample_id": "instruct_en_151425",
+      "audio_path": "/work/artifacts/data/instructs2s/canonical-audio/instruct_en_151425.wav",
+      "archive_member": "en/wav/instruct_en_151425/instruct_en_151425-1-user.wav",
+      "source_audio_sha256": "70dfcd36bfbf541d606ead39e8c8ac384ce9fac41e8dcee702d03eb35550b7bd",
+      "source_audio_bytes": 437838,
+      "duration_seconds": 9.12,
+      "sample_rate": 16000,
+      "channels": 1,
+      "question": "So, I'm wondering, can meditation really help me stay focused and clear-headed if I make it a part of my daily routine?",
+      "answer": "Yes, regular meditation can improve focus and clarity by training your mind to stay present and aware, leading to better mental discipline and concentration.",
+      "source_conversation_id": "instruct_en_151425",
+      "source_audio_path": "/work/artifacts/data/instructs2s/audio/instruct_en_151425.wav",
+      "audio_sha256": "959330ca9f9f8d005d773829cb0268239703a43a1d9cacfd25d1e7581dea77ab"
+    },
+    {
+      "sample_id": "instruct_en_109471",
+      "audio_path": "/work/artifacts/data/instructs2s/canonical-audio/instruct_en_109471.wav",
+      "archive_member": "en/wav/instruct_en_109471/instruct_en_109471-1-user.wav",
+      "source_audio_sha256": "c2424058f073c05cf165e3ccf01c7ff153054cf94cdc4e4af5725198b9a91916",
+      "source_audio_bytes": 478158,
+      "duration_seconds": 9.96,
+      "sample_rate": 16000,
+      "channels": 1,
+      "question": "So, how do IoT devices, you see, help ensure consistent product standards and prevent defects during the manufacturing process, right?",
+      "answer": "IoT devices help ensure consistent product standards and prevent defects during manufacturing by monitoring production in real-time, detecting anomalies, and enabling prompt corrective actions.",
+      "source_conversation_id": "instruct_en_109471",
+      "source_audio_path": "/work/artifacts/data/instructs2s/audio/instruct_en_109471.wav",
+      "audio_sha256": "9481fc9ab0166b07c9be54322d7a4af0f2242558bb75476c0790caec51026ff7"
+    },
+    {
+      "sample_id": "instruct_en_175513",
+      "audio_path": "/work/artifacts/data/instructs2s/canonical-audio/instruct_en_175513.wav",
+      "archive_member": "en/wav/instruct_en_175513/instruct_en_175513-1-user.wav",
+      "source_audio_sha256": "156f06e2ea889e32b1ca14ab426251b7ca715667e50fb867e970557bba1cb243",
+      "source_audio_bytes": 533838,
+      "duration_seconds": 11.12,
+      "sample_rate": 16000,
+      "channels": 1,
+      "question": "So, how do you, um, get to a calm and present state of mind, you know, before going into a conversation that might be, like, really tough or something?",
+      "answer": "To get to a calm and present state of mind before a tough conversation, take a few deep breaths, focus on the sensation of your feet on the ground, and remind yourself of your goals and intentions. This can help you feel more centered and prepared.",
+      "source_conversation_id": "instruct_en_175513",
+      "source_audio_path": "/work/artifacts/data/instructs2s/audio/instruct_en_175513.wav",
+      "audio_sha256": "a2d523d175c3d50b22a21d343a0600f425a1a19624aa2d0803cb8216fdfe92c7"
+    },
+    {
+      "sample_id": "instruct_en_135222",
+      "audio_path": "/work/artifacts/data/instructs2s/canonical-audio/instruct_en_135222.wav",
+      "archive_member": "en/wav/instruct_en_135222/instruct_en_135222-1-user.wav",
+      "source_audio_sha256": "16c0b199953ae33a57e8299bbddbe025f1cd77f330ce1fd57a8b183120a3be36",
+      "source_audio_bytes": 433998,
+      "duration_seconds": 9.04,
+      "sample_rate": 16000,
+      "channels": 1,
+      "question": "Can you give me some examples of super successful social media marketing campaigns, you know, specifically for small businesses in the fashion industry?",
+      "answer": "One example is Warby Parker's Home Try-On campaign, where customers could try glasses at home and share their experience on social media. Another is Fashion Nova's influencer partnerships, which helped them reach millions of followers. Additionally, online retailer ModCloth's user-generated content campaigns encouraged customers to share photos of themselves wearing ModCloth clothing, creating social proof and boosting sales.",
+      "source_conversation_id": "instruct_en_135222",
+      "source_audio_path": "/work/artifacts/data/instructs2s/audio/instruct_en_135222.wav",
+      "audio_sha256": "083b7ccbba43cd0653de458e48a0d79c1ca252ae1ad5220f9db203744cdf86c5"
+    },
+    {
+      "sample_id": "instruct_en_5871",
+      "audio_path": "/work/artifacts/data/instructs2s/canonical-audio/instruct_en_5871.wav",
+      "archive_member": "en/wav/instruct_en_5871/instruct_en_5871-1-user.wav",
+      "source_audio_sha256": "909d60c9913c3582b29b332ef4c050f58226a28e10a066b415d21ad77680442f",
+      "source_audio_bytes": 380238,
+      "duration_seconds": 7.92,
+      "sample_rate": 16000,
+      "channels": 1,
+      "question": "Hey, can you compare the ratings of LeBron James, who's got an eight point eight, and Kobe Bryant, who's got a nine point five?",
+      "answer": "LeBron James has a rating of eight point eight, while Kobe Bryant has a rating of nine point five, making Kobe's rating higher.",
+      "source_conversation_id": "instruct_en_5871",
+      "source_audio_path": "/work/artifacts/data/instructs2s/audio/instruct_en_5871.wav",
+      "audio_sha256": "2b4a52293b2d32deabf7a41bd3aeb21f5f2542fb8668a4f0dd3f966104ffa58a"
+    },
+    {
+      "sample_id": "instruct_en_98229",
+      "audio_path": "/work/artifacts/data/instructs2s/canonical-audio/instruct_en_98229.wav",
+      "archive_member": "en/wav/instruct_en_98229/instruct_en_98229-1-user.wav",
+      "source_audio_sha256": "a4f6e4ecdbb200c6d965be44ec1ff9ddd16f2d68dca2b9501dd771e016101b38",
+      "source_audio_bytes": 426318,
+      "duration_seconds": 8.88,
+      "sample_rate": 16000,
+      "channels": 1,
+      "question": "So, what's the deal with community guidelines and codes of conduct? Like, how do they help create a safe and supportive environment for everyone?",
+      "answer": "Community guidelines and codes of conduct help create a safe and supportive environment by setting clear expectations for behavior, promoting respectful interactions, and outlining consequences for unacceptable actions, ensuring everyone feels welcome and valued.",
+      "source_conversation_id": "instruct_en_98229",
+      "source_audio_path": "/work/artifacts/data/instructs2s/audio/instruct_en_98229.wav",
+      "audio_sha256": "b9e209e17074e4705862597c05f6e0fc09945849f958c0eda7083bd2d5461b32"
+    },
+    {
+      "sample_id": "instruct_en_124299",
+      "audio_path": "/work/artifacts/data/instructs2s/canonical-audio/instruct_en_124299.wav",
+      "archive_member": "en/wav/instruct_en_124299/instruct_en_124299-1-user.wav",
+      "source_audio_sha256": "749763d18a8751c0e0e26b2fbaf17e7ac305217ccfeb61886bee9b79b7967e43",
+      "source_audio_bytes": 649038,
+      "duration_seconds": 13.52,
+      "sample_rate": 16000,
+      "channels": 1,
+      "question": "So, how have traditional religious practices, you see, adapted over time to, like, reflect shifting attitudes and cultural norms towards, you know, concepts like sin and redemption?",
+      "answer": "Traditional religious practices have adapted over time by reinterpreting sacred texts, updating rituals and incorporating new social values, while maintaining core beliefs. This adaptation helps religions stay relevant and appealing to changing societal attitudes towards concepts like sin and redemption.",
+      "source_conversation_id": "instruct_en_124299",
+      "source_audio_path": "/work/artifacts/data/instructs2s/audio/instruct_en_124299.wav",
+      "audio_sha256": "f0ba7164686bc2a313ab78bca8c0d7a077b2734be0790cf21f51bb5944366ba3"
+    },
+    {
+      "sample_id": "instruct_en_40340",
+      "audio_path": "/work/artifacts/data/instructs2s/canonical-audio/instruct_en_40340.wav",
+      "archive_member": "en/wav/instruct_en_40340/instruct_en_40340-1-user.wav",
+      "source_audio_sha256": "609fc8f46aa556b8acb1bee218e8d9bd9761988eac8f7badf4f24f49b27267be",
+      "source_audio_bytes": 437838,
+      "duration_seconds": 9.12,
+      "sample_rate": 16000,
+      "channels": 1,
+      "question": "Hey, can you give me, like, five predictions for the upcoming US presidential elections?",
+      "answer": "Predicting election outcomes is uncertain, but here are five possible scenarios: a Democratic win for President, a Republican win for President, a narrow margin of victory, a high voter turnout, and a contested election result.",
+      "source_conversation_id": "instruct_en_40340",
+      "source_audio_path": "/work/artifacts/data/instructs2s/audio/instruct_en_40340.wav",
+      "audio_sha256": "d16b65c78a40b1238427cb7f7644a7057c1d02b6c77acefbcfcf67e6c827ff7d"
+    },
+    {
+      "sample_id": "instruct_en_16821",
+      "audio_path": "/work/artifacts/data/instructs2s/canonical-audio/instruct_en_16821.wav",
+      "archive_member": "en/wav/instruct_en_16821/instruct_en_16821-1-user.wav",
+      "source_audio_sha256": "5ced3bd4266e28f486283e14a072e4e58d7c8ea3c441c44dbd0928e81681f758",
+      "source_audio_bytes": 384078,
+      "duration_seconds": 8.0,
+      "sample_rate": 16000,
+      "channels": 1,
+      "question": "Hey, can you, like, generate a CSS declaration to, you know, center an element on a page?",
+      "answer": "Here is a CSS declaration to center an element on a page: margin left and right auto, and display block.",
+      "source_conversation_id": "instruct_en_16821",
+      "source_audio_path": "/work/artifacts/data/instructs2s/audio/instruct_en_16821.wav",
+      "audio_sha256": "a302d252ca13449b95b07be47328d5481fc4b8a54cb950f0659bf454118516d6"
+    },
+    {
+      "sample_id": "instruct_en_105875",
+      "audio_path": "/work/artifacts/data/instructs2s/canonical-audio/instruct_en_105875.wav",
+      "archive_member": "en/wav/instruct_en_105875/instruct_en_105875-1-user.wav",
+      "source_audio_sha256": "74fd22b3b7d56c9d5128bdb982081283d2e237a060ec3f668d0c7935237776ae",
+      "source_audio_bytes": 478158,
+      "duration_seconds": 9.96,
+      "sample_rate": 16000,
+      "channels": 1,
+      "question": "So, I was wondering, what are some pretty unusual pasta dishes that actually come from, you know, the mountainous region of Abruzzo in Italy?",
+      "answer": "In Abruzzo, Italy, some unusual pasta dishes include Strangolapreti, a priest-choker pasta with meat and tomato sauce, and Pappardelle al Cinghiale, wide noodles with wild boar ragu. Another unique dish is Maccheroni alla Chitarra, square-cut spaghetti served with a rich meat sauce.",
+      "source_conversation_id": "instruct_en_105875",
+      "source_audio_path": "/work/artifacts/data/instructs2s/audio/instruct_en_105875.wav",
+      "audio_sha256": "2051efd8a56d7c2e650e27bd0c1b5776d146a02e340af1d3898b384d5f019a48"
+    },
+    {
+      "sample_id": "instruct_en_152936",
+      "audio_path": "/work/artifacts/data/instructs2s/canonical-audio/instruct_en_152936.wav",
+      "archive_member": "en/wav/instruct_en_152936/instruct_en_152936-1-user.wav",
+      "source_audio_sha256": "f55e88ba2a8d984e84b0a4bdbaaef67c742ff6f7f77335ff97f59db7c3d1fc20",
+      "source_audio_bytes": 368718,
+      "duration_seconds": 7.68,
+      "sample_rate": 16000,
+      "channels": 1,
+      "question": "Hey, can you give me some examples of really successful online marketing campaigns in the beauty industry, please?",
+      "answer": "Some successful online marketing campaigns in the beauty industry include Dove's Real Beauty campaign, which challenged traditional beauty standards, and Sephora's loyalty program, which rewards customers for purchases and interactions. Another example is Fenty Beauty's inclusive product line launch, which generated massive buzz on social media.",
+      "source_conversation_id": "instruct_en_152936",
+      "source_audio_path": "/work/artifacts/data/instructs2s/audio/instruct_en_152936.wav",
+      "audio_sha256": "9f68aab08f7f1d4871f33291b5aef0da33bfe5c2352d5ce0b208be1c6a72add6"
+    },
+    {
+      "sample_id": "instruct_en_196988",
+      "audio_path": "/work/artifacts/data/instructs2s/canonical-audio/instruct_en_196988.wav",
+      "archive_member": "en/wav/instruct_en_196988/instruct_en_196988-1-user.wav",
+      "source_audio_sha256": "62d41e6b401722419fe65facd5c05b16f5acfc6f9ec3220565950f95dcb80475",
+      "source_audio_bytes": 332238,
+      "duration_seconds": 6.92,
+      "sample_rate": 16000,
+      "channels": 1,
+      "question": "So, can you give me a list of all the musical festivals that take place in Sarajevo, you know, on a yearly basis?",
+      "answer": "Sarajevo hosts several musical festivals annually, including the Sarajevo Jazz Festival, Baščaršijske noći, Sarajevo Film Festival's music program, and the Sarajevo Chamber Music Festival. There's also the Jazz Fest Sarajevo and the Sarajevo Youth Festival. These events usually take place during the summer months.",
+      "source_conversation_id": "instruct_en_196988",
+      "source_audio_path": "/work/artifacts/data/instructs2s/audio/instruct_en_196988.wav",
+      "audio_sha256": "431f17bd03766b6f97261bb742acd391a84c7e0b4c194ac0f1b07b14cf9582b0"
+    },
+    {
+      "sample_id": "instruct_en_181952",
+      "audio_path": "/work/artifacts/data/instructs2s/canonical-audio/instruct_en_181952.wav",
+      "archive_member": "en/wav/instruct_en_181952/instruct_en_181952-1-user.wav",
+      "source_audio_sha256": "166e0f60a276b4de7dfa68cc7435e68deb2f46cc9d7712f9d1e0ca49781bb9b3",
+      "source_audio_bytes": 414798,
+      "duration_seconds": 8.64,
+      "sample_rate": 16000,
+      "channels": 1,
+      "question": "So, what kind of cultural representations can be found on the currency of the Netherlands Antilles, if there are any?",
+      "answer": "The Netherlands Antilles guilder features cultural representations of the island's history and symbols, including the national bird, the brown pelican, and the country's motto, 'Libertate Unanimus', which means 'Unity in Freedom'.",
+      "source_conversation_id": "instruct_en_181952",
+      "source_audio_path": "/work/artifacts/data/instructs2s/audio/instruct_en_181952.wav",
+      "audio_sha256": "344fdb13679bc6a90939ea73bb8f585c33d060951d1e96460100441827e3577f"
+    },
+    {
+      "sample_id": "instruct_en_49966",
+      "audio_path": "/work/artifacts/data/instructs2s/canonical-audio/instruct_en_49966.wav",
+      "archive_member": "en/wav/instruct_en_49966/instruct_en_49966-1-user.wav",
+      "source_audio_sha256": "104898818fa5547c71414492357692d9f26a63f407d28d18481c21167f062cef",
+      "source_audio_bytes": 428238,
+      "duration_seconds": 8.92,
+      "sample_rate": 16000,
+      "channels": 1,
+      "question": "Can you evaluate the expression two x minus three y when x is five and y is four?",
+      "answer": "Two x minus three y is equal to two times five minus three times four, which is ten minus twelve, which is minus two.",
+      "source_conversation_id": "instruct_en_49966",
+      "source_audio_path": "/work/artifacts/data/instructs2s/audio/instruct_en_49966.wav",
+      "audio_sha256": "933157fa6a3c5f472a48dd12da63c3dbcacb71b9f008b2f48f6297f62a67cfc4"
+    },
+    {
+      "sample_id": "instruct_en_57954",
+      "audio_path": "/work/artifacts/data/instructs2s/canonical-audio/instruct_en_57954.wav",
+      "archive_member": "en/wav/instruct_en_57954/instruct_en_57954-1-user.wav",
+      "source_audio_sha256": "35d4e1c6257974ec4706ca67376113d6acb74120e293283d540df723110f1a69",
+      "source_audio_bytes": 387918,
+      "duration_seconds": 8.08,
+      "sample_rate": 16000,
+      "channels": 1,
+      "question": "So, can you, like, explain to me the role of music in dance, and how, you know, these two art forms kind of complement each other?",
+      "answer": "Music and dance are intimately connected, with music often guiding the rhythm, tempo, and mood of a dance performance. In turn, dance can enhance the emotional impact of music, adding a visual element to the auditory experience. Together, they create a powerful and expressive art form.",
+      "source_conversation_id": "instruct_en_57954",
+      "source_audio_path": "/work/artifacts/data/instructs2s/audio/instruct_en_57954.wav",
+      "audio_sha256": "79563d580f29a6ffbe736d621da47b35b402efd8868e96711ee49654b0c09051"
+    },
+    {
+      "sample_id": "instruct_en_62516",
+      "audio_path": "/work/artifacts/data/instructs2s/canonical-audio/instruct_en_62516.wav",
+      "archive_member": "en/wav/instruct_en_62516/instruct_en_62516-1-user.wav",
+      "source_audio_sha256": "6bc64aced6bf2dcd01eccb94556d1d366e71db3010c53cbdb6085ebd18f95cca",
+      "source_audio_bytes": 675918,
+      "duration_seconds": 14.08,
+      "sample_rate": 16000,
+      "channels": 1,
+      "question": "So, what were the, you know, key artistic movements during the Renaissance, and, like, what really sets them apart from, you know, the art movements that came before or after?",
+      "answer": "During the Renaissance, key artistic movements included Humanism, which focused on human emotion and experience, and Mannerism, which emphasized unusual composition and distortion. These movements differed from those before, like Gothic and Byzantine art, which were more formal and rigid, and from those after, like Baroque and Rococo, which were more dramatic and ornate.",
+      "source_conversation_id": "instruct_en_62516",
+      "source_audio_path": "/work/artifacts/data/instructs2s/audio/instruct_en_62516.wav",
+      "audio_sha256": "dea6f51ca9621983a5081705a2605dfc07b04259e15f450bc5f2f93617d62a2f"
+    },
+    {
+      "sample_id": "instruct_en_54116",
+      "audio_path": "/work/artifacts/data/instructs2s/canonical-audio/instruct_en_54116.wav",
+      "archive_member": "en/wav/instruct_en_54116/instruct_en_54116-1-user.wav",
+      "source_audio_sha256": "20c4c2f791dff70d6ea83e92e1425ca8ce2cd73feea5047c4cad0ee8a845f7dc",
+      "source_audio_bytes": 385998,
+      "duration_seconds": 8.04,
+      "sample_rate": 16000,
+      "channels": 1,
+      "question": "So, um, what are the different kinds of annuities that are available, you know, in the market nowadays?",
+      "answer": "There are several types of annuities available in the market, including fixed annuities, variable annuities, indexed annuities, immediate annuities, and deferred annuities.",
+      "source_conversation_id": "instruct_en_54116",
+      "source_audio_path": "/work/artifacts/data/instructs2s/audio/instruct_en_54116.wav",
+      "audio_sha256": "90e62a55da8fed0bad70a2d7d942f72fcb7e662ebf63cea24fc56f566646d13c"
+    },
+    {
+      "sample_id": "instruct_en_44894",
+      "audio_path": "/work/artifacts/data/instructs2s/canonical-audio/instruct_en_44894.wav",
+      "archive_member": "en/wav/instruct_en_44894/instruct_en_44894-1-user.wav",
+      "source_audio_sha256": "9be670f520e251a89ab25636bef2da39e562b07904e1eb1bc66dd40b3ea5d509",
+      "source_audio_bytes": 476238,
+      "duration_seconds": 9.92,
+      "sample_rate": 16000,
+      "channels": 1,
+      "question": "Hey, can you turn this sentence into a metaphor for me, um, 'The night sky was a blanket of stars'?",
+      "answer": "That's a beautiful metaphor already, but if you'd like, we could also say 'The night sky was a canvas of diamonds' or 'The night sky was a tapestry of twinkling lights'.",
+      "source_conversation_id": "instruct_en_44894",
+      "source_audio_path": "/work/artifacts/data/instructs2s/audio/instruct_en_44894.wav",
+      "audio_sha256": "9477c3c95fccb72a8f0546ff296e9c193f95866a8135dd5120b491a7ec851d06"
+    },
+    {
+      "sample_id": "instruct_en_79898",
+      "audio_path": "/work/artifacts/data/instructs2s/canonical-audio/instruct_en_79898.wav",
+      "archive_member": "en/wav/instruct_en_79898/instruct_en_79898-1-user.wav",
+      "source_audio_sha256": "849d4c5d82951ef26c2f26bc18dc737dae5fc28528a6d1d46637b67335795538",
+      "source_audio_bytes": 564558,
+      "duration_seconds": 11.76,
+      "sample_rate": 16000,
+      "channels": 1,
+      "question": "So, how does, like, an album's success and longevity, you know, vary across different genres, based on, um, their album sales numbers and chart positions?",
+      "answer": "Album success and longevity vary greatly across genres. For example, hip-hop and pop albums tend to have shorter shelf lives, with most sales occurring in the first few months. In contrast, rock and metal albums often have longer tails, with sales remaining steady over time. Genre also impacts chart positions, with some genres like country and classical performing well on specific charts. Ultimately, success and longevity depend on a complex mix of factors, including fan loyalty, touring, and artistic evolution.",
+      "source_conversation_id": "instruct_en_79898",
+      "source_audio_path": "/work/artifacts/data/instructs2s/audio/instruct_en_79898.wav",
+      "audio_sha256": "17ea0d93e9fb06e5471c6ed656ca646075afc4fe6d963acaaccf58f39e0c9396"
+    },
+    {
+      "sample_id": "instruct_en_159991",
+      "audio_path": "/work/artifacts/data/instructs2s/canonical-audio/instruct_en_159991.wav",
+      "archive_member": "en/wav/instruct_en_159991/instruct_en_159991-1-user.wav",
+      "source_audio_sha256": "ef404d809c49ac33d9b0faeaad61231aed3ca01dcd5b0d8e536f6e21c6bb9a34",
+      "source_audio_bytes": 501198,
+      "duration_seconds": 10.44,
+      "sample_rate": 16000,
+      "channels": 1,
+      "question": "So how does having access to high-speed internet and reliable communication technology affect the chances of remote work becoming way more common in certain areas or industries?",
+      "answer": "Access to high-speed internet and reliable communication technology significantly increases the chances of remote work becoming more common in certain areas or industries, as it enables seamless collaboration and data exchange, making remote work more efficient and productive.",
+      "source_conversation_id": "instruct_en_159991",
+      "source_audio_path": "/work/artifacts/data/instructs2s/audio/instruct_en_159991.wav",
+      "audio_sha256": "71ca6f57627c152ce7823f581096aed0c8c65c962f98aa5f20c6df685a632913"
+    },
+    {
+      "sample_id": "instruct_en_129264",
+      "audio_path": "/work/artifacts/data/instructs2s/canonical-audio/instruct_en_129264.wav",
+      "archive_member": "en/wav/instruct_en_129264/instruct_en_129264-1-user.wav",
+      "source_audio_sha256": "074fcfa8370a35b2e496b49454413bdcf3f8ac580e502f4da7f29117e815e4d9",
+      "source_audio_bytes": 483918,
+      "duration_seconds": 10.08,
+      "sample_rate": 16000,
+      "channels": 1,
+      "question": "So, how do crowdfunding campaigns, you know, affect the traditional ways of seeking investment, like from venture capitalists and stuff?",
+      "answer": "Crowdfunding campaigns have disrupted traditional investment methods by providing an alternative funding source, allowing startups to raise capital from a large number of people, rather than relying solely on venture capitalists.",
+      "source_conversation_id": "instruct_en_129264",
+      "source_audio_path": "/work/artifacts/data/instructs2s/audio/instruct_en_129264.wav",
+      "audio_sha256": "9a7e7ddb5bc492981c76269367e073a0554fb8a8f400aef28b254d9d6ce2eb3f"
+    },
+    {
+      "sample_id": "instruct_en_195930",
+      "audio_path": "/work/artifacts/data/instructs2s/canonical-audio/instruct_en_195930.wav",
+      "archive_member": "en/wav/instruct_en_195930/instruct_en_195930-1-user.wav",
+      "source_audio_sha256": "39c468dd5423e1e363ec62083c831aa3fc2cc00d9e2299ba7d026e0edcd4e2f9",
+      "source_audio_bytes": 460878,
+      "duration_seconds": 9.6,
+      "sample_rate": 16000,
+      "channels": 1,
+      "question": "So, how did Babe Ruth's childhood and early years shape his, you know, kinda unorthodox and sometimes pretty controversial approach to competing in sports?",
+      "answer": "Babe Ruth's tough childhood in a Catholic orphanage and reform school instilled in him a fierce determination to succeed. His early years playing baseball on the streets of Baltimore taught him to be aggressive and unconventional, traits that carried over into his professional career.",
+      "source_conversation_id": "instruct_en_195930",
+      "source_audio_path": "/work/artifacts/data/instructs2s/audio/instruct_en_195930.wav",
+      "audio_sha256": "2510cc9d62fb23e0631a7b91f321d8005369581ebc333ddf11a04e787e35b86f"
+    },
+    {
+      "sample_id": "instruct_en_42904",
+      "audio_path": "/work/artifacts/data/instructs2s/canonical-audio/instruct_en_42904.wav",
+      "archive_member": "en/wav/instruct_en_42904/instruct_en_42904-1-user.wav",
+      "source_audio_sha256": "a122ca1b18cbaf43fdd1ff132ea13ee6da063f82d352586596aaf7cd80475a4b",
+      "source_audio_bytes": 324558,
+      "duration_seconds": 6.76,
+      "sample_rate": 16000,
+      "channels": 1,
+      "question": "Hey, can you rewrite the sentence, the store will close tomorrow at five pm, in passive voice?",
+      "answer": "Tomorrow at five pm, the store will be closed.",
+      "source_conversation_id": "instruct_en_42904",
+      "source_audio_path": "/work/artifacts/data/instructs2s/audio/instruct_en_42904.wav",
+      "audio_sha256": "79732b19fbec7cd8ae84333e87b08627e45ea2d20002548ca75894ad3e00397f"
+    },
+    {
+      "sample_id": "instruct_en_94885",
+      "audio_path": "/work/artifacts/data/instructs2s/canonical-audio/instruct_en_94885.wav",
+      "archive_member": "en/wav/instruct_en_94885/instruct_en_94885-1-user.wav",
+      "source_audio_sha256": "955ec55d8915538fceb0bf6a029f43c7922ef111f7217b5d0d6f402267599c72",
+      "source_audio_bytes": 543438,
+      "duration_seconds": 11.32,
+      "sample_rate": 16000,
+      "channels": 1,
+      "question": "So, what are the main cultural factors that can, you know, really affect international business negotiations, and how can we navigate them successfully?",
+      "answer": "Key cultural factors affecting international business negotiations include communication styles, time orientation, and decision-making processes. To navigate them successfully, it's essential to research the local culture, be flexible, and build relationships with your counterparts.",
+      "source_conversation_id": "instruct_en_94885",
+      "source_audio_path": "/work/artifacts/data/instructs2s/audio/instruct_en_94885.wav",
+      "audio_sha256": "323aa503fc1ea808ecc575b3a5ae46e54e7a33e30b10d6f12739fc3c44c2ea0b"
+    },
+    {
+      "sample_id": "instruct_en_48298",
+      "audio_path": "/work/artifacts/data/instructs2s/canonical-audio/instruct_en_48298.wav",
+      "archive_member": "en/wav/instruct_en_48298/instruct_en_48298-1-user.wav",
+      "source_audio_sha256": "8958536660f20bdf3b16abbf83ede6d8d05f8d159a92811e853b5e55645222af",
+      "source_audio_bytes": 341838,
+      "duration_seconds": 7.12,
+      "sample_rate": 16000,
+      "channels": 1,
+      "question": "Could you rephrase that sentence to make it sound really polite, like, you know, 'You should do what I told you to do'?",
+      "answer": "Would you be so kind as to follow my previous instruction?",
+      "source_conversation_id": "instruct_en_48298",
+      "source_audio_path": "/work/artifacts/data/instructs2s/audio/instruct_en_48298.wav",
+      "audio_sha256": "f01be5d8335a94c0e19fd12a0cc949429dd6abd4fe821e956fb60edb9f45c14c"
+    },
+    {
+      "sample_id": "instruct_en_54643",
+      "audio_path": "/work/artifacts/data/instructs2s/canonical-audio/instruct_en_54643.wav",
+      "archive_member": "en/wav/instruct_en_54643/instruct_en_54643-1-user.wav",
+      "source_audio_sha256": "6815bae85ad789e4db4154410ae01eb96979de0c8ece2be572ca18cbe5d15c39",
+      "source_audio_bytes": 322638,
+      "duration_seconds": 6.72,
+      "sample_rate": 16000,
+      "channels": 1,
+      "question": "So, um, what are the, you know, main benefits of, like, practicing Pilates?",
+      "answer": "The main benefits of practicing Pilates include improved flexibility, balance, and posture, as well as increased core strength and reduced stress.",
+      "source_conversation_id": "instruct_en_54643",
+      "source_audio_path": "/work/artifacts/data/instructs2s/audio/instruct_en_54643.wav",
+      "audio_sha256": "35f978589070af1401e07b21fa58e5083d0c91eed41c0405455a05988213ac08"
+    },
+    {
+      "sample_id": "instruct_en_54709",
+      "audio_path": "/work/artifacts/data/instructs2s/canonical-audio/instruct_en_54709.wav",
+      "archive_member": "en/wav/instruct_en_54709/instruct_en_54709-1-user.wav",
+      "source_audio_sha256": "a76fdd052ae7f5f24e83582f4b2377754bee717a58190ef3880d913377cef71c",
+      "source_audio_bytes": 291918,
+      "duration_seconds": 6.08,
+      "sample_rate": 16000,
+      "channels": 1,
+      "question": "So, um, when you're shopping for dresses, you know, how do you, like, pick the right neckline for your body type?",
+      "answer": "For pear-shaped bodies, V-necks balance the hips. For rectangular bodies, scoop necks create curves. For hourglass figures, sweetheart necks accentuate the bust. And for inverted triangles, asymmetrical necks draw the eye upwards.",
+      "source_conversation_id": "instruct_en_54709",
+      "source_audio_path": "/work/artifacts/data/instructs2s/audio/instruct_en_54709.wav",
+      "audio_sha256": "f3d434e082b9a4706537c547618fa1cb60e05ca4a293da6ec8a8cdfb48a587fd"
+    },
+    {
+      "sample_id": "instruct_en_196436",
+      "audio_path": "/work/artifacts/data/instructs2s/canonical-audio/instruct_en_196436.wav",
+      "archive_member": "en/wav/instruct_en_196436/instruct_en_196436-1-user.wav",
+      "source_audio_sha256": "0d1cfe7918c4b2ae837b73217acb7a4a44a3425370dda474b4147a2f0d967108",
+      "source_audio_bytes": 412878,
+      "duration_seconds": 8.6,
+      "sample_rate": 16000,
+      "channels": 1,
+      "question": "So what kind of initiatives has the Australian Army, you know, taken to boost its capacity for cyber defense and intelligence gathering?",
+      "answer": "The Australian Army has established the Australian Signals Directorate to lead its cyber defense and intelligence gathering efforts. Additionally, it has created a dedicated cyber brigade and invested in advanced training programs for its personnel.",
+      "source_conversation_id": "instruct_en_196436",
+      "source_audio_path": "/work/artifacts/data/instructs2s/audio/instruct_en_196436.wav",
+      "audio_sha256": "cfaf0574b73bf71c9423a99d63a11f2cdb11129326391223eb7bd3193c70d94d"
+    },
+    {
+      "sample_id": "instruct_en_142803",
+      "audio_path": "/work/artifacts/data/instructs2s/canonical-audio/instruct_en_142803.wav",
+      "archive_member": "en/wav/instruct_en_142803/instruct_en_142803-1-user.wav",
+      "source_audio_sha256": "453051a06e7f67085e11f79b664bfb4e733f65416a7383dd22c59225713d28b6",
+      "source_audio_bytes": 470478,
+      "duration_seconds": 9.8,
+      "sample_rate": 16000,
+      "channels": 1,
+      "question": "So, what's your take on how talent shows are impacting the kind of music that's being put out there in the industry these days?",
+      "answer": "Talent shows often prioritize catchy, commercial sounds over artistic innovation, contributing to a homogenization of music styles and limiting opportunities for unique voices to emerge.",
+      "source_conversation_id": "instruct_en_142803",
+      "source_audio_path": "/work/artifacts/data/instructs2s/audio/instruct_en_142803.wav",
+      "audio_sha256": "470df8a5d521fa206369cdceabe2f71518665bc222adf11ccdfa3cb7caaeef3d"
+    },
+    {
+      "sample_id": "instruct_en_79758",
+      "audio_path": "/work/artifacts/data/instructs2s/canonical-audio/instruct_en_79758.wav",
+      "archive_member": "en/wav/instruct_en_79758/instruct_en_79758-1-user.wav",
+      "source_audio_sha256": "7f0878e247d71d7807839a271c491761aa710aeff11cf2f05f92274c33c31483",
+      "source_audio_bytes": 441678,
+      "duration_seconds": 9.2,
+      "sample_rate": 16000,
+      "channels": 1,
+      "question": "So, what are some of the, you know, most promising breakthroughs in cancer research that are happening right now, like, currently?",
+      "answer": "Currently, some promising breakthroughs in cancer research include immunotherapy, which uses the body's immune system to fight cancer, and targeted gene therapies that specifically attack cancer cells. Additionally, researchers are making progress with CAR-T cell therapy and liquid biopsies, which can detect cancer at an early stage.",
+      "source_conversation_id": "instruct_en_79758",
+      "source_audio_path": "/work/artifacts/data/instructs2s/audio/instruct_en_79758.wav",
+      "audio_sha256": "e9cee32b1eca09b177f7dc4b3d77cc3a770e64a0604910997faaca7605286fea"
+    },
+    {
+      "sample_id": "instruct_en_150822",
+      "audio_path": "/work/artifacts/data/instructs2s/canonical-audio/instruct_en_150822.wav",
+      "archive_member": "en/wav/instruct_en_150822/instruct_en_150822-1-user.wav",
+      "source_audio_sha256": "73c2b891ec6cc155aa88001f5b979420b20bcb1b0359dcfab415680670e62159",
+      "source_audio_bytes": 385998,
+      "duration_seconds": 8.04,
+      "sample_rate": 16000,
+      "channels": 1,
+      "question": "Hey, can you give me a few super simple seafood recipes that I can whip up in, say, twenty-five to thirty minutes?",
+      "answer": "Here are two super simple seafood recipes that can be ready in twenty-five to thirty minutes. One is Garlic Shrimp: sauté shrimp, garlic, and lemon juice in butter for five minutes, serve with rice. The other is Tuna Salad: mix canned tuna, diced onion, and mayonnaise, serve on top of a bed of greens.",
+      "source_conversation_id": "instruct_en_150822",
+      "source_audio_path": "/work/artifacts/data/instructs2s/audio/instruct_en_150822.wav",
+      "audio_sha256": "e34211f7cba85f5bbfa39ac5d964d88c6005404884ea59dfec6bb36f7bb1ea35"
+    },
+    {
+      "sample_id": "instruct_en_117797",
+      "audio_path": "/work/artifacts/data/instructs2s/canonical-audio/instruct_en_117797.wav",
+      "archive_member": "en/wav/instruct_en_117797/instruct_en_117797-1-user.wav",
+      "source_audio_sha256": "d35424718caaa522d8494535c235184ea573ca084ee4684569e5e608d9d13128",
+      "source_audio_bytes": 487758,
+      "duration_seconds": 10.16,
+      "sample_rate": 16000,
+      "channels": 1,
+      "question": "So, can you tell me about your perfect breakfast? What's gotta be in it, and why are those things, like, super important to you?",
+      "answer": "As a digital assistant, I don't have personal preferences or taste buds, but I can suggest a popular breakfast combo! A perfect breakfast often includes scrambled eggs, crispy bacon, and whole-grain toast. These items provide a balance of protein, healthy fats, and complex carbs to kick-start your day.",
+      "source_conversation_id": "instruct_en_117797",
+      "source_audio_path": "/work/artifacts/data/instructs2s/audio/instruct_en_117797.wav",
+      "audio_sha256": "cdae9d4812e7ef35169c709d947f6b712d91c90b4f0411baa9ecba3ff89c9b77"
+    },
+    {
+      "sample_id": "instruct_en_22730",
+      "audio_path": "/work/artifacts/data/instructs2s/canonical-audio/instruct_en_22730.wav",
+      "archive_member": "en/wav/instruct_en_22730/instruct_en_22730-1-user.wav",
+      "source_audio_sha256": "1463443ab160b8f7c7a155667b3af46c6657d59fe441c182238adaa6262a58c9",
+      "source_audio_bytes": 374478,
+      "duration_seconds": 7.8,
+      "sample_rate": 16000,
+      "channels": 1,
+      "question": "Can you, like, simplify this sentence for me? In the present time of today, digital production is becoming more popular.",
+      "answer": "Today, digital production is getting more popular.",
+      "source_conversation_id": "instruct_en_22730",
+      "source_audio_path": "/work/artifacts/data/instructs2s/audio/instruct_en_22730.wav",
+      "audio_sha256": "b90f4c79b2e0a8a7029fd318198259f13d9aabd9456024a8d32bd91a2c48a0c7"
+    },
+    {
+      "sample_id": "instruct_en_41175",
+      "audio_path": "/work/artifacts/data/instructs2s/canonical-audio/instruct_en_41175.wav",
+      "archive_member": "en/wav/instruct_en_41175/instruct_en_41175-1-user.wav",
+      "source_audio_sha256": "df7522577f464f8f869503db2781bea497510cdc2fbe3ff814e9f9820c3be3bc",
+      "source_audio_bytes": 362958,
+      "duration_seconds": 7.56,
+      "sample_rate": 16000,
+      "channels": 1,
+      "question": "Hey, can you, like, compare how digestion works in humans versus cats?",
+      "answer": "In humans, digestion starts in the mouth with enzymes breaking down carbs, then moves to the stomach where acids and enzymes break down proteins and fats. In cats, digestion starts in the mouth with enzymes breaking down proteins, then moves to the stomach where strong acids break down meat-based foods. Cats have shorter digestive tracts and faster digestion than humans.",
+      "source_conversation_id": "instruct_en_41175",
+      "source_audio_path": "/work/artifacts/data/instructs2s/audio/instruct_en_41175.wav",
+      "audio_sha256": "b8dea3fb54b9840626518bdcc73c3035eb994145d5dbd1afe8fdfd847b3e0c72"
+    },
+    {
+      "sample_id": "instruct_en_133653",
+      "audio_path": "/work/artifacts/data/instructs2s/canonical-audio/instruct_en_133653.wav",
+      "archive_member": "en/wav/instruct_en_133653/instruct_en_133653-1-user.wav",
+      "source_audio_sha256": "9ea448391204a45a23fc20b7bd1081b4f54d1dac9e4e22b5bd1f5791fc223f21",
+      "source_audio_bytes": 370638,
+      "duration_seconds": 7.72,
+      "sample_rate": 16000,
+      "channels": 1,
+      "question": "So, how can forming strategic partnerships with other companies, you see, actually help a business achieve its goals and objectives?",
+      "answer": "Forming strategic partnerships with other companies can help a business achieve its goals and objectives by sharing resources, expertise, and risk, as well as increasing market reach and access to new customers and technologies.",
+      "source_conversation_id": "instruct_en_133653",
+      "source_audio_path": "/work/artifacts/data/instructs2s/audio/instruct_en_133653.wav",
+      "audio_sha256": "05bf56028d03107cd3f1d99080cb05bb0dae50387ac93f05b1b8df7f1fca4173"
+    },
+    {
+      "sample_id": "instruct_en_121397",
+      "audio_path": "/work/artifacts/data/instructs2s/canonical-audio/instruct_en_121397.wav",
+      "archive_member": "en/wav/instruct_en_121397/instruct_en_121397-1-user.wav",
+      "source_audio_sha256": "8a03349a32e304b019405220db1f533af8ef7f890933618b6bd4d3e78ed1cdc1",
+      "source_audio_bytes": 339918,
+      "duration_seconds": 7.08,
+      "sample_rate": 16000,
+      "channels": 1,
+      "question": "So, for people with hair that's been color-treated or chemically-treated, are there certain scalp treatments they should avoid?",
+      "answer": "Yes, people with color-treated or chemically-treated hair should avoid scalp treatments that contain harsh ingredients, such as sulfates, parabens, and ammonia, as they can strip the hair of its color and cause further damage.",
+      "source_conversation_id": "instruct_en_121397",
+      "source_audio_path": "/work/artifacts/data/instructs2s/audio/instruct_en_121397.wav",
+      "audio_sha256": "b715c63d9b39396feb62863959f187bb605bfc37e973ae907eb38d4ba20326d8"
+    },
+    {
+      "sample_id": "instruct_en_8569",
+      "audio_path": "/work/artifacts/data/instructs2s/canonical-audio/instruct_en_8569.wav",
+      "archive_member": "en/wav/instruct_en_8569/instruct_en_8569-1-user.wav",
+      "source_audio_sha256": "191ad0a262b8b1e453ce43ac20f138ec325d35e219fde4dfd13a6a39e5e0e3b2",
+      "source_audio_bytes": 159438,
+      "duration_seconds": 3.32,
+      "sample_rate": 16000,
+      "channels": 1,
+      "question": "Hey, can you recommend a quick and easy snack for me?",
+      "answer": "How about an apple or a handful of nuts? They're both quick, easy, and healthy options.",
+      "source_conversation_id": "instruct_en_8569",
+      "source_audio_path": "/work/artifacts/data/instructs2s/audio/instruct_en_8569.wav",
+      "audio_sha256": "84cd5f139638d6b11dc8ace8ffad901923bb4650a908a16c419678f2777b5740"
+    },
+    {
+      "sample_id": "instruct_en_53068",
+      "audio_path": "/work/artifacts/data/instructs2s/canonical-audio/instruct_en_53068.wav",
+      "archive_member": "en/wav/instruct_en_53068/instruct_en_53068-1-user.wav",
+      "source_audio_sha256": "152a5b905ce7eb7f7eed9df61bbb079ea6d4a7617dd990e7eb9e1e0fcab26ffe",
+      "source_audio_bytes": 297678,
+      "duration_seconds": 6.2,
+      "sample_rate": 16000,
+      "channels": 1,
+      "question": "So, can you explain to me, like, how our digestive system actually works?",
+      "answer": "Here's how our digestive system works: Food goes in the mouth, gets chewed and mixed with saliva, then travels down the esophagus to the stomach where it's broken down by acid and enzymes. From there, it moves to the small intestine where nutrients are absorbed into the bloodstream, and finally, waste products enter the large intestine and exit the body.",
+      "source_conversation_id": "instruct_en_53068",
+      "source_audio_path": "/work/artifacts/data/instructs2s/audio/instruct_en_53068.wav",
+      "audio_sha256": "595fa192cdd7de2dd56565265d02c4a550f4ecc3879622d72d63440c78b0e01d"
+    },
+    {
+      "sample_id": "instruct_en_31933",
+      "audio_path": "/work/artifacts/data/instructs2s/canonical-audio/instruct_en_31933.wav",
+      "archive_member": "en/wav/instruct_en_31933/instruct_en_31933-1-user.wav",
+      "source_audio_sha256": "d4180e0835dc3a4c4a2e095baa71600316af9d42f4d49b3f2eceb41284b76f49",
+      "source_audio_bytes": 370638,
+      "duration_seconds": 7.72,
+      "sample_rate": 16000,
+      "channels": 1,
+      "question": "So, can you, like, come up with six strategies to help promote, you know, ending world hunger?",
+      "answer": "Here are six strategies to help promote ending world hunger: support sustainable agriculture, reduce food waste, invest in rural development, promote fair trade practices, increase access to education and healthcare, and provide emergency food aid to those in crisis.",
+      "source_conversation_id": "instruct_en_31933",
+      "source_audio_path": "/work/artifacts/data/instructs2s/audio/instruct_en_31933.wav",
+      "audio_sha256": "d3e2a0d3885c42e355be5c73970c1e55c6d6f5c1b1ecf6a9cd5ebb9b7af241ca"
+    },
+    {
+      "sample_id": "instruct_en_26093",
+      "audio_path": "/work/artifacts/data/instructs2s/canonical-audio/instruct_en_26093.wav",
+      "archive_member": "en/wav/instruct_en_26093/instruct_en_26093-1-user.wav",
+      "source_audio_sha256": "00f282f83a8ba573785a7f21c21f5db97fe380d245c7635128b0f17a3cafa945",
+      "source_audio_bytes": 351438,
+      "duration_seconds": 7.32,
+      "sample_rate": 16000,
+      "channels": 1,
+      "question": "Um, can you tell me about a famous scientist and, like, what they're known for?",
+      "answer": "Marie Curie is a famous scientist known for discovering the elements polonium and radium, and pioneering radioactivity research.",
+      "source_conversation_id": "instruct_en_26093",
+      "source_audio_path": "/work/artifacts/data/instructs2s/audio/instruct_en_26093.wav",
+      "audio_sha256": "e1269faa44c5d1c240064106e07f019c1da66f05af8741f0e1fa6b4ed2878556"
+    },
+    {
+      "sample_id": "instruct_en_148002",
+      "audio_path": "/work/artifacts/data/instructs2s/canonical-audio/instruct_en_148002.wav",
+      "archive_member": "en/wav/instruct_en_148002/instruct_en_148002-1-user.wav",
+      "source_audio_sha256": "a4370fee9921160662002eced2e374dab35946c8ba9685393da1b042e7d6a6e1",
+      "source_audio_bytes": 414798,
+      "duration_seconds": 8.64,
+      "sample_rate": 16000,
+      "channels": 1,
+      "question": "So, what are some of the ethical concerns with self-driving cars, and how are these issues being tackled?",
+      "answer": "Some ethical concerns with self-driving cars include who's responsible in case of an accident, how to prioritize human life in critical situations, and protecting user data. To tackle these, companies are developing strict safety protocols, establishing clear liability frameworks, and implementing robust cybersecurity measures.",
+      "source_conversation_id": "instruct_en_148002",
+      "source_audio_path": "/work/artifacts/data/instructs2s/audio/instruct_en_148002.wav",
+      "audio_sha256": "d4e9f68a67519832664db7d5680698eec3b3b4d9250e909c98b884320a324d8b"
+    },
+    {
+      "sample_id": "instruct_en_142382",
+      "audio_path": "/work/artifacts/data/instructs2s/canonical-audio/instruct_en_142382.wav",
+      "archive_member": "en/wav/instruct_en_142382/instruct_en_142382-1-user.wav",
+      "source_audio_sha256": "9de7d083f9cd543ffc0ae476362f7ac7f8f97b5c2b8205f8ce771889994408a7",
+      "source_audio_bytes": 462798,
+      "duration_seconds": 9.64,
+      "sample_rate": 16000,
+      "channels": 1,
+      "question": "So, what are some of the best practices for, you know, making data visualizations accessible to folks with visual impairments?",
+      "answer": "To make data visualizations accessible to folks with visual impairments, use high contrast colors, avoid three-D graphics, and provide alternative text descriptions for all visual elements. Additionally, consider using sonification, which converts data into sound, to reach a broader audience.",
+      "source_conversation_id": "instruct_en_142382",
+      "source_audio_path": "/work/artifacts/data/instructs2s/audio/instruct_en_142382.wav",
+      "audio_sha256": "9fc2dfdda5288d59c6e1621fe7d6fafa286d5dcf4ca2f1e7eb095692efddaa0f"
+    },
+    {
+      "sample_id": "instruct_en_64426",
+      "audio_path": "/work/artifacts/data/instructs2s/canonical-audio/instruct_en_64426.wav",
+      "archive_member": "en/wav/instruct_en_64426/instruct_en_64426-1-user.wav",
+      "source_audio_sha256": "094bd7605521c863da8a1704f63d4d63682b3f57fdb1abbfeac6335b08686b5a",
+      "source_audio_bytes": 558798,
+      "duration_seconds": 11.64,
+      "sample_rate": 16000,
+      "channels": 1,
+      "question": "You know, can, like, having a sense of community and belonging, you know, outweigh having a lot of individual wealth and success when it comes to, like, overall happiness?",
+      "answer": "Yes, research suggests that a sense of community and belonging can contribute more to overall happiness than individual wealth and success.",
+      "source_conversation_id": "instruct_en_64426",
+      "source_audio_path": "/work/artifacts/data/instructs2s/audio/instruct_en_64426.wav",
+      "audio_sha256": "cdefe33b0f5d90bdb02d0d2c5e196440446b277f3bcf47bdef7336f6d39b7b6e"
+    },
+    {
+      "sample_id": "instruct_en_117320",
+      "audio_path": "/work/artifacts/data/instructs2s/canonical-audio/instruct_en_117320.wav",
+      "archive_member": "en/wav/instruct_en_117320/instruct_en_117320-1-user.wav",
+      "source_audio_sha256": "217128cbb1c3fba44c34bba036fcf97f9a1a87fc61ef44e84f8f6d7d792c1974",
+      "source_audio_bytes": 405198,
+      "duration_seconds": 8.44,
+      "sample_rate": 16000,
+      "channels": 1,
+      "question": "So, I'm wondering, how can, you know, a shift in the way we communicate with each other, actually improve our relationships?",
+      "answer": "A shift in the way we communicate can improve our relationships by increasing empathy, trust, and understanding. It helps us to actively listen, clarify intentions, and avoid misunderstandings, leading to stronger and more meaningful connections with others.",
+      "source_conversation_id": "instruct_en_117320",
+      "source_audio_path": "/work/artifacts/data/instructs2s/audio/instruct_en_117320.wav",
+      "audio_sha256": "b9aadebe9cc42cb63affe76c303fc6041fe7401a2339b269c4a90f8b18de06f5"
+    },
+    {
+      "sample_id": "instruct_en_127906",
+      "audio_path": "/work/artifacts/data/instructs2s/canonical-audio/instruct_en_127906.wav",
+      "archive_member": "en/wav/instruct_en_127906/instruct_en_127906-1-user.wav",
+      "source_audio_sha256": "75466c8224327bbbf5402e6a6f0894ecd8d76787428782d5ea323db881e86236",
+      "source_audio_bytes": 385998,
+      "duration_seconds": 8.04,
+      "sample_rate": 16000,
+      "channels": 1,
+      "question": "So, what are the pros and cons of using nuclear power as, you know, a way to generate energy?",
+      "answer": "The pros of nuclear power include low operating costs, high energy density, and zero greenhouse gas emissions. The cons include high initial investment costs, risk of nuclear accidents, and radioactive waste disposal concerns.",
+      "source_conversation_id": "instruct_en_127906",
+      "source_audio_path": "/work/artifacts/data/instructs2s/audio/instruct_en_127906.wav",
+      "audio_sha256": "93d027acd72a09c48168b3e3789c54a08795d9a190c0b9dc5b7f54dd30413c61"
+    },
+    {
+      "sample_id": "instruct_en_85951",
+      "audio_path": "/work/artifacts/data/instructs2s/canonical-audio/instruct_en_85951.wav",
+      "archive_member": "en/wav/instruct_en_85951/instruct_en_85951-1-user.wav",
+      "source_audio_sha256": "3a46fb8fd132150de38b9c794c10937b90a30af39da54dff34eeedeb6a61fe82",
+      "source_audio_bytes": 650958,
+      "duration_seconds": 13.56,
+      "sample_rate": 16000,
+      "channels": 1,
+      "question": "So, like, can you give me some examples of specific smart city technologies that have actually led to, you know, cost reductions for municipal governments and, at the same time, increased investment in the local community?",
+      "answer": "Yes, smart traffic management systems have reduced traffic congestion and lowered maintenance costs for cities like Singapore and Barcelona. Additionally, smart energy grids have saved cities like Chicago and Copenhagen millions of dollars in energy costs while attracting new businesses and investments. Another example is smart waste management, which has reduced waste collection costs for cities like San Francisco and reduced greenhouse gas emissions, making the community a cleaner and healthier place.",
+      "source_conversation_id": "instruct_en_85951",
+      "source_audio_path": "/work/artifacts/data/instructs2s/audio/instruct_en_85951.wav",
+      "audio_sha256": "7edfd05c518f7d2f1f81bd9e7052073fa9efb67aee0b9e9ac757339fb430d850"
+    },
+    {
+      "sample_id": "instruct_en_112597",
+      "audio_path": "/work/artifacts/data/instructs2s/canonical-audio/instruct_en_112597.wav",
+      "archive_member": "en/wav/instruct_en_112597/instruct_en_112597-1-user.wav",
+      "source_audio_sha256": "7caf2a96d86e298a966274bb7da7d11d78fb1390d8ae90eac13d9438c086ce24",
+      "source_audio_bytes": 301518,
+      "duration_seconds": 6.28,
+      "sample_rate": 16000,
+      "channels": 1,
+      "question": "So, can you think of a time when a hat, like, totally changed the whole vibe of your outfit?",
+      "answer": "As a digital assistant, I don't have personal experiences, but I can suggest that a hat can definitely elevate an outfit and give it a fresh new look. It's all about finding the right style and fit to match your personality and attire.",
+      "source_conversation_id": "instruct_en_112597",
+      "source_audio_path": "/work/artifacts/data/instructs2s/audio/instruct_en_112597.wav",
+      "audio_sha256": "67ea1286515870355e3e4f181d683b51f79984c621248554f348198ece51ead2"
+    },
+    {
+      "sample_id": "instruct_en_129383",
+      "audio_path": "/work/artifacts/data/instructs2s/canonical-audio/instruct_en_129383.wav",
+      "archive_member": "en/wav/instruct_en_129383/instruct_en_129383-1-user.wav",
+      "source_audio_sha256": "da3198c979dd2a4ac8e79588d28bfe98440f814c5c866135d8c0bd308b314f03",
+      "source_audio_bytes": 524238,
+      "duration_seconds": 10.92,
+      "sample_rate": 16000,
+      "channels": 1,
+      "question": "So, how does tax planning really impact individuals and businesses, you know, in terms of their financial stability, both in the short term and, like, the long haul?",
+      "answer": "Tax planning significantly impacts individuals and businesses by minimizing tax liabilities, freeing up resources for savings, investments, and growth. In the short term, it helps maintain cash flow and reduce financial stress. In the long term, it enables wealth creation, improves financial stability, and increases the ability to achieve long-term goals.",
+      "source_conversation_id": "instruct_en_129383",
+      "source_audio_path": "/work/artifacts/data/instructs2s/audio/instruct_en_129383.wav",
+      "audio_sha256": "98e6fad9b227bc22f0ed9e1a8a6a7e10c7f5321621ee930c573d9b64f4c42df9"
+    }
+  ],
+  "canonicalization": "Official FFmpeg mono 16kHz s16le decode path, applied once before all paired runs",
+  "pilot_selection": "First fixed entries in the versioned source manifest; no outcome-based selection"
+}

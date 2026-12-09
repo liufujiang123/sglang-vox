@@ -34,14 +34,29 @@ def main():
     while any(r.phase!=Phase.DONE for r in rs):
         live=[r for r in rs if r.phase!=Phase.DONE];plan=scheduler.plan(live,clock())
         if not plan.encode and not plan.prefill and not plan.ongoing:raise RuntimeError('Holdout makes no progress')
-        record=ex.execute(plan,live);cycles.append(record)
+        record=ex.execute(plan,live);record['plan']=asdict(plan);cycles.append(record)
         if record['elapsed_ms']>plan.predicted_ms+a.margin_ms:
             failure={'status':'failed','reason':'profile_underestimate','cycle':record,'plan':asdict(plan),
                      'cycles':cycles,'settings':vars(a),'completed_unix':time.time()}
             (Path(a.profile)/'holdout-failure.json').write_text(json.dumps(failure,indent=2))
+            (Path(a.profile)/'holdout-cycles.json').write_text(json.dumps(cycles,indent=2))
+            (Path(a.profile)/'holdout-events.json').write_text(json.dumps(events,indent=2))
             raise RuntimeError(f"Profile underestimates execution: actual={record['elapsed_ms']:.3f} predicted={plan.predicted_ms:.3f} ms")
     gaps=[e['time_ms']-e['previous_emit_ms'] for e in events if e['type']=='speech' and e['previous_emit_ms'] is not None]
-    if gaps and max(gaps)>333.:raise RuntimeError('Holdout violates actual emission deadline')
+    if gaps and max(gaps)>333.:
+        dest=Path(a.profile)
+        failure={'status':'failed','reason':'actual_emission_deadline','max_gap_ms':max(gaps),
+                 'settings':vars(a),'runtime_lease':json.loads(Path('/work/.runtime/lease.json').read_text()),
+                 'completed_unix':time.time()}
+        (dest/'holdout-failure.json').write_text(json.dumps(failure,indent=2))
+        (dest/'holdout-cycles.json').write_text(json.dumps(cycles,indent=2))
+        (dest/'holdout-events.json').write_text(json.dumps(events,indent=2))
+        raise RuntimeError('Holdout violates actual emission deadline')
     verdict={'status':'passed','profile_manifest':profile_manifest(a.profile),'code_manifest':code_manifest(),'max_gap_ms':max(gaps) if gaps else None,'cycles':len(cycles),'request_count':len(rs),'unique_audio_count':len(audio),'settings':vars(a),'backend_validation':result,'completed_unix':time.time(),'scope':'burst holdout cycling through official example audios; does not establish Figure 13 result equivalence'}
+    verdict['runtime_lease']=json.loads(Path('/work/.runtime/lease.json').read_text())
+    errors=[c['elapsed_ms']-c['predicted_ms'] for c in cycles]
+    verdict['prediction_errors_ms']={'mean_absolute':sum(abs(e) for e in errors)/len(errors),
+                                    'max_underestimate':max(errors),'max_overestimate':max(-e for e in errors)}
+    (Path(a.profile)/'holdout-events.json').write_text(json.dumps(events,indent=2))
     dest=Path(a.profile);(dest/'holdout-cycles.json').write_text(json.dumps(cycles,indent=2));(dest/'validated.json').write_text(json.dumps(verdict,indent=2));print(json.dumps(verdict,indent=2))
 if __name__=='__main__':main()

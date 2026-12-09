@@ -37,14 +37,24 @@ def main():
     lock = open(ROOT / 'service.lock', 'w')
     fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
     lease = ROOT / 'lease.json'
+    gpu_uuid=os.getenv('NVIDIA_VISIBLE_DEVICES','')
+    if not gpu_uuid.startswith('GPU-') or ',' in gpu_uuid:
+        raise SystemExit('Runtime must expose one explicit GPU UUID')
+    visible=subprocess.check_output(['nvidia-smi','--query-gpu=uuid','--format=csv,noheader'],text=True).strip().splitlines()
+    if visible!=[gpu_uuid]:raise SystemExit('Visible GPU does not match the runtime binding')
+    existing=subprocess.check_output(['nvidia-smi','--id='+gpu_uuid,'--query-compute-apps=pid','--format=csv,noheader'],text=True).strip()
+    if existing:raise SystemExit('Target GPU has existing compute processes; refusing shared execution')
     if lease.exists():
-        deadline = json.loads(lease.read_text())['deadline_unix']
+        prior=json.loads(lease.read_text())
+        if prior.get('gpu_uuid')!=gpu_uuid:
+            raise SystemExit('Existing lease belongs to a different GPU; archive expired state before starting a new window')
+        deadline = prior['deadline_unix']
     else:
         start = time.time(); deadline = start + args.hours * 3600
-        atomic(lease, {'start_unix': start, 'deadline_unix': deadline, 'gpu_uuid': os.getenv('NVIDIA_VISIBLE_DEVICES')})
+        atomic(lease, {'start_unix': start, 'deadline_unix': deadline, 'gpu_uuid': gpu_uuid})
     reserve = None
     torch.cuda.set_device(0)
-    state = {'deadline_unix': deadline, 'pid': os.getpid(), 'queue_directory': str(QUEUE)}
+    state = {'deadline_unix': deadline, 'pid': os.getpid(), 'queue_directory': str(QUEUE),'gpu_uuid':gpu_uuid}
     while not STOP and time.time() < deadline:
         if reserve is None:
             try:
