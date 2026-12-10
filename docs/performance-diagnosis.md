@@ -26,7 +26,7 @@
 
 本实现对 decoder 递归应用二分，直到组内请求数不超过阈值；cost 和 executor 共用分组函数。论文仅描述超过阈值后二分，递归和阈值 4 是工程选择，不能声称是作者原始参数。
 
-余量依据独立 holdout 的预测误差选择。一次冷启动测得 7.55 ms 低估后，采用 16 ms，未按目标收益选择。并发候选在独立官方样例的 burst64 和 Poisson λ=8 上校准，选择两项实际间隔均不超过 333 ms 的最大候选。校准不使用评测子集收益。
+历史配置说明（非当前策略）：早期校准曾根据独立 holdout 的预测误差采用 16 ms margin。用户随后明确要求取消防御性 margin；当前所有活动入口默认 margin=0，profile 校准目标为完整 333 ms。旧校准产物不得复用于当前代码签名。
 
 ## 数据与对照实验
 
@@ -56,4 +56,4 @@ SpokenNativQA 在第一轮平均只产生约 28 个生成步骤，官方样例�
 
 三组平均降幅−0.962%，近似95% t区间[−2.92%, +1.00%]。FG在seed42有一次实际ITL违例，coarse在seed44有一次；因此当前数据既不证明FG稳定满足QoE，也不证明其普遍无效。FG部分encoder spans为32/16/24，partial-prefill chunks为0/2/0，最大生成批量9–10；这确认固定cap4导致阶段停滞的问题已解除。每组有8–9个请求的生成长度略有不同，解释时保留该输出差异。
 
-当前代码还有两项未由论文参数支持的吞吐约束需要实测：`generation_reserve_ms()`要求声明生成上限下的最坏纯decode预测≤283 ms，但拒绝次数未记录；`decoder_split_threshold=4`将batch10拆成3+2+3+2，现有CTC曲面也只实测batch1–4。下一轮需用同一批真实hidden histories比较batch10、5+5、3+2+3+2，并记录CUDA event和端到端时延。
+当前代码已删除 `generation_reserve_ms()`，也不再使用 283 ms 的未来 Decode 门槛。仍需单独验证的工程选择是 `decoder_split_threshold=4`：它会将 batch10 递归拆成 3+2+3+2，而现有 CTC 曲面只实测 batch1–4。下一轮应使用同一批真实 hidden histories 比较 batch10、5+5、3+2+3+2，并记录 CUDA event 和端到端时延。

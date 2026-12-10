@@ -45,9 +45,9 @@ class CoreTests(unittest.TestCase):
             self.assertEqual(plan.prefill,[PrefillWork('ready',0,120)])
             self.assertEqual(plan.predicted_ms,300.)
             self.assertEqual(plan.budget_ms,333.)
-        historical=AdaptiveScheduler(LinearCost(),margin_ms=50,fine_grained=False).plan([old,ready],0)
-        self.assertFalse(historical.prefill)
-        self.assertEqual(historical.budget_ms,283.)
+        explicit_margin=AdaptiveScheduler(LinearCost(),margin_ms=25,fine_grained=False).plan([old,ready],0)
+        self.assertFalse(explicit_margin.prefill)
+        self.assertEqual(explicit_margin.budget_ms,308.)
 
     def test_zero_margin_still_enforces_current_deadline(self):
         old=Request('old',0,10,phase=Phase.GENERATE,last_emit_ms=0)

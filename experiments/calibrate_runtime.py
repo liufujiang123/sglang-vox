@@ -31,7 +31,7 @@ def main():
         for name,trace in traces:
             dest=root/f'cap-{cap}'/name
             args=parse_args(['--trace',trace,'--samples',str(samples),'--profile',a.profile,'--policy','fg','--out',str(dest),
-                             '--max-active',str(cap),'--encoder-batch-limit','16','--decoder-split-threshold','4','--margin-ms','16','--smoke'])
+                             '--max-active',str(cap),'--encoder-batch-limit','16','--decoder-split-threshold','4','--margin-ms','0','--smoke'])
             print('CALIBRATION',cap,name,flush=True)
             metric=run(args,backend=backend)
             good=metric['violation_fraction']==0 and metric['max_emission_gap_ms']<=333
@@ -43,7 +43,7 @@ def main():
     if selected is None:raise RuntimeError('No concurrency candidate met actual emission deadlines on independent examples')
     result={'status':'passed','created_unix':time.time(),
             'selection_rule':'Largest cap passing both independent official-example burst64 and Poisson8 traces with zero actual emission violations',
-            'settings':{'max_active':selected,'encoder_batch_limit':16,'decoder_split_threshold':4,'margin_ms':16},
+            'settings':{'max_active':selected,'encoder_batch_limit':16,'decoder_split_threshold':4,'margin_ms':0},
             'evaluation_dataset_used':False,'attempts':attempts}
     (root/'selected.json').write_text(json.dumps(result,indent=2));print(json.dumps(result['settings'],indent=2),flush=True)
 

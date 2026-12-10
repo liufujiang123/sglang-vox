@@ -10,7 +10,7 @@
 
 ## 最新策略：当前周期准入（待验证）
 
-用户要求删除 Future Generation Reserve 及默认 50 ms 防御余量。当前 `max_active=auto` 只检查当前周期预测总耗时 ≤333 ms、已有请求的逐组输出截止时间及物理驻留/KV 资源；不再预测整个生成生命周期。默认 `--margin-ms 0`，显式非零值仅供旧设置或敏感性实验（若要精确复现旧 reserve 策略，检出旧提交）。真实 ITL 仍按非空语音事件间隔计，预测低估单独报告，不因单次小幅低估判废整个 holdout；实际超过333 ms、无有效语音输出或无间隔样本仍不通过。取消 reserve 后，未来纯 decode 可能超时，必须记录，不宣称硬实时保证。旧 GPU5 配对、旧 profile 验收与 CPU 测试计数均属于下方历史版本，不能当作当前代码的验证。
+用户要求删除 Future Generation Reserve 及默认 50 ms 防御余量。当前 `max_active=auto` 只检查当前周期预测总耗时 ≤333 ms、已有请求的逐组输出截止时间及物理驻留/KV 资源；不再预测整个生成生命周期。所有当前调度和校准入口默认 margin=0；`tools/calibrate_profile.py` 及实验流水线显式以完整 333 ms 为校准目标，不再使用旧版 290 ms（43 ms headroom）。显式非零 margin 或较低 target 仅供历史/敏感性实验。真实 ITL 仍按非空语音事件间隔计，预测低估单独报告，不因单次小幅低估判废整个 holdout；实际超过333 ms、无有效语音输出或无间隔样本仍不通过。取消 reserve 后，未来纯 decode 可能超时，必须记录，不宣称硬实时保证。旧 GPU5 配对、旧 profile 验收与 CPU 测试计数均属于下方历史版本，不能当作当前代码的验证。
 
 下一步：在授权 Docker/GPU 环境中先执行 CPU 测试，再将旧实测 profile 曲面复制到新的 `artifacts/profile-current-cycle-m0` 目录（不复制旧 validated.json），运行 `tools/validate_profile.py --profile artifacts/profile-current-cycle-m0 --max-active auto --encoder-batch-limit 4 --decoder-split-threshold 4 --margin-ms 0 --holdout-size 64`（通过 `tools/queue_job.py`），保留失败记录。通过后使用同一 trace、样本和独立的新输出目录运行 FG/coarse；若未通过，仅报告诊断，不能绕过验收称正式结果。Speech Decoder 拆分策略暂不改。
 
@@ -22,7 +22,7 @@
 
 1. `vollm/scheduler.py` 默认 `max_active=None`，CLI 用 `--max-active auto` 表示动态准入；按预测耗时和逐请求输出截止时间判断，不再用固定 4 个生成请求阻止准入。整数 cap 保留用于复查历史运行。
 2. `vollm/cost.py` 检查当前后端的真实资源边界：最多 32 个驻留请求、81,920 KV tokens。部分 prefill 也占请求槽；预留完整 prompt 加 `max_new_tokens` 的 KV 空间。
-3. 去掉固定 cap 后，单看当前短 CTC history 会过量接纳，未来 history 增长时可能超时。新增 `generation_reserve_ms()`：完整 prefill 准入时检查未来纯 decode 成本，要求沿请求声明的生成上限、在 profile 查表边界估出的最坏周期不超过 `constraint - margin`（当前为 283 ms）。**这是工程保护，并非论文已公开的原始算法细节**；它可能形成动态并发门槛，实际拒绝次数尚未记录，需单独审计。
+3. 该历史版本曾新增 `generation_reserve_ms()`，按请求声明的最大生成长度限制未来纯 Decode 成本，并叠加 50 ms margin（预算 283 ms）。这是工程保护，不是论文公开参数；它已从当前 `vollm/cost.py` 和 `vollm/scheduler.py` 删除，以下旧实验不能代表当前策略。
 4. 只因未来准入保护而被挡住时，不制造 `prompt_length-1 + 1` 的伪切块；编码仍能组批推进。只有真实时延预算不足才进行分块。
 5. benchmark、holdout、pipeline 和示例入口已适配 `auto`。旧 profile 的验证签名因源代码变化而失效，这是预期行为。
 
@@ -90,7 +90,7 @@ docker exec -w /work lfj-vollm-dev env PYTHONPATH=/work python -m unittest disco
 
 ## 历史下一步计划（reserve 审计已由用户新决策替代；当前执行顺序见顶部）
 
-1. 审计并计数 `generation_reserve_ms()` 的候选检查、拒绝次数与 reserve 分布。它按最大生成上限要求未来纯 Decode ≤283 ms，是未在论文中公开的工程门槛；比较当前门槛和 paper-like 当前周期准入策略时保留失败运行，不按目标收益调参。
+1. （已由用户决策取消）旧版 `generation_reserve_ms()` 的拒绝次数审计不再是当前任务；保留历史记录，不再将其作为活动策略或下一步工作。
 2. 在实际 Speech Decoder hidden-history 长度下测 `T_decoder(10)`、`2T_decoder(5)` 与 `2T_decoder(3)+2T_decoder(2)`。三种方案复用同一批10条真实 hidden histories，随机交错测量，分别报告 CUDA event 时间和包含 D2H/CTC collapse 的端到端时间。当前 profile 只实测 batch1–4，不能据此外推 batch10。
 3. 如改动 scheduler、cost、profile 或工具代码，重新运行 `tools/validate_profile.py` 获得新签名；然后用固定 trace、同一配置、交替策略顺序重跑 holdout 和配对实验。当前三 seed 结果是诊断证据，不能当作论文效果。
 4. 再扩展独立音频、时长/生成长度分层，使用固定最终配置覆盖 λ4–8、多 seed，并实现/验证完整方案与论文基线对照。现有64音频重复请求不代表真实多用户内容分布。

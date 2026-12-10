@@ -1,13 +1,38 @@
-> 历史记录：下文描述上一版 reserve + margin50。当前版本已取消 Future Generation Reserve，默认 margin=0；保留当前周期、逐请求 deadline 与物理资源检查。GPU5 历史结果不是新版本验收结果。最新执行顺序见 WORK_GUIDE.md。
+# 当前准入策略与历史问题记录
 
-# 固定 cap 门控修正
+## 当前实现（2026-12-10）
 
-当前状态及可执行交接步骤见根目录 `WORK_GUIDE.md`。默认 adaptive scheduler 已改为 `max_active=None` / `--max-active auto`，固定4请求门控仅保留在显式 legacy integer cap 模式中。
+当前默认准入不再使用 Future Generation Reserve，也不再使用 50 ms 防御性余量。
 
-新请求完整 prefill 的准入依次检查物理驻留/KV容量、当前时延预算、已有请求的逐组输出截止时间、后续生成长度增长带来的纯decode成本。Encoder 和真正由当前预算限制的 partial prefill 不再由固定4请求门控。若仅是后续准入保护不允许完成，则按组推进 Encoder，不制造361+1的小块。
+- `max_active=auto` 不设置人为的生成请求并发上限。
+- 每轮只检查当前周期的 profile 预测成本，默认完整预算为 333 ms。
+- 对已有生成请求，按各自 Speech Decoder 分组输出时间检查 ITL deadline。
+- 物理资源限制继续保留：最多 32 个驻留请求、81,920 KV tokens。这是显存/驻留容量边界，不是未来 Decode 延迟 reserve。
+- 当前调度、Holdout、benchmark 和校准入口默认 margin 均为 0。
+- `tools/calibrate_profile.py` 默认且由 `tools/experiment_pipeline.py` 显式指定 `--target-ms 333`。旧版默认 290 ms 等价于额外保留 43 ms，本次一并取消。
+- `tools/calibrate_cycle_cap.py`、`experiments/calibrate_runtime.py` 也统一使用 0 margin；配对结果分析对缺失 margin 字段的兼容默认值也改为 0。
 
-未来生成 reserve 是复现工程补充保护，不是论文公布的原参数。它使用已测 lookup 边界和各请求声明的最大生成长度，不预测实际EOS，也不保证CTC每一步输出非空。64请求 GPU holdout 已完成（最大真实间隔206.56 ms，周期预测MAE4.77 ms），但它循环使用10条官方音频，不能代表充分场景覆盖。
+当前预算的含义是：
 
-Docker CPU回归34项通过。λ=8三 seed 的真实 FG/coarse 配对已完成；FG部分encoder确实触发，最大生成批量9–10，但首响应降幅点估计为−0.96%（n=3），FG和coarse分别有一次ITL违例。未来 reserve 的拒绝次数尚未埋点。最新逐组审计在 `artifacts/diagnostics/auto-seed{42,43,44}-gpu5-pair-audit.json`；不要把结果描述为论文性能收益。
+```
+T_current_cycle <= 333 ms
+```
 
-下一轮重点审计 `generation_reserve_ms()` 的拒绝次数和预测分布。它要求新请求通过完整prefill后，声明的剩余生成上限内所有查表边界的纯decode最坏耗时仍不超过283 ms；这可能限制有效并发，且论文算法没有公开此项约束。另需测量 decoder batch 10、5+5、3+2+3+2 的同输入耗时，目前 profile 只含batch 1–4。
+不再要求请求未来整个生成生命周期的最坏纯 Decode 成本低于某个额外阈值。取消 reserve 后，后续 Decode 可能出现实际 ITL 违规；必须保留并如实报告，不得通过预测值将其过滤。
+
+## Holdout 验收
+
+预测残差作为诊断量报告，不要求每一个实际周期都严格小于预测值（否则零 margin 会把任意微小低估判成失败）。真正的服务质量验收仍使用实际非空语音输出间隔：必须有有效输出和间隔样本，且最大实际 ITL 不超过 333 ms。Holdout 通过后，benchmark 还必须使用匹配的 profile 与代码签名。
+
+## 历史版本（仅用于解释旧实验）
+
+早期实现曾同时采用 Future Generation Reserve 和 50 ms margin，预算为 283 ms；旧 GPU5 运行目录包含 `m50`，其 `settings.json` 和 `results.json` 中的 `margin_ms=50` 是历史事实，不能改写为新策略结果。旧版 `WORK_GUIDE.md` 和早期实验报告中的 283 ms、reserve 拒绝逻辑也只描述该历史版本。
+
+上一轮代码修改已删除 scheduler/cost 主路径中的 reserve，但没有同步清理所有入口：profile calibrator 仍默认 target=290 ms（隐含 43 ms headroom），另两个校准工具仍使用 16 ms，文档也保留了互相矛盾的旧正文。本次修正将这些活动入口统一到完整 333 ms，并改写本文件以明确区分当前实现与历史实验。
+
+## 下一步验证
+
+1. 在项目 Docker 环境运行 `python -m unittest discover -s tests -v`。
+2. 使用新目录保存 Holdout 产物，不能复用旧 `validated.json`；通过 GPU 队列执行真实 Holdout。
+3. Holdout 通过后，以相同 trace、样本、profile、资源配置和零 margin 运行 FG/coarse 配对实验。
+4. 报告实际 ITL 违规、预测低估、生成 batch、首响应时延和吞吐；不因取消 reserve 而预设性能一定提升。

@@ -26,7 +26,7 @@ def main() -> None:
     parser.add_argument('--profile', default='artifacts/profile-corrected')
     parser.add_argument('--out', default='artifacts/calibration-one-cycle.json')
     parser.add_argument('--constraint-ms', type=float, default=333.0)
-    parser.add_argument('--margin-ms', type=float, default=16.0)
+    parser.add_argument('--margin-ms', type=float, default=0.0, help='Defaults to zero; nonzero values are explicit sensitivity/legacy runs')
     parser.add_argument('--max-context', type=int, default=2304)
     parser.add_argument('--max-generated', type=int, default=256)
     parser.add_argument('--max-active-candidate', type=int, default=32)

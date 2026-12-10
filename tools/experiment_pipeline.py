@@ -13,7 +13,7 @@ def main():
   ('register_model',['tools/install_port.py']),
   ('backend_equivalence',['tools/validate_backend.py']),
   ('a800_profiles',['tools/profile_model.py','--out','artifacts/profile','--warmup','5','--repeats','20']),
-  ('calibration',['tools/calibrate_profile.py','--profile','artifacts/profile','--out','artifacts/calibration.json']),
+  ('calibration',['tools/calibrate_profile.py','--profile','artifacts/profile','--out','artifacts/calibration.json','--target-ms','333']),
  ]
  log=[];manifest={'status':'running','checkpoint_receipt':d,'started_unix':time.time(),'stages':log}
  out=ROOT/'artifacts/experiment-pipeline.json';out.parent.mkdir(parents=True,exist_ok=True);out.write_text(json.dumps(manifest,indent=2))

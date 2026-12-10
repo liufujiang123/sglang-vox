@@ -21,7 +21,7 @@ def main():
         for field in ['trace_sha256','profile_manifest','code_manifest']:
             if x[field]!=y[field]:raise RuntimeError(f'Confounded {field}')
         for field in ['max_active','encoder_batch_limit','decoder_split_threshold','margin_ms']:
-            default=5.0 if field=='margin_ms' else None
+            default=0.0 if field=='margin_ms' else None
             if x['args'].get(field,default)!=y['args'].get(field,default):raise RuntimeError(f'Confounded setting {field}')
         results[rate].append({'seed':seed,'fg_mean_ms':m['mean_response_ms'],'coarse_mean_ms':n['mean_response_ms'],'gain_percent':100*(1-m['mean_response_ms']/n['mean_response_ms']),'fg_violation_fraction':m['violation_fraction'],'coarse_violation_fraction':n['violation_fraction']})
     if not results:raise RuntimeError('No completed paired ablation results')
