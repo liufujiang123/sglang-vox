@@ -1,3 +1,5 @@
+> 新策略说明：已删除 Future Generation Reserve，默认 margin=0。以下 GPU5 数据为旧策略历史记录，不代表新策略已通过验证。
+
 > 历史诊断记录：部分数据集/参数/运行状态已被后续实验替代。当前交接状态以根目录 WORK_GUIDE.md 为准。
 
 # VoLLM 性能偏差诊断

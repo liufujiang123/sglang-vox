@@ -87,7 +87,7 @@ def main():
     p.add_argument('--trace',required=True);p.add_argument('--source',required=True)
     p.add_argument('--profile',required=True);p.add_argument('--out',required=True)
     p.add_argument('--encoder-batch',type=int,default=4);p.add_argument('--split',type=int,default=4)
-    p.add_argument('--margin-ms',type=float,default=50)
+    p.add_argument('--margin-ms',type=float,default=0)
     a=p.parse_args()
     rows=[]
     for cap in [4,None]:

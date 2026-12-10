@@ -1,8 +1,5 @@
 from collections import defaultdict
 from pathlib import Path
-from dataclasses import replace
-from functools import lru_cache
-from .state import Phase,Plan,Request
 from .profile import LatencySurface
 
 class MeasuredCost:
@@ -36,49 +33,6 @@ class MeasuredCost:
         return (len(resident)<=self.max_resident_requests and
                 sum(requests[rid].prompt_tokens+requests[rid].max_new_tokens
                     for rid in resident)<=self.kv_token_capacity)
-    def generation_reserve_ms(self,p,requests):
-        """Worst profiled future decode cycle over declared generation limits.
-
-        Admission cannot only price today's short CTC histories. All admitted
-        requests must remain schedulable as those histories grow. Evaluate the
-        discrete lookup boundaries and request completions, where the cost can
-        change, rather than re-running all future token steps. This engineering
-        safeguard does not predict EOS or guarantee a nonempty CTC output.
-        """
-        ids=list(p.ongoing)+[w.rid for w in p.prefill
-                            if w.stop==requests[w.rid].prompt_tokens]
-        states=tuple((requests[rid].prompt_tokens,requests[rid].generated,
-                      requests[rid].max_new_tokens) for rid in ids)
-        return self._generation_reserve_states(states)
-
-    @lru_cache(maxsize=4096)
-    def _generation_reserve_states(self,states):
-        requests={str(i):Request(str(i),0,prompt,max_new_tokens=limit,generated=generated)
-                  for i,(prompt,generated,limit) in enumerate(states)}
-        ids=list(requests)
-        if not ids:return 0.
-        # Every member produces one model step in the current cycle.
-        base={rid:requests[rid].generated+1 for rid in ids}
-        last=max(requests[rid].max_new_tokens-base[rid] for rid in ids)
-        if last<1:return 0.
-        boundaries={1}
-        speech_lengths={s.coordinates[1] for s in self.surfaces['speech_decoder'].samples}
-        llm=self.surfaces.get('llm_decode') or self.surfaces['llm']
-        contexts={s.coordinates[-1] for s in llm.samples}
-        for rid in ids:
-            r=requests[rid]
-            boundaries.add(r.max_new_tokens-base[rid]+1)
-            boundaries.update(n-base[rid]+1 for n in speech_lengths)
-            boundaries.update(n-r.prompt_tokens-base[rid]+1 for n in contexts)
-        worst=0.
-        for step in sorted(t for t in boundaries if 1<=t<=last):
-            future={rid:replace(requests[rid],phase=Phase.GENERATE,
-                                prefill_done=requests[rid].prompt_tokens,
-                                generated=base[rid]+step-1)
-                    for rid in ids if base[rid]+step<=requests[rid].max_new_tokens}
-            if future:
-                worst=max(worst,self.estimate(Plan(ongoing=list(future)),future))
-        return worst
     def emission_offsets(self,p,requests):
         return self._estimate(p,requests)[1]
     def _estimate(self,p,requests):

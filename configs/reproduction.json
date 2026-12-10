@@ -1,11 +1,11 @@
 {
-  "status": "Current candidate; dynamic admission awaits fresh GPU holdout",
-  "adaptive_admission": "latency budget with future generation reserve and physical resource limits",
+  "status": "Current-cycle admission with zero margin; fresh GPU holdout required",
+  "adaptive_admission": "current-cycle latency budget and per-request emission deadlines; physical resource limits only; no future generation reserve",
   "max_active": null,
   "max_resident_requests": 32,
   "new_admission_requires_gpu_holdout": true,
-  "inter_token_constraint_ms": 333.0,
-  "latency_margin_ms": 50.0,
+  "inter_token_constraint_ms": 333,
+  "latency_margin_ms": 0,
   "encoder_batch_candidates": [
     1,
     2,
@@ -58,7 +58,7 @@
   "production_runs_allowed_before_validation": false,
   "encoder_batch_limit": 4,
   "decoder_split_threshold": 4,
-  "arrival_window_seconds": 50.0,
+  "arrival_window_seconds": 50,
   "workload_rates": [
     4,
     5,

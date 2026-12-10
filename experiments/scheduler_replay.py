@@ -33,7 +33,7 @@ def main():
                 arrivals=[{'rid':str(i),'arrival_ms':0.,'sample_id':s['sample_id']} for i,s in enumerate(samples)]
             rs=[];cursor=0;now=0.;audit=Counter();first=[]
             cost=MeasuredCost('artifacts/profile',encoder_batch_limit=a.encoder_batch,decoder_split_threshold=a.split)
-            scheduler=AdaptiveScheduler(cost,max_active=a.cap,fine_grained=fine,margin_ms=5)
+            scheduler=AdaptiveScheduler(cost,max_active=a.cap,fine_grained=fine,margin_ms=0)
             try:
                 while cursor<len(arrivals) or any(r.phase!=Phase.DONE for r in rs):
                     while cursor<len(arrivals) and arrivals[cursor]['arrival_ms']<=now:

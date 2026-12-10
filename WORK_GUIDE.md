@@ -8,7 +8,13 @@
 
 模型内部是 Speech Encoder → projector → LLM Backbone → Speech Decoder。论文的三个系统组件则是 offline profiler、adaptive preemption scheduler、stateful batch executor。两组三组件不要混淆。
 
-## 当前调度器与 GPU 验证
+## 最新策略：当前周期准入（待验证）
+
+用户要求删除 Future Generation Reserve 及默认 50 ms 防御余量。当前 `max_active=auto` 只检查当前周期预测总耗时 ≤333 ms、已有请求的逐组输出截止时间及物理驻留/KV 资源；不再预测整个生成生命周期。默认 `--margin-ms 0`，显式非零值仅供旧设置或敏感性实验（若要精确复现旧 reserve 策略，检出旧提交）。真实 ITL 仍按非空语音事件间隔计，预测低估单独报告，不因单次小幅低估判废整个 holdout；实际超过333 ms、无有效语音输出或无间隔样本仍不通过。取消 reserve 后，未来纯 decode 可能超时，必须记录，不宣称硬实时保证。旧 GPU5 配对、旧 profile 验收与 CPU 测试计数均属于下方历史版本，不能当作当前代码的验证。
+
+下一步：在授权 Docker/GPU 环境中先执行 CPU 测试，再将旧实测 profile 曲面复制到新的 `artifacts/profile-current-cycle-m0` 目录（不复制旧 validated.json），运行 `tools/validate_profile.py --profile artifacts/profile-current-cycle-m0 --max-active auto --encoder-batch-limit 4 --decoder-split-threshold 4 --margin-ms 0 --holdout-size 64`（通过 `tools/queue_job.py`），保留失败记录。通过后使用同一 trace、样本和独立的新输出目录运行 FG/coarse；若未通过，仅报告诊断，不能绕过验收称正式结果。Speech Decoder 拆分策略暂不改。
+
+## 历史调度器与 GPU 验证（reserve + 50 ms）
 
 用户指出原 `max_active=4` 让满载请求几乎只能 decode。源码并无顶层 `available_slots<=0` 返回，但 `add_prefill()` 与其调用方存在等效门控：cap 已满且完整 prefill 单看时延可行时，跳过 prefill 并提前返回。这使平均首语音响应达到约 88 秒，而 FG 没触发。
 
@@ -82,7 +88,7 @@ docker exec -w /work lfj-vollm-dev env PYTHONPATH=/work python -m unittest disco
 
 `ops/gpu_queue.py` 是 runtime 队列模板，`tools/queue_job.py` 是提交入口。只打包模板，不打包 lease、PID、凭据和占用状态。启动 runtime 前核对目标 UUID 没有其他计算进程；不停止、不抢占他人任务。每个 job 成功或失败后队列应立即恢复显存预留。
 
-## 下一步执行顺序
+## 历史下一步计划（reserve 审计已由用户新决策替代；当前执行顺序见顶部）
 
 1. 审计并计数 `generation_reserve_ms()` 的候选检查、拒绝次数与 reserve 分布。它按最大生成上限要求未来纯 Decode ≤283 ms，是未在论文中公开的工程门槛；比较当前门槛和 paper-like 当前周期准入策略时保留失败运行，不按目标收益调参。
 2. 在实际 Speech Decoder hidden-history 长度下测 `T_decoder(10)`、`2T_decoder(5)` 与 `2T_decoder(3)+2T_decoder(2)`。三种方案复用同一批10条真实 hidden histories，随机交错测量，分别报告 CUDA event 时间和包含 D2H/CTC collapse 的端到端时间。当前 profile 只实测 batch1–4，不能据此外推 batch10。

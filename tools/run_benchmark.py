@@ -15,7 +15,7 @@ from vollm.provenance import check_ready,profile_manifest,code_manifest
 
 
 def parse_args(argv=None):
-    p=argparse.ArgumentParser();p.add_argument('--trace',required=True);p.add_argument('--samples',default='artifacts/data/samples.json');p.add_argument('--profile',default='artifacts/profile');p.add_argument('--policy',default='fg');p.add_argument('--out',required=True);p.add_argument('--max-active',type=parse_active_limit,default=None,help='auto (default): latency/resource admission; integer: legacy fixed cap');p.add_argument('--encoder-batch-limit',type=int,required=True);p.add_argument('--decoder-split-threshold',type=int,required=True);p.add_argument('--margin-ms',type=float,default=43.);p.add_argument('--smoke',action='store_true');return p.parse_args(argv)
+    p=argparse.ArgumentParser();p.add_argument('--trace',required=True);p.add_argument('--samples',default='artifacts/data/samples.json');p.add_argument('--profile',default='artifacts/profile');p.add_argument('--policy',default='fg');p.add_argument('--out',required=True);p.add_argument('--max-active',type=parse_active_limit,default=None,help='auto (default): latency/resource admission; integer: legacy fixed cap');p.add_argument('--encoder-batch-limit',type=int,required=True);p.add_argument('--decoder-split-threshold',type=int,required=True);p.add_argument('--margin-ms',type=float,default=0.,help='Explicit legacy/sensitivity margin; default uses full 333 ms budget');p.add_argument('--smoke',action='store_true');return p.parse_args(argv)
 
 def run(a,backend=None):
     require_gpu_job();out=Path(a.out);out.mkdir(parents=True,exist_ok=True)

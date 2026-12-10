@@ -26,8 +26,8 @@ def main():
    if p.returncode:raise RuntimeError('Stage failed: '+name)
   calibration=json.loads((ROOT/'artifacts/calibration.json').read_text())['settings']
   # The calibrated legacy cap is diagnostic, not Algorithm 1 admission.
-  calibration=dict(calibration,max_active=None)
-  holdout=['tools/validate_profile.py','--profile','artifacts/profile','--max-active','auto','--encoder-batch-limit',str(calibration['encoder_batch_limit']),'--decoder-split-threshold',str(calibration['decoder_split_threshold']),'--margin-ms','43']
+  calibration=dict(calibration,max_active=None,margin_ms=0.)
+  holdout=['tools/validate_profile.py','--profile','artifacts/profile','--max-active','auto','--encoder-batch-limit',str(calibration['encoder_batch_limit']),'--decoder-split-threshold',str(calibration['decoder_split_threshold']),'--margin-ms','0']
   started=time.time();print('STAGE official_example_holdout START',flush=True)
   p=subprocess.run([sys.executable,*holdout],cwd=ROOT,text=True)
   log.append({'name':'official_example_holdout','returncode':p.returncode,'started_unix':started,'finished_unix':time.time(),'settings':calibration})

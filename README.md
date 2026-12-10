@@ -27,4 +27,4 @@ docker exec lfj-vollm-dev python -m unittest discover -s tests -v
 
 `tools/validate_backend.py` 比较整段/逐层 encoder、整段/chunked prefill、混合/独立 batch、官方 CTC 实现及 HF Llama backbone。`tools/profile_model.py` 产生真实 GPU profile，不含合成性能结果。`tools/make_traces.py` 固化到达轨迹；`tools/run_benchmark.py` 重放轨迹并保存逐事件日志。正式 benchmark 在存在通过的 backend 与 profile 校验之前不会启用。
 
-`--max-active auto`（默认）按当前时延预算和后续生成成本准入，32 个驻留请求和 81,920 KV tokens 是当前后端的资源边界。整数 `--max-active 4` 只用于复查旧实验，不能作为论文动态准入的默认值。`encoder-batch-limit` 和 `decoder-split-threshold` 仍需独立校准，FG/coarse 共用设置。修改代码后必须重新通过 GPU holdout，旧 `validated.json` 不再授权新 benchmark。`--smoke` 只供工程验证。
+`--max-active auto`（默认）仅按当前周期时延预算、逐请求输出截止时间和物理资源准入，已删除 Future Generation Reserve，默认 `--margin-ms 0` 使用完整 333 ms 预算，32 个驻留请求和 81,920 KV tokens 是当前后端的资源边界。整数 `--max-active 4` 只用于复查旧实验，不能作为论文动态准入的默认值。`encoder-batch-limit` 和 `decoder-split-threshold` 仍需独立校准，FG/coarse 共用设置。修改代码后必须重新通过 GPU holdout，旧 `validated.json` 不再授权新 benchmark。`--smoke` 只供工程验证。

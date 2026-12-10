@@ -1,5 +1,4 @@
 import unittest
-from dataclasses import replace
 from vollm.state import *
 from vollm.scheduler import AdaptiveScheduler,Overload,parse_active_limit
 from vollm.cost import MeasuredCost
@@ -26,43 +25,35 @@ class FakeBackend:
     def release(self,r):r.cache.clear()
 
 class CoreTests(unittest.TestCase):
-    def test_future_decode_reserve_matches_dense_lifetime_check(self):
-        cost=MeasuredCost.__new__(MeasuredCost)
-        cost.decoder_split_threshold=2
-        cost.surfaces={
-            'llm_decode':LatencySurface([Sample((b,c),(b+c/100.,))
-                                         for b in range(1,5) for c in [128,256,512,1024]]),
-            'speech_decoder':LatencySurface([Sample((b,n),(b*n/5.,))
-                                             for b in range(1,3) for n in [1,16,32,64,128,256]])}
-        rs=[Request(str(i),0,100,max_new_tokens=limit,prefill_done=100,
-                    generated=count,phase=Phase.GENERATE)
-            for i,(count,limit) in enumerate([(3,256),(100,150),(210,224)])]
-        byid={r.rid:r for r in rs};plan=Plan(ongoing=list(byid))
-        dense=[]
-        for step in range(1,257):
-            future={r.rid:replace(r,generated=r.generated+step)
-                    for r in rs if r.generated+step+1<=r.max_new_tokens}
-            if future:dense.append(cost.estimate(Plan(ongoing=list(future)),future))
-        self.assertAlmostEqual(cost.generation_reserve_ms(plan,byid),max(dense))
-
-    def test_future_generation_overload_blocks_admission_without_fake_chunk(self):
+    def test_auto_admission_uses_current_cycle_not_future_generation(self):
         class FutureCost(LinearCost):
-            def generation_reserve_ms(self,p,rs):return 400.
-        old=Request('old',0,10,phase=Phase.GENERATE,last_emit_ms=0)
-        new=Request('new',1,10)
-        plan=AdaptiveScheduler(FutureCost()).plan([old,new],0)
-        self.assertTrue(plan.encode)
-        self.assertFalse(plan.prefill)
-        self.assertEqual(plan.ongoing,['old'])
+            def generation_reserve_ms(self,p,rs):
+                raise AssertionError('future reserve must not be queried')
+        for fine in [False,True]:
+            old=Request('old',0,10,phase=Phase.GENERATE,last_emit_ms=0)
+            new=Request('new',1,10,max_new_tokens=256)
+            plan=AdaptiveScheduler(FutureCost(),fine_grained=fine).plan([old,new],0)
+            self.assertEqual(plan.prefill,[PrefillWork('new',0,10)])
+            self.assertEqual(plan.ongoing,['old'])
+            self.assertEqual(plan.budget_ms,333.)
 
-    def test_future_admission_block_preserves_encoder_batching(self):
-        class FutureCost(LinearCost):
-            def generation_reserve_ms(self,p,rs):return 400.
+    def test_zero_default_margin_uses_full_current_budget(self):
         old=Request('old',0,10,phase=Phase.GENERATE,last_emit_ms=0)
-        waiting=[Request(str(i),i+1,10) for i in range(4)]
-        plan=AdaptiveScheduler(FutureCost()).plan([old,*waiting],0)
-        self.assertEqual(len(plan.encode),4)
-        self.assertTrue(all(w.stop==3 for w in plan.encode))
+        ready=Request('ready',1,120,encoder_layer=4,phase=Phase.PREFILL)
+        for fine in [False,True]:
+            plan=AdaptiveScheduler(LinearCost(),fine_grained=fine).plan([old,ready],0)
+            self.assertEqual(plan.prefill,[PrefillWork('ready',0,120)])
+            self.assertEqual(plan.predicted_ms,300.)
+            self.assertEqual(plan.budget_ms,333.)
+        historical=AdaptiveScheduler(LinearCost(),margin_ms=50,fine_grained=False).plan([old,ready],0)
+        self.assertFalse(historical.prefill)
+        self.assertEqual(historical.budget_ms,283.)
+
+    def test_zero_margin_still_enforces_current_deadline(self):
+        old=Request('old',0,10,phase=Phase.GENERATE,last_emit_ms=0)
+        ready=Request('ready',1,120,encoder_layer=4,phase=Phase.PREFILL)
+        plan=AdaptiveScheduler(LinearCost(),fine_grained=False).plan([old,ready],34)
+        self.assertEqual(plan.budget_ms,299.)
         self.assertFalse(plan.prefill)
 
     def test_budget_admission_continues_beyond_four_generating_requests(self):

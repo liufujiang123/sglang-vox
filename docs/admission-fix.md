@@ -1,3 +1,5 @@
+> 历史记录：下文描述上一版 reserve + margin50。当前版本已取消 Future Generation Reserve，默认 margin=0；保留当前周期、逐请求 deadline 与物理资源检查。GPU5 历史结果不是新版本验收结果。最新执行顺序见 WORK_GUIDE.md。
+
 # 固定 cap 门控修正
 
 当前状态及可执行交接步骤见根目录 `WORK_GUIDE.md`。默认 adaptive scheduler 已改为 `max_active=None` / `--max-active auto`，固定4请求门控仅保留在显式 legacy integer cap 模式中。

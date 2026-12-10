@@ -22,11 +22,11 @@ class CostModel(Protocol):
     def estimate(self,plan:Plan,requests:dict[str,Request])->float: ...
 
 class AdaptiveScheduler:
-    def __init__(self,cost:CostModel,*,constraint_ms=333.,margin_ms=5.,fine_grained=True,max_active=None,strict_deadlines=False):
+    def __init__(self,cost:CostModel,*,constraint_ms=333.,margin_ms=0.,fine_grained=True,max_active=None,strict_deadlines=False):
         self.cost=cost; self.constraint=constraint_ms; self.margin=margin_ms
         self.fine_grained=fine_grained; self.max_active=max_active
         self.strict_deadlines=strict_deadlines
-        if constraint_ms<=margin_ms or (max_active is not None and max_active<1): raise ValueError('invalid scheduler limits')
+        if margin_ms<0 or constraint_ms<=margin_ms or (max_active is not None and max_active<1): raise ValueError('invalid scheduler limits')
     def plan(self,requests:list[Request],now_ms:float)->Plan:
         live=sorted((r for r in requests if r.phase!=Phase.DONE),key=lambda r:(r.arrival_ms,r.rid))
         byid={r.rid:r for r in live}
@@ -61,11 +61,6 @@ class AdaptiveScheduler:
                 return None
             value=price(candidate)
             if value<=budget and meets_emission_deadlines(candidate):
-                if (enforce_capacity and self.max_active is None and completed_prefills
-                        and hasattr(self.cost,'generation_reserve_ms')):
-                    try: reserve=self.cost.generation_reserve_ms(candidate,byid)
-                    except OutsideProfile:return None
-                    if reserve>self.constraint-self.margin:return None
                 candidate.predicted_ms=value; return candidate
             return None
         base=price(p)
@@ -102,11 +97,6 @@ class AdaptiveScheduler:
                     return current,False
             full=candidate(r.prompt_tokens)
             if full:return full,True
-            if self.max_active is None and candidate(r.prompt_tokens,enforce_capacity=False):
-                # Only future-generation admission blocks this otherwise
-                # feasible full prefill. A prompt_length-1 chunk would hide
-                # that decision rather than fill a real latency gap.
-                return current,False
             if not self.fine_grained:
                 return current,False
             # Monotone upper-envelope costs permit logarithmic chunk search.
@@ -147,10 +137,7 @@ class AdaptiveScheduler:
             full=accept(candidate)
             if full: p=full; index+=1; continue
             admitted=len(p.ongoing)+sum(w.stop==byid[w.rid].prompt_tokens for w in p.prefill)
-            admission_only_block=(self.max_active is None and
-                                  accept(candidate,enforce_capacity=False) is not None)
-            if (self.fine_grained and not admission_only_block and
-                    (self.max_active is None or admitted<self.max_active)):
+            if self.fine_grained and (self.max_active is None or admitted<self.max_active):
                 encoded=deepcopy(p); encoded.encode.append(EncodeWork(r.rid,0,self.cost.encoder_layers))
                 accepted_encoding=accept(encoded)
                 if accepted_encoding:
